@@ -3,6 +3,8 @@
 Interactive browser viewers for Wild Arms 2 (USA) data. Everything runs
 locally in the browser; nothing is uploaded to a server.
 
+[Live Demo](https://haeretici.github.io/wa2/)
+
 ## Run
 
 Serve this folder with any static web server. For example, from this folder:
