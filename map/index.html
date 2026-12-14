@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Arms 2 — World Map</title>
+  <link rel="stylesheet" href="../css/viewer.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar left-panel">
+      <header class="panel-header">
+        <nav class="app-switch" aria-label="Wild Arms 2 viewers">
+          <a href="../map/" data-app="map" class="active">Map</a>
+          <a href="../models/" data-app="models">Models</a>
+        </nav>
+        <h1>Wild Arms 2</h1>
+        <p class="subtitle">Filgaia World Map</p>
+      </header>
+
+      <section class="model-picker">
+        <h2>Map model</h2>
+        <div class="model-buttons" id="modelButtons"></div>
+      </section>
+
+      <div class="category-tabs" id="categoryTabs">
+        <button type="button" class="tab-btn active" data-filter="all">
+          All <span class="count" id="cnt-all">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-filter="city">
+          Cities <span class="count" id="cnt-city">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-filter="item">
+          Items <span class="count" id="cnt-item">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-filter="encounter">
+          Encounters <span class="count" id="cnt-encounter">0</span>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Filter by name, item, monster, or place…" autocomplete="off" />
+      </div>
+
+      <div class="spot-list" id="spotList"></div>
+
+      <footer class="sidebar-footer">
+        <p>Click a name to focus the camera.</p>
+        <p class="mono">Hover the map to read x/y/z for patches.</p>
+        <p class="mono">Gold crystals mark field-search items.</p>
+        <p class="mono">Green areas mark encounter regions.</p>
+      </footer>
+    </aside>
+
+    <main class="viewport" id="viewport">
+      <canvas id="glCanvas"></canvas>
+
+      <div class="hud" id="hud">
+        <div class="hud-title" id="hudTitle">Loading world map…</div>
+        <div class="hud-sub mono" id="hudSub"></div>
+      </div>
+
+      <div class="view-tools">
+        <button type="button" id="orbitModeBtn" class="active" title="Left-drag orbits the map.">Orbit</button>
+        <button type="button" id="panModeBtn" title="Left-drag pans the map.">Pan</button>
+        <span class="tool-sep"></span>
+        <button type="button" id="topBtn" title="Look straight down (T)">Top</button>
+        <button type="button" id="frontBtn" title="Look from the front (F)">Front</button>
+        <button type="button" id="fitBtn" title="Reset / fit the whole world map (R)">Reset</button>
+      </div>
+
+      <canvas id="orientGizmo" width="112" height="112" title="Click an axis. T snaps to top, F to front, R resets."></canvas>
+
+      <div class="loading hidden" id="loading">Loading map…</div>
+
+      <div class="probe hidden" id="probe">
+        <div class="probe-head">
+          <span class="probe-label" id="probeLabel">Cursor</span>
+          <span class="probe-chip mono" id="probeMode">hover</span>
+        </div>
+        <div class="probe-coords mono" id="probeCoords">x — · y — · z —</div>
+        <div class="probe-line mono" id="probeBlock"></div>
+        <div class="probe-line" id="probeNear"></div>
+        <div class="probe-line mono" id="probeZone"></div>
+        <div class="probe-actions">
+          <button type="button" id="probePinBtn" title="Freeze this point (click the map also pins).">Pin</button>
+          <button type="button" id="probeGridBtn" class="active" title="Snap to the 16-unit world-map grid used by every retail zone.">Grid 16</button>
+          <button type="button" id="probeCopyBtn" title="Copy x, y, z to the clipboard.">Copy XYZ</button>
+          <button type="button" id="probeHexBtn" title="Copy the x/y/z little-endian bytes.">Copy hex</button>
+        </div>
+      </div>
+
+      <div class="hint">
+        Drag to orbit · WASD/QE move · Shift boost · Click to pin · T/F snap · R reset
+      </div>
+    </main>
+
+    <aside class="sidebar right-panel">
+      <div class="inspector-section">
+        <h2>Display</h2>
+        <div class="control-group">
+          <label class="toggle-row">
+            <input type="checkbox" id="unlitToggle" checked />
+            <span>PSX Unlit Mode</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="nearestToggle" checked />
+            <span>Pixelated (Nearest)</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="wireframeToggle" />
+            <span>Wireframe</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="doubleSidedToggle" checked />
+            <span>Double-Sided</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="gridToggle" checked />
+            <span>Grid Floor</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="autoRotateToggle" />
+            <span>Auto-Rotate</span>
+          </label>
+          <label class="toggle-row" title="Left-drag turns the view from the camera's position instead of orbiting the map.">
+            <input type="checkbox" id="lookToggle" />
+            <span>Look Around (Camera Pivot)</span>
+          </label>
+          <label class="toggle-row" title="Keep the current view angle when switching world maps instead of refitting the whole map.">
+            <input type="checkbox" id="keepCameraToggle" checked />
+            <span>Keep View on Model Change</span>
+          </label>
+        </div>
+
+        <div class="bg-row">
+          <span>Background</span>
+          <div class="swatches" id="bgSwatches">
+            <button class="swatch active" data-bg="#12151e" style="background:#12151e" title="Dark Slate"></button>
+            <button class="swatch" data-bg="#000000" style="background:#000000" title="Pure Black"></button>
+            <button class="swatch" data-bg="#1d2b3a" style="background:#1d2b3a" title="Studio Blue"></button>
+            <button class="swatch" data-bg="#cfd6e2" style="background:#cfd6e2" title="Light Gray"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector-section actions-section">
+        <button id="resetCamBtn" class="action-btn">Reset Camera (R)</button>
+      </div>
+
+      <div class="shortcuts-hint">
+        <span><kbd>WASD</kbd> Pan</span>
+        <span><kbd>Q</kbd>/<kbd>E</kbd> Back/Forward</span>
+        <span><kbd>Shift</kbd> Boost</span>
+        <span><kbd>T</kbd> Top</span>
+        <span><kbd>F</kbd> Front</span>
+        <span><kbd>R</kbd> Reset</span>
+        <span><kbd>Esc</kbd> Unpin</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="import-overlay hidden" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="import-card">
+      <h2 id="importTitle">Load Wild Arms 2 disc</h2>
+      <p class="import-copy">
+        No pre-extracted map assets or cached maps were found in this browser.
+        Drop a Wild Arms 2 disc image below, or click to choose one. The disc
+        image is saved in IndexedDB for other Wild Arms 2 viewers, parsed
+        locally in your browser, and the two Filgaia maps are cached too;
+        nothing is uploaded.
+      </p>
+      <div class="drop-zone" id="discDropZone" tabindex="0" role="button" aria-label="Drop or choose a Wild Arms 2 disc .bin file">
+        <div class="drop-icon" aria-hidden="true">⇩</div>
+        <div class="drop-title">Drop Wild Arms 2 .bin here</div>
+        <div class="drop-sub">or click to choose a file · raw MODE2/2352 or ISO 2048 · Disc 1 or Disc 2</div>
+      </div>
+      <input type="file" id="discFileInput" class="hidden" accept=".bin,.iso,application/octet-stream" />
+      <div class="import-status hidden" id="importStatus">
+        <div class="import-status-row">
+          <span id="importStatusText">Reading disc…</span>
+          <span class="mono" id="importProgressText">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="importProgressBar"></div></div>
+      </div>
+      <p class="import-error hidden" id="importError"></p>
+    </div>
+  </div>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

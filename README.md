@@ -1,0 +1,148 @@
+# Wild Arms 2 - Filgaia Toolkit
+
+Interactive browser viewers for Wild Arms 2 (USA) data. Everything runs
+locally in the browser; nothing is uploaded to a server.
+
+## Run
+
+Serve this folder with any static web server. For example, from this folder:
+
+```sh
+php -S 127.0.0.1:8080 -t .
+```
+
+Then open `http://127.0.0.1:8080/`. The landing page links both apps:
+
+- **World Map** — `http://127.0.0.1:8080/map/`
+- **Models** — `http://127.0.0.1:8080/models/`
+
+The viewers load Three.js from a CDN, so the browser needs internet access for
+the viewer modules. Use the `Map` / `Models` switch in the left header to jump
+between the two apps.
+
+## Loading data
+
+Both apps look for their models in the same order:
+
+1. **Shared `assets/` folder** — static files under `assets/wa2/` are used
+   directly when present. The world-map app reads
+   `assets/wa2/models/worldmap_filgaia_1.glb` and
+   `assets/wa2/models/worldmap_filgaia_2.glb`; the models app reads
+   `assets/wa2/manifest.json` and the GLBs under `assets/wa2/models/`.
+   If `assets/wa2/` is absent, the apps continue to the local browser sources
+   below.
+2. **IndexedDB models** — extracted GLBs already cached in this browser (and,
+   for the models app, the manifest and every GLB) are loaded from local
+   storage.
+3. **IndexedDB disc image** — if a Wild Arms 2 `.bin` was saved by either app
+   on the same site, it is parsed in the browser to rebuild and cache the
+   models.
+4. **Disc upload** — otherwise, the app opens a drop/upload dialog asking for
+   a Wild Arms 2 disc image.
+
+### Importing a disc image
+
+Drop the game `.bin` into the dialog, or click the drop area to choose it with a
+normal file picker. Raw `MODE2/2352` images and cooked 2048-byte ISO images are
+supported, from either Disc 1 or Disc 2 (both discs carry the same shared world
+map, stage, and battle archives).
+
+The disc image is stored in IndexedDB first, under the shared `wa2_shared`
+database (`models`, `manifests`, and `disc` stores), so other apps on the same
+site do not have to ask for it again. The parser then runs entirely in your
+browser:
+
+- The **map app** reads `EXE/WILDARM2.EXE`, `STG/STGMAP.BIN`,
+  `STG/OUTMAP.BIN`, and `STG/STGEVT.BIN`, builds both world-map GLBs
+  (terrain, textures, town and landmark props, and field-search item markers),
+  and caches them.
+- The **models app** reads `EXE/WILDARM2.EXE`, `BTL/BATL.BIN`,
+  `STG/STGMAP.BIN`, `STG/OUTMAP.BIN`, and `STG/STGEVT.BIN`, rebuilds the world
+  maps, stages, and BATL models with their textures and animations, and caches
+  the GLBs plus manifest.
+
+Clearing this site's browser data removes the cached disc and models and brings
+the import dialog back.
+
+## Shared controls
+
+Both the map and model viewers share the same camera controls.
+
+| Control | Behaviour |
+| :--- | :--- |
+| `Orbit` / `Pan` | Sets what a left-drag does. Shift+left-drag always pans. Wheel still zooms. |
+| `W` / `A` / `S` / `D`, `Q` / `E` | Pans the view; hold `Shift` to move faster. |
+| `Top` / `T` | Snaps the camera to look straight down. |
+| `Front` / `F` | Snaps the camera to the front view. |
+| `Reset` / `R` | Fits the whole map or the current model. |
+| Orientation gizmo | Click an axis to look along it. |
+| Right panel `Display` | Unlit, pixelated, wireframe, double-sided, grid floor, auto-rotate, camera-pivot look, keep-view, and background swatches. |
+
+## World Map app (`map/`)
+
+Shows both versions of the Filgaia world map — Normal (Disc 1) and Changed
+(Disc 2) — together with named locations, field-search item spots, encounter
+regions, and a coordinate probe.
+
+### Left panel
+
+| Control | Behaviour |
+| :--- | :--- |
+| `Normal · Disc 1` / `Changed · Disc 2` | Swaps the world-map model. The camera stays put while `Keep View on Model Change` is on (default). |
+| Search box | Filters the list by name, nearest place, item description, zone, or formation. |
+| `All` | Lists every named location, resolved item spot, and encounter region. |
+| `Cities` | Lists the named locations only. |
+| `Items` | Lists the Search System item spots only. |
+| `Encounters` | Lists the land and sea encounter regions, sorted by nearest named area and region index. |
+| `Cities` / `Items` / `Encounters` header | In `All`, folds or unfolds that group. |
+| A list row | Frames the camera on that zone. An encounter row also highlights its whole region. Filtering never hides map geometry. |
+| Hover the map | Ray-traces the terrain under the pointer and shows the raw `x/y/z`, the OUTMAP block, the nearest named spot, and the nearest free Slot 3 zone. |
+| Click the map / `Pin` | Freezes the probe at that point and drops a pink pin marker. |
+| `Unpin` / `Esc` | Releases the pin. `Esc` releases the pin before clearing the list selection. |
+| `Grid 16` | Toggles 16-unit snapping. On by default; every retail zone is on that grid. |
+| `Copy XYZ` / `Copy hex` | Copies `x=… y=… z=…` or the six little-endian `x/y/z` bytes. |
+
+### Map data
+
+`map/data/worldmap.json` drives the sidebar and markers. It carries the named
+locations, the Search System reward spots, and the land/sea encounter regions
+with each formation's share of that region's rolls. Both world maps share the
+same zones and encounter tables, so one list drives either model.
+
+Clicking an encounter region frames its box and draws a green translucent area
+over every cell where it can roll. Its row shows the base chance, the possible
+formations with their shares, and the number of distinct monsters (hover for
+their names). A `no encounter` entry is a weighted field that spawns nothing
+and rebuilds the meter. Some regions share one box in pairs; the row names the
+partner so the shared highlight is not mistaken for two overlapping rolls.
+
+The coordinate probe reports raw world coordinates (`x` east, `z` north,
+`0..20480`). Values snap to `16` by default because every retail zone sits on
+that grid; turn `Grid 16` off to read the exact ray hit. `Free zone N` is the
+nearest zone whose object flags are `0` and that draws no prop or name.
+
+## Models app (`models/`)
+
+Shows the Wild Arms 2 models: both Filgaia world maps, 3D stages, characters
+and monsters, large / guardian models, and battle arenas. Characters, monsters,
+arenas, and large models include their BATL animation clips, with timeline
+playback and per-slot animation selection.
+
+### Left panel
+
+| Control | Behaviour |
+| :--- | :--- |
+| Category tabs | `World Maps`, `3D Stages`, `Characters & Monsters`, `Large / Guardians`, `Battle Arenas`. |
+| Search box | Filters by model id, TOC index, label, monster id, or alias name. |
+| A list row | Loads that model and selects its first animation clip when present. |
+| `Prev` / `Next` | Steps through the filtered list. |
+
+### Animation and model shortcuts
+
+| Control | Behaviour |
+| :--- | :--- |
+| `Space` | Plays or pauses the selected animation. |
+| `,` / `.` | Steps one animation frame backward or forward. |
+| `←` / `→` | Selects the previous or next model in the current filter. |
+| Right panel `Animations` | Rest pose or any animation slot; timeline scrubber, playback speed, and loop toggle. |
+| `Reset Camera` | Refits the current model. |

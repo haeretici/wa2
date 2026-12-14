@@ -1,0 +1,8016 @@
+{
+  "title": "Wild Arms 2 — World Map",
+  "subtitle": "Filgaia — locations, field-search items, and encounters",
+  "note": "Cities lists every named world-map spot. Items lists the resolved Search System reward spots. Encounters lists the land and sea regions with each formation's share of rolls inside that region; both disc maps share these zones.",
+  "models": [
+    {
+      "id": "worldmap_filgaia_1",
+      "label": "Filgaia World Map (Normal / Disc 1)",
+      "short": "Normal · Disc 1",
+      "file": "../assets/wa2/models/worldmap_filgaia_1.glb"
+    },
+    {
+      "id": "worldmap_filgaia_2",
+      "label": "Filgaia World Map (Changed / Disc 2)",
+      "short": "Changed · Disc 2",
+      "file": "../assets/wa2/models/worldmap_filgaia_2.glb"
+    }
+  ],
+  "counts": {
+    "city": 69,
+    "item": 35,
+    "encounter": 86,
+    "zone": 119
+  },
+  "zone_list": {
+    "record_size": 8,
+    "stages": [
+      {
+        "stage": 0,
+        "offset": 3576
+      },
+      {
+        "stage": 5,
+        "offset": 1129976
+      }
+    ]
+  },
+  "zones": [
+    {
+      "zone": 0,
+      "x": 1056,
+      "y": -32,
+      "z": 10224,
+      "object": 98,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 1,
+      "x": 1440,
+      "y": -48,
+      "z": 11360,
+      "object": 70,
+      "flags": 43136,
+      "name": "Dark Reason"
+    },
+    {
+      "zone": 2,
+      "x": 1600,
+      "y": -64,
+      "z": 15552,
+      "object": 3,
+      "flags": 0,
+      "name": ""
+    },
+    {
+      "zone": 3,
+      "x": 1664,
+      "y": -96,
+      "z": 10256,
+      "object": 10,
+      "flags": 45184,
+      "name": "Holst"
+    },
+    {
+      "zone": 4,
+      "x": 1952,
+      "y": -160,
+      "z": 10656,
+      "object": 93,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 5,
+      "x": 1984,
+      "y": -80,
+      "z": 15232,
+      "object": 47,
+      "flags": 43136,
+      "name": "Diablo P. Caina"
+    },
+    {
+      "zone": 6,
+      "x": 2208,
+      "y": -32,
+      "z": 11104,
+      "object": 76,
+      "flags": 41984,
+      "name": ""
+    },
+    {
+      "zone": 7,
+      "x": 2272,
+      "y": -32,
+      "z": 11616,
+      "object": 45,
+      "flags": 43136,
+      "name": "Closed Mine Shaft"
+    },
+    {
+      "zone": 8,
+      "x": 2400,
+      "y": -32,
+      "z": 15840,
+      "object": 107,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 9,
+      "x": 2496,
+      "y": -32,
+      "z": 10880,
+      "object": 121,
+      "flags": 0,
+      "name": ""
+    },
+    {
+      "zone": 10,
+      "x": 2624,
+      "y": -96,
+      "z": 10624,
+      "object": 34,
+      "flags": 43136,
+      "name": "Live Reflector"
+    },
+    {
+      "zone": 11,
+      "x": 2784,
+      "y": -96,
+      "z": 6160,
+      "object": 88,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 12,
+      "x": 2944,
+      "y": -48,
+      "z": 15488,
+      "object": 19,
+      "flags": 34944,
+      "name": "Urartu Station"
+    },
+    {
+      "zone": 13,
+      "x": 3008,
+      "y": -32,
+      "z": 14400,
+      "object": 18,
+      "flags": 43136,
+      "name": "Crimson Castle"
+    },
+    {
+      "zone": 14,
+      "x": 3088,
+      "y": -32,
+      "z": 9920,
+      "object": 113,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 15,
+      "x": 3248,
+      "y": -64,
+      "z": 12448,
+      "object": 95,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 16,
+      "x": 3392,
+      "y": -64,
+      "z": 3200,
+      "object": 60,
+      "flags": 43136,
+      "name": "Promised Catacombs"
+    },
+    {
+      "zone": 17,
+      "x": 3584,
+      "y": -80,
+      "z": 5440,
+      "object": 58,
+      "flags": 43136,
+      "name": "Raypoint Wing"
+    },
+    {
+      "zone": 18,
+      "x": 3648,
+      "y": -80,
+      "z": 16832,
+      "object": 17,
+      "flags": 45184,
+      "name": "Guild Galad"
+    },
+    {
+      "zone": 19,
+      "x": 3792,
+      "y": -48,
+      "z": 14928,
+      "object": 112,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 20,
+      "x": 3968,
+      "y": -32,
+      "z": 11328,
+      "object": 97,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 21,
+      "x": 4112,
+      "y": -32,
+      "z": 13984,
+      "object": 66,
+      "flags": 43136,
+      "name": "Werewolf's Den"
+    },
+    {
+      "zone": 22,
+      "x": 4224,
+      "y": -64,
+      "z": 12288,
+      "object": 52,
+      "flags": 43136,
+      "name": "Sacrificial Altar"
+    },
+    {
+      "zone": 23,
+      "x": 4320,
+      "y": -80,
+      "z": 13280,
+      "object": 86,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 24,
+      "x": 4320,
+      "y": -48,
+      "z": 10944,
+      "object": 20,
+      "flags": 43136,
+      "name": "Urartu Station"
+    },
+    {
+      "zone": 25,
+      "x": 4384,
+      "y": -80,
+      "z": 8864,
+      "object": 114,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 26,
+      "x": 4896,
+      "y": -80,
+      "z": 16864,
+      "object": 94,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 27,
+      "x": 4944,
+      "y": -48,
+      "z": 17664,
+      "object": 102,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 28,
+      "x": 5152,
+      "y": -48,
+      "z": 8736,
+      "object": 15,
+      "flags": 45184,
+      "name": "Quartly"
+    },
+    {
+      "zone": 29,
+      "x": 5408,
+      "y": -48,
+      "z": 6304,
+      "object": 118,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 30,
+      "x": 5408,
+      "y": -48,
+      "z": 8032,
+      "object": 101,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 31,
+      "x": 5408,
+      "y": -48,
+      "z": 12256,
+      "object": 63,
+      "flags": 45184,
+      "name": "Island Outpost"
+    },
+    {
+      "zone": 32,
+      "x": 5568,
+      "y": -32,
+      "z": 10688,
+      "object": 40,
+      "flags": 43136,
+      "name": "Lost City Archheim"
+    },
+    {
+      "zone": 33,
+      "x": 5632,
+      "y": -48,
+      "z": 7488,
+      "object": 46,
+      "flags": 43136,
+      "name": "Coffin of 100 Eyes"
+    },
+    {
+      "zone": 34,
+      "x": 5760,
+      "y": -32,
+      "z": 3904,
+      "object": 87,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 35,
+      "x": 5824,
+      "y": -64,
+      "z": 8944,
+      "object": 92,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 36,
+      "x": 5824,
+      "y": -48,
+      "z": 9536,
+      "object": 75,
+      "flags": 43136,
+      "name": "Trapezohedron"
+    },
+    {
+      "zone": 37,
+      "x": 6304,
+      "y": -80,
+      "z": 8672,
+      "object": 103,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 38,
+      "x": 6368,
+      "y": -64,
+      "z": 7632,
+      "object": 108,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 39,
+      "x": 6368,
+      "y": -16,
+      "z": 3104,
+      "object": 84,
+      "flags": 41984,
+      "name": ""
+    },
+    {
+      "zone": 40,
+      "x": 6464,
+      "y": -48,
+      "z": 11072,
+      "object": 16,
+      "flags": 43136,
+      "name": "Slayheim Castle"
+    },
+    {
+      "zone": 41,
+      "x": 6592,
+      "y": -64,
+      "z": 4048,
+      "object": 61,
+      "flags": 43136,
+      "name": "Fab Science Lab"
+    },
+    {
+      "zone": 42,
+      "x": 6720,
+      "y": -32,
+      "z": 6080,
+      "object": 35,
+      "flags": 43136,
+      "name": "Live Reflector"
+    },
+    {
+      "zone": 43,
+      "x": 6752,
+      "y": -48,
+      "z": 16224,
+      "object": 106,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 44,
+      "x": 6848,
+      "y": -80,
+      "z": 9088,
+      "object": 74,
+      "flags": 43136,
+      "name": "Thunder Lion Cage"
+    },
+    {
+      "zone": 45,
+      "x": 6976,
+      "y": -32,
+      "z": 7808,
+      "object": 42,
+      "flags": 43136,
+      "name": "Alchemic Plant"
+    },
+    {
+      "zone": 46,
+      "x": 7040,
+      "y": -112,
+      "z": 14016,
+      "object": 57,
+      "flags": 43136,
+      "name": "Raypoint Geo"
+    },
+    {
+      "zone": 47,
+      "x": 7104,
+      "y": -48,
+      "z": 5440,
+      "object": 11,
+      "flags": 45184,
+      "name": "Sylvaland Castle"
+    },
+    {
+      "zone": 48,
+      "x": 7152,
+      "y": 0,
+      "z": 9712,
+      "object": 81,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 49,
+      "x": 7264,
+      "y": -48,
+      "z": 7328,
+      "object": 44,
+      "flags": 41984,
+      "name": ""
+    },
+    {
+      "zone": 50,
+      "x": 7328,
+      "y": -32,
+      "z": 4720,
+      "object": 100,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 51,
+      "x": 7840,
+      "y": -16,
+      "z": 8432,
+      "object": 43,
+      "flags": 41984,
+      "name": ""
+    },
+    {
+      "zone": 52,
+      "x": 7888,
+      "y": -48,
+      "z": 12336,
+      "object": 111,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 53,
+      "x": 7936,
+      "y": -32,
+      "z": 4912,
+      "object": 109,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 54,
+      "x": 8128,
+      "y": -32,
+      "z": 15936,
+      "object": 4,
+      "flags": 0,
+      "name": ""
+    },
+    {
+      "zone": 55,
+      "x": 8192,
+      "y": -32,
+      "z": 5152,
+      "object": 36,
+      "flags": 43136,
+      "name": "Golgotha Prison"
+    },
+    {
+      "zone": 56,
+      "x": 8256,
+      "y": -128,
+      "z": 7872,
+      "object": 13,
+      "flags": 45184,
+      "name": "Baskar"
+    },
+    {
+      "zone": 57,
+      "x": 8640,
+      "y": -80,
+      "z": 6592,
+      "object": 2,
+      "flags": 0,
+      "name": ""
+    },
+    {
+      "zone": 58,
+      "x": 8704,
+      "y": -128,
+      "z": 7040,
+      "object": 37,
+      "flags": 43136,
+      "name": "Hidden Trial Arena"
+    },
+    {
+      "zone": 59,
+      "x": 8768,
+      "y": -32,
+      "z": 12992,
+      "object": 68,
+      "flags": 43136,
+      "name": "Shining Garden"
+    },
+    {
+      "zone": 60,
+      "x": 8832,
+      "y": -48,
+      "z": 15616,
+      "object": 73,
+      "flags": 43136,
+      "name": "Wind Tiger's Den"
+    },
+    {
+      "zone": 61,
+      "x": 8992,
+      "y": -16,
+      "z": 5536,
+      "object": 69,
+      "flags": 43136,
+      "name": "Abandoned Icebox"
+    },
+    {
+      "zone": 62,
+      "x": 9152,
+      "y": -48,
+      "z": 5056,
+      "object": 12,
+      "flags": 45184,
+      "name": "Halmetz"
+    },
+    {
+      "zone": 63,
+      "x": 9168,
+      "y": -48,
+      "z": 7136,
+      "object": 115,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 64,
+      "x": 9168,
+      "y": -16,
+      "z": 6768,
+      "object": 48,
+      "flags": 43136,
+      "name": "Diablo P. Antenora"
+    },
+    {
+      "zone": 65,
+      "x": 9248,
+      "y": 0,
+      "z": 12528,
+      "object": 80,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 66,
+      "x": 9856,
+      "y": -48,
+      "z": 5728,
+      "object": 116,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 67,
+      "x": 9920,
+      "y": -240,
+      "z": 10368,
+      "object": 62,
+      "flags": 43136,
+      "name": "Spiral Tower"
+    },
+    {
+      "zone": 68,
+      "x": 10288,
+      "y": -32,
+      "z": 7632,
+      "object": 6,
+      "flags": 45184,
+      "name": "T'Bok Village"
+    },
+    {
+      "zone": 69,
+      "x": 10384,
+      "y": -32,
+      "z": 6096,
+      "object": 23,
+      "flags": 34944,
+      "name": "Greenhell"
+    },
+    {
+      "zone": 70,
+      "x": 10400,
+      "y": -32,
+      "z": 15184,
+      "object": 55,
+      "flags": 43136,
+      "name": "Sleeping Volcano"
+    },
+    {
+      "zone": 71,
+      "x": 10432,
+      "y": -96,
+      "z": 4992,
+      "object": 65,
+      "flags": 43136,
+      "name": "Fiery Wreckage"
+    },
+    {
+      "zone": 72,
+      "x": 10688,
+      "y": -48,
+      "z": 9408,
+      "object": 85,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 73,
+      "x": 10752,
+      "y": -48,
+      "z": 10816,
+      "object": 54,
+      "flags": 43136,
+      "name": "Lost Garden"
+    },
+    {
+      "zone": 74,
+      "x": 10784,
+      "y": -32,
+      "z": 6432,
+      "object": 22,
+      "flags": 34944,
+      "name": "Greenhell"
+    },
+    {
+      "zone": 75,
+      "x": 10992,
+      "y": 0,
+      "z": 10304,
+      "object": 79,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 76,
+      "x": 11024,
+      "y": -32,
+      "z": 6672,
+      "object": 78,
+      "flags": 32768,
+      "name": ""
+    },
+    {
+      "zone": 77,
+      "x": 11056,
+      "y": -48,
+      "z": 7088,
+      "object": 77,
+      "flags": 41984,
+      "name": ""
+    },
+    {
+      "zone": 78,
+      "x": 11200,
+      "y": -32,
+      "z": 13648,
+      "object": 32,
+      "flags": 43136,
+      "name": "Live Reflector"
+    },
+    {
+      "zone": 79,
+      "x": 11360,
+      "y": -64,
+      "z": 12960,
+      "object": 105,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 80,
+      "x": 11456,
+      "y": -64,
+      "z": 5968,
+      "object": 119,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 81,
+      "x": 11552,
+      "y": 0,
+      "z": 1248,
+      "object": 67,
+      "flags": 43136,
+      "name": "Meteorite Crater"
+    },
+    {
+      "zone": 82,
+      "x": 11776,
+      "y": -32,
+      "z": 14976,
+      "object": 41,
+      "flags": 43136,
+      "name": "Raline Observatory"
+    },
+    {
+      "zone": 83,
+      "x": 12112,
+      "y": -48,
+      "z": 5184,
+      "object": 38,
+      "flags": 2176,
+      "name": "Gate Bridge"
+    },
+    {
+      "zone": 84,
+      "x": 12128,
+      "y": -80,
+      "z": 14112,
+      "object": 90,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 85,
+      "x": 12608,
+      "y": -48,
+      "z": 6528,
+      "object": 72,
+      "flags": 43136,
+      "name": "Good Luck Zone"
+    },
+    {
+      "zone": 86,
+      "x": 12688,
+      "y": -80,
+      "z": 1296,
+      "object": 96,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 87,
+      "x": 12944,
+      "y": -32,
+      "z": 5936,
+      "object": 91,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 88,
+      "x": 13344,
+      "y": -48,
+      "z": 17312,
+      "object": 99,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 89,
+      "x": 13504,
+      "y": -96,
+      "z": 16704,
+      "object": 31,
+      "flags": 43136,
+      "name": "Live Reflector"
+    },
+    {
+      "zone": 90,
+      "x": 13520,
+      "y": -32,
+      "z": 12224,
+      "object": 24,
+      "flags": 43136,
+      "name": "Sword Cathedral"
+    },
+    {
+      "zone": 91,
+      "x": 13584,
+      "y": -48,
+      "z": 5184,
+      "object": 39,
+      "flags": 2176,
+      "name": "Gate Bridge"
+    },
+    {
+      "zone": 92,
+      "x": 13760,
+      "y": -48,
+      "z": 10688,
+      "object": 33,
+      "flags": 43136,
+      "name": "Live Reflector"
+    },
+    {
+      "zone": 93,
+      "x": 13888,
+      "y": -32,
+      "z": 8896,
+      "object": 59,
+      "flags": 43136,
+      "name": "Raypoint Muse"
+    },
+    {
+      "zone": 94,
+      "x": 14112,
+      "y": -32,
+      "z": 10032,
+      "object": 27,
+      "flags": 34944,
+      "name": "Under Traffic"
+    },
+    {
+      "zone": 95,
+      "x": 14304,
+      "y": -16,
+      "z": 10448,
+      "object": 26,
+      "flags": 43136,
+      "name": "Under Traffic"
+    },
+    {
+      "zone": 96,
+      "x": 14480,
+      "y": -32,
+      "z": 6304,
+      "object": 117,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 97,
+      "x": 14592,
+      "y": -144,
+      "z": 11072,
+      "object": 8,
+      "flags": 45184,
+      "name": "Valeria Chateau"
+    },
+    {
+      "zone": 98,
+      "x": 14656,
+      "y": -32,
+      "z": 9536,
+      "object": 9,
+      "flags": 45184,
+      "name": "Damzen City"
+    },
+    {
+      "zone": 99,
+      "x": 14656,
+      "y": -32,
+      "z": 11072,
+      "object": 1,
+      "flags": 0,
+      "name": ""
+    },
+    {
+      "zone": 100,
+      "x": 14784,
+      "y": -32,
+      "z": 8832,
+      "object": 28,
+      "flags": 43136,
+      "name": "Telepath Tower"
+    },
+    {
+      "zone": 101,
+      "x": 14816,
+      "y": -32,
+      "z": 11776,
+      "object": 7,
+      "flags": 36992,
+      "name": "Town of Meria"
+    },
+    {
+      "zone": 102,
+      "x": 14880,
+      "y": -32,
+      "z": 6560,
+      "object": 14,
+      "flags": 45184,
+      "name": "Sielje Region"
+    },
+    {
+      "zone": 103,
+      "x": 15072,
+      "y": -32,
+      "z": 10592,
+      "object": 21,
+      "flags": 34944,
+      "name": "Withered Ruins"
+    },
+    {
+      "zone": 104,
+      "x": 15232,
+      "y": -48,
+      "z": 15872,
+      "object": 5,
+      "flags": 45184,
+      "name": "Palace Village"
+    },
+    {
+      "zone": 105,
+      "x": 15360,
+      "y": -64,
+      "z": 16640,
+      "object": 56,
+      "flags": 43136,
+      "name": "Raypoint Flam"
+    },
+    {
+      "zone": 106,
+      "x": 15360,
+      "y": -32,
+      "z": 9200,
+      "object": 104,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 107,
+      "x": 15584,
+      "y": -32,
+      "z": 10144,
+      "object": 64,
+      "flags": 45184,
+      "name": "Odd Headquarters"
+    },
+    {
+      "zone": 108,
+      "x": 15648,
+      "y": -80,
+      "z": 15216,
+      "object": 89,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 109,
+      "x": 15904,
+      "y": -32,
+      "z": 7328,
+      "object": 30,
+      "flags": 34944,
+      "name": "Mt. Chug-Chug"
+    },
+    {
+      "zone": 110,
+      "x": 16048,
+      "y": -16,
+      "z": 12992,
+      "object": 110,
+      "flags": 9216,
+      "name": ""
+    },
+    {
+      "zone": 111,
+      "x": 16048,
+      "y": -16,
+      "z": 13056,
+      "object": 25,
+      "flags": 34944,
+      "name": "Illsveil Prison"
+    },
+    {
+      "zone": 112,
+      "x": 16384,
+      "y": -80,
+      "z": 15808,
+      "object": 50,
+      "flags": 43136,
+      "name": "Diablo P. Judecca"
+    },
+    {
+      "zone": 113,
+      "x": 16448,
+      "y": -32,
+      "z": 1968,
+      "object": 51,
+      "flags": 32896,
+      "name": "Heimdal Gazzo"
+    },
+    {
+      "zone": 114,
+      "x": 16608,
+      "y": -80,
+      "z": 9136,
+      "object": 29,
+      "flags": 43136,
+      "name": "Mt. Chug-Chug"
+    },
+    {
+      "zone": 115,
+      "x": 16800,
+      "y": -80,
+      "z": 5120,
+      "object": 53,
+      "flags": 43136,
+      "name": "Grotto of Lourdes"
+    },
+    {
+      "zone": 116,
+      "x": 17600,
+      "y": 0,
+      "z": 7648,
+      "object": 49,
+      "flags": 43136,
+      "name": "Diablo P. Ptolomea"
+    },
+    {
+      "zone": 117,
+      "x": 18240,
+      "y": -16,
+      "z": 18688,
+      "object": 83,
+      "flags": 41984,
+      "name": ""
+    },
+    {
+      "zone": 118,
+      "x": 19872,
+      "y": -80,
+      "z": 8288,
+      "object": 71,
+      "flags": 43136,
+      "name": "Pirate's Warren"
+    }
+  ],
+  "spots": [
+    {
+      "kind": "city",
+      "key": "city:61",
+      "name": "Abandoned Icebox",
+      "zone": 61,
+      "x": 8992,
+      "y": -16,
+      "z": 5536,
+      "glb_x": -1248,
+      "glb_z": -4704,
+      "model_id": 19,
+      "object": 69,
+      "name_id": 80
+    },
+    {
+      "kind": "city",
+      "key": "city:45",
+      "name": "Alchemic Plant",
+      "zone": 45,
+      "x": 6976,
+      "y": -32,
+      "z": 7808,
+      "glb_x": -3264,
+      "glb_z": -2432,
+      "model_id": 25,
+      "object": 42,
+      "name_id": 39
+    },
+    {
+      "kind": "city",
+      "key": "city:56",
+      "name": "Baskar",
+      "zone": 56,
+      "x": 8256,
+      "y": -128,
+      "z": 7872,
+      "glb_x": -1984,
+      "glb_z": -2368,
+      "model_id": 9,
+      "object": 13,
+      "name_id": 16
+    },
+    {
+      "kind": "city",
+      "key": "city:7",
+      "name": "Closed Mine Shaft",
+      "zone": 7,
+      "x": 2272,
+      "y": -32,
+      "z": 11616,
+      "glb_x": -7968,
+      "glb_z": 1376,
+      "model_id": 20,
+      "object": 45,
+      "name_id": 43
+    },
+    {
+      "kind": "city",
+      "key": "city:33",
+      "name": "Coffin of 100 Eyes",
+      "zone": 33,
+      "x": 5632,
+      "y": -48,
+      "z": 7488,
+      "glb_x": -4608,
+      "glb_z": -2752,
+      "model_id": 14,
+      "object": 46,
+      "name_id": 44
+    },
+    {
+      "kind": "city",
+      "key": "city:13",
+      "name": "Crimson Castle",
+      "zone": 13,
+      "x": 3008,
+      "y": -32,
+      "z": 14400,
+      "glb_x": -7232,
+      "glb_z": 4160,
+      "model_id": 6,
+      "object": 18,
+      "name_id": 21
+    },
+    {
+      "kind": "city",
+      "key": "city:98",
+      "name": "Damzen City",
+      "zone": 98,
+      "x": 14656,
+      "y": -32,
+      "z": 9536,
+      "glb_x": 4416,
+      "glb_z": -704,
+      "model_id": 4,
+      "object": 9,
+      "name_id": 12
+    },
+    {
+      "kind": "city",
+      "key": "city:1",
+      "name": "Dark Reason",
+      "zone": 1,
+      "x": 1440,
+      "y": -48,
+      "z": 11360,
+      "glb_x": -8800,
+      "glb_z": 1120,
+      "model_id": 14,
+      "object": 70,
+      "name_id": 81
+    },
+    {
+      "kind": "city",
+      "key": "city:64",
+      "name": "Diablo P. Antenora",
+      "zone": 64,
+      "x": 9168,
+      "y": -16,
+      "z": 6768,
+      "glb_x": -1072,
+      "glb_z": -3472,
+      "model_id": 26,
+      "object": 48,
+      "name_id": 46
+    },
+    {
+      "kind": "city",
+      "key": "city:5",
+      "name": "Diablo P. Caina",
+      "zone": 5,
+      "x": 1984,
+      "y": -80,
+      "z": 15232,
+      "glb_x": -8256,
+      "glb_z": 4992,
+      "model_id": 26,
+      "object": 47,
+      "name_id": 45
+    },
+    {
+      "kind": "city",
+      "key": "city:112",
+      "name": "Diablo P. Judecca",
+      "zone": 112,
+      "x": 16384,
+      "y": -80,
+      "z": 15808,
+      "glb_x": 6144,
+      "glb_z": 5568,
+      "model_id": 26,
+      "object": 50,
+      "name_id": 48
+    },
+    {
+      "kind": "city",
+      "key": "city:116",
+      "name": "Diablo P. Ptolomea",
+      "zone": 116,
+      "x": 17600,
+      "y": 0,
+      "z": 7648,
+      "glb_x": 7360,
+      "glb_z": -2592,
+      "model_id": 26,
+      "object": 49,
+      "name_id": 47
+    },
+    {
+      "kind": "city",
+      "key": "city:41",
+      "name": "Fab Science Lab",
+      "zone": 41,
+      "x": 6592,
+      "y": -64,
+      "z": 4048,
+      "glb_x": -3648,
+      "glb_z": -6192,
+      "model_id": 14,
+      "object": 61,
+      "name_id": 61
+    },
+    {
+      "kind": "city",
+      "key": "city:71",
+      "name": "Fiery Wreckage",
+      "zone": 71,
+      "x": 10432,
+      "y": -96,
+      "z": 4992,
+      "glb_x": 192,
+      "glb_z": -5248,
+      "model_id": 20,
+      "object": 65,
+      "name_id": 76
+    },
+    {
+      "kind": "city",
+      "key": "city:83",
+      "name": "Gate Bridge",
+      "zone": 83,
+      "x": 12112,
+      "y": -48,
+      "z": 5184,
+      "glb_x": 1872,
+      "glb_z": -5056,
+      "model_id": 65535,
+      "object": 38,
+      "name_id": 36
+    },
+    {
+      "kind": "city",
+      "key": "city:91",
+      "name": "Gate Bridge",
+      "zone": 91,
+      "x": 13584,
+      "y": -48,
+      "z": 5184,
+      "glb_x": 3344,
+      "glb_z": -5056,
+      "model_id": 65535,
+      "object": 39,
+      "name_id": 36
+    },
+    {
+      "kind": "city",
+      "key": "city:55",
+      "name": "Golgotha Prison",
+      "zone": 55,
+      "x": 8192,
+      "y": -32,
+      "z": 5152,
+      "glb_x": -2048,
+      "glb_z": -5088,
+      "model_id": 23,
+      "object": 36,
+      "name_id": 32
+    },
+    {
+      "kind": "city",
+      "key": "city:85",
+      "name": "Good Luck Zone",
+      "zone": 85,
+      "x": 12608,
+      "y": -48,
+      "z": 6528,
+      "glb_x": 2368,
+      "glb_z": -3712,
+      "model_id": 22,
+      "object": 72,
+      "name_id": 83
+    },
+    {
+      "kind": "city",
+      "key": "city:69",
+      "name": "Greenhell",
+      "zone": 69,
+      "x": 10384,
+      "y": -32,
+      "z": 6096,
+      "glb_x": 144,
+      "glb_z": -4144,
+      "model_id": 16,
+      "object": 23,
+      "name_id": 24
+    },
+    {
+      "kind": "city",
+      "key": "city:74",
+      "name": "Greenhell",
+      "zone": 74,
+      "x": 10784,
+      "y": -32,
+      "z": 6432,
+      "glb_x": 544,
+      "glb_z": -3808,
+      "model_id": 16,
+      "object": 22,
+      "name_id": 24
+    },
+    {
+      "kind": "city",
+      "key": "city:115",
+      "name": "Grotto of Lourdes",
+      "zone": 115,
+      "x": 16800,
+      "y": -80,
+      "z": 5120,
+      "glb_x": 6560,
+      "glb_z": -5120,
+      "model_id": 14,
+      "object": 53,
+      "name_id": 52
+    },
+    {
+      "kind": "city",
+      "key": "city:18",
+      "name": "Guild Galad",
+      "zone": 18,
+      "x": 3648,
+      "y": -80,
+      "z": 16832,
+      "glb_x": -6592,
+      "glb_z": 6592,
+      "model_id": 12,
+      "object": 17,
+      "name_id": 20
+    },
+    {
+      "kind": "city",
+      "key": "city:62",
+      "name": "Halmetz",
+      "zone": 62,
+      "x": 9152,
+      "y": -48,
+      "z": 5056,
+      "glb_x": -1088,
+      "glb_z": -5184,
+      "model_id": 8,
+      "object": 12,
+      "name_id": 15
+    },
+    {
+      "kind": "city",
+      "key": "city:113",
+      "name": "Heimdal Gazzo",
+      "zone": 113,
+      "x": 16448,
+      "y": -32,
+      "z": 1968,
+      "glb_x": 6208,
+      "glb_z": -8272,
+      "model_id": 27,
+      "object": 51,
+      "name_id": 49
+    },
+    {
+      "kind": "city",
+      "key": "city:58",
+      "name": "Hidden Trial Arena",
+      "zone": 58,
+      "x": 8704,
+      "y": -128,
+      "z": 7040,
+      "glb_x": -1536,
+      "glb_z": -3200,
+      "model_id": 14,
+      "object": 37,
+      "name_id": 34
+    },
+    {
+      "kind": "city",
+      "key": "city:3",
+      "name": "Holst",
+      "zone": 3,
+      "x": 1664,
+      "y": -96,
+      "z": 10256,
+      "glb_x": -8576,
+      "glb_z": 16,
+      "model_id": 5,
+      "object": 10,
+      "name_id": 13
+    },
+    {
+      "kind": "city",
+      "key": "city:111",
+      "name": "Illsveil Prison",
+      "zone": 111,
+      "x": 16048,
+      "y": -16,
+      "z": 13056,
+      "glb_x": 5808,
+      "glb_z": 2816,
+      "model_id": 18,
+      "object": 25,
+      "name_id": 27
+    },
+    {
+      "kind": "city",
+      "key": "city:31",
+      "name": "Island Outpost",
+      "zone": 31,
+      "x": 5408,
+      "y": -48,
+      "z": 12256,
+      "glb_x": -4832,
+      "glb_z": 2016,
+      "model_id": 32,
+      "object": 63,
+      "name_id": 67
+    },
+    {
+      "kind": "city",
+      "key": "city:10",
+      "name": "Live Reflector",
+      "zone": 10,
+      "x": 2624,
+      "y": -96,
+      "z": 10624,
+      "glb_x": -7616,
+      "glb_z": 384,
+      "model_id": 15,
+      "object": 34,
+      "name_id": 31
+    },
+    {
+      "kind": "city",
+      "key": "city:42",
+      "name": "Live Reflector",
+      "zone": 42,
+      "x": 6720,
+      "y": -32,
+      "z": 6080,
+      "glb_x": -3520,
+      "glb_z": -4160,
+      "model_id": 15,
+      "object": 35,
+      "name_id": 31
+    },
+    {
+      "kind": "city",
+      "key": "city:78",
+      "name": "Live Reflector",
+      "zone": 78,
+      "x": 11200,
+      "y": -32,
+      "z": 13648,
+      "glb_x": 960,
+      "glb_z": 3408,
+      "model_id": 15,
+      "object": 32,
+      "name_id": 31
+    },
+    {
+      "kind": "city",
+      "key": "city:89",
+      "name": "Live Reflector",
+      "zone": 89,
+      "x": 13504,
+      "y": -96,
+      "z": 16704,
+      "glb_x": 3264,
+      "glb_z": 6464,
+      "model_id": 15,
+      "object": 31,
+      "name_id": 31
+    },
+    {
+      "kind": "city",
+      "key": "city:92",
+      "name": "Live Reflector",
+      "zone": 92,
+      "x": 13760,
+      "y": -48,
+      "z": 10688,
+      "glb_x": 3520,
+      "glb_z": 448,
+      "model_id": 15,
+      "object": 33,
+      "name_id": 31
+    },
+    {
+      "kind": "city",
+      "key": "city:32",
+      "name": "Lost City Archheim",
+      "zone": 32,
+      "x": 5568,
+      "y": -32,
+      "z": 10688,
+      "glb_x": -4672,
+      "glb_z": 448,
+      "model_id": 24,
+      "object": 40,
+      "name_id": 37
+    },
+    {
+      "kind": "city",
+      "key": "city:73",
+      "name": "Lost Garden",
+      "zone": 73,
+      "x": 10752,
+      "y": -48,
+      "z": 10816,
+      "glb_x": 512,
+      "glb_z": 576,
+      "model_id": 14,
+      "object": 54,
+      "name_id": 53
+    },
+    {
+      "kind": "city",
+      "key": "city:81",
+      "name": "Meteorite Crater",
+      "zone": 81,
+      "x": 11552,
+      "y": 0,
+      "z": 1248,
+      "glb_x": 1312,
+      "glb_z": -8992,
+      "model_id": 20,
+      "object": 67,
+      "name_id": 78
+    },
+    {
+      "kind": "city",
+      "key": "city:109",
+      "name": "Mt. Chug-Chug",
+      "zone": 109,
+      "x": 15904,
+      "y": -32,
+      "z": 7328,
+      "glb_x": 5664,
+      "glb_z": -2912,
+      "model_id": 20,
+      "object": 30,
+      "name_id": 30
+    },
+    {
+      "kind": "city",
+      "key": "city:114",
+      "name": "Mt. Chug-Chug",
+      "zone": 114,
+      "x": 16608,
+      "y": -80,
+      "z": 9136,
+      "glb_x": 6368,
+      "glb_z": -1104,
+      "model_id": 19,
+      "object": 29,
+      "name_id": 30
+    },
+    {
+      "kind": "city",
+      "key": "city:107",
+      "name": "Odd Headquarters",
+      "zone": 107,
+      "x": 15584,
+      "y": -32,
+      "z": 10144,
+      "glb_x": 5344,
+      "glb_z": -96,
+      "model_id": 32,
+      "object": 64,
+      "name_id": 68
+    },
+    {
+      "kind": "city",
+      "key": "city:104",
+      "name": "Palace Village",
+      "zone": 104,
+      "x": 15232,
+      "y": -48,
+      "z": 15872,
+      "glb_x": 4992,
+      "glb_z": 5632,
+      "model_id": 0,
+      "object": 5,
+      "name_id": 1
+    },
+    {
+      "kind": "city",
+      "key": "city:118",
+      "name": "Pirate's Warren",
+      "zone": 118,
+      "x": 19872,
+      "y": -80,
+      "z": 8288,
+      "glb_x": 9632,
+      "glb_z": -1952,
+      "model_id": 14,
+      "object": 71,
+      "name_id": 82
+    },
+    {
+      "kind": "city",
+      "key": "city:16",
+      "name": "Promised Catacombs",
+      "zone": 16,
+      "x": 3392,
+      "y": -64,
+      "z": 3200,
+      "glb_x": -6848,
+      "glb_z": -7040,
+      "model_id": 14,
+      "object": 60,
+      "name_id": 60
+    },
+    {
+      "kind": "city",
+      "key": "city:28",
+      "name": "Quartly",
+      "zone": 28,
+      "x": 5152,
+      "y": -48,
+      "z": 8736,
+      "glb_x": -5088,
+      "glb_z": -1504,
+      "model_id": 11,
+      "object": 15,
+      "name_id": 18
+    },
+    {
+      "kind": "city",
+      "key": "city:82",
+      "name": "Raline Observatory",
+      "zone": 82,
+      "x": 11776,
+      "y": -32,
+      "z": 14976,
+      "glb_x": 1536,
+      "glb_z": 4736,
+      "model_id": 14,
+      "object": 41,
+      "name_id": 38
+    },
+    {
+      "kind": "city",
+      "key": "city:105",
+      "name": "Raypoint Flam",
+      "zone": 105,
+      "x": 15360,
+      "y": -64,
+      "z": 16640,
+      "glb_x": 5120,
+      "glb_z": 6400,
+      "model_id": 28,
+      "object": 56,
+      "name_id": 56
+    },
+    {
+      "kind": "city",
+      "key": "city:46",
+      "name": "Raypoint Geo",
+      "zone": 46,
+      "x": 7040,
+      "y": -112,
+      "z": 14016,
+      "glb_x": -3200,
+      "glb_z": 3776,
+      "model_id": 28,
+      "object": 57,
+      "name_id": 57
+    },
+    {
+      "kind": "city",
+      "key": "city:93",
+      "name": "Raypoint Muse",
+      "zone": 93,
+      "x": 13888,
+      "y": -32,
+      "z": 8896,
+      "glb_x": 3648,
+      "glb_z": -1344,
+      "model_id": 28,
+      "object": 59,
+      "name_id": 59
+    },
+    {
+      "kind": "city",
+      "key": "city:17",
+      "name": "Raypoint Wing",
+      "zone": 17,
+      "x": 3584,
+      "y": -80,
+      "z": 5440,
+      "glb_x": -6656,
+      "glb_z": -4800,
+      "model_id": 30,
+      "object": 58,
+      "name_id": 58
+    },
+    {
+      "kind": "city",
+      "key": "city:22",
+      "name": "Sacrificial Altar",
+      "zone": 22,
+      "x": 4224,
+      "y": -64,
+      "z": 12288,
+      "glb_x": -6016,
+      "glb_z": 2048,
+      "model_id": 14,
+      "object": 52,
+      "name_id": 51
+    },
+    {
+      "kind": "city",
+      "key": "city:59",
+      "name": "Shining Garden",
+      "zone": 59,
+      "x": 8768,
+      "y": -32,
+      "z": 12992,
+      "glb_x": -1472,
+      "glb_z": 2752,
+      "model_id": 22,
+      "object": 68,
+      "name_id": 79
+    },
+    {
+      "kind": "city",
+      "key": "city:102",
+      "name": "Sielje Region",
+      "zone": 102,
+      "x": 14880,
+      "y": -32,
+      "z": 6560,
+      "glb_x": 4640,
+      "glb_z": -3680,
+      "model_id": 10,
+      "object": 14,
+      "name_id": 17
+    },
+    {
+      "kind": "city",
+      "key": "city:40",
+      "name": "Slayheim Castle",
+      "zone": 40,
+      "x": 6464,
+      "y": -48,
+      "z": 11072,
+      "glb_x": -3776,
+      "glb_z": 832,
+      "model_id": 7,
+      "object": 16,
+      "name_id": 19
+    },
+    {
+      "kind": "city",
+      "key": "city:70",
+      "name": "Sleeping Volcano",
+      "zone": 70,
+      "x": 10400,
+      "y": -32,
+      "z": 15184,
+      "glb_x": 160,
+      "glb_z": 4944,
+      "model_id": 19,
+      "object": 55,
+      "name_id": 54
+    },
+    {
+      "kind": "city",
+      "key": "city:67",
+      "name": "Spiral Tower",
+      "zone": 67,
+      "x": 9920,
+      "y": -240,
+      "z": 10368,
+      "glb_x": -320,
+      "glb_z": 128,
+      "model_id": 31,
+      "object": 62,
+      "name_id": 65
+    },
+    {
+      "kind": "city",
+      "key": "city:90",
+      "name": "Sword Cathedral",
+      "zone": 90,
+      "x": 13520,
+      "y": -32,
+      "z": 12224,
+      "glb_x": 3280,
+      "glb_z": 1984,
+      "model_id": 17,
+      "object": 24,
+      "name_id": 26
+    },
+    {
+      "kind": "city",
+      "key": "city:47",
+      "name": "Sylvaland Castle",
+      "zone": 47,
+      "x": 7104,
+      "y": -48,
+      "z": 5440,
+      "glb_x": -3136,
+      "glb_z": -4800,
+      "model_id": 6,
+      "object": 11,
+      "name_id": 14
+    },
+    {
+      "kind": "city",
+      "key": "city:68",
+      "name": "T'Bok Village",
+      "zone": 68,
+      "x": 10288,
+      "y": -32,
+      "z": 7632,
+      "glb_x": 48,
+      "glb_z": -2608,
+      "model_id": 1,
+      "object": 6,
+      "name_id": 2
+    },
+    {
+      "kind": "city",
+      "key": "city:100",
+      "name": "Telepath Tower",
+      "zone": 100,
+      "x": 14784,
+      "y": -32,
+      "z": 8832,
+      "glb_x": 4544,
+      "glb_z": -1408,
+      "model_id": 21,
+      "object": 28,
+      "name_id": 29
+    },
+    {
+      "kind": "city",
+      "key": "city:44",
+      "name": "Thunder Lion Cage",
+      "zone": 44,
+      "x": 6848,
+      "y": -80,
+      "z": 9088,
+      "glb_x": -3392,
+      "glb_z": -1152,
+      "model_id": 14,
+      "object": 74,
+      "name_id": 85
+    },
+    {
+      "kind": "city",
+      "key": "city:101",
+      "name": "Town of Meria",
+      "zone": 101,
+      "x": 14816,
+      "y": -32,
+      "z": 11776,
+      "glb_x": 4576,
+      "glb_z": 1536,
+      "model_id": 2,
+      "object": 7,
+      "name_id": 3
+    },
+    {
+      "kind": "city",
+      "key": "city:36",
+      "name": "Trapezohedron",
+      "zone": 36,
+      "x": 5824,
+      "y": -48,
+      "z": 9536,
+      "glb_x": -4416,
+      "glb_z": -704,
+      "model_id": 29,
+      "object": 75,
+      "name_id": 86
+    },
+    {
+      "kind": "city",
+      "key": "city:94",
+      "name": "Under Traffic",
+      "zone": 94,
+      "x": 14112,
+      "y": -32,
+      "z": 10032,
+      "glb_x": 3872,
+      "glb_z": -208,
+      "model_id": 19,
+      "object": 27,
+      "name_id": 28
+    },
+    {
+      "kind": "city",
+      "key": "city:95",
+      "name": "Under Traffic",
+      "zone": 95,
+      "x": 14304,
+      "y": -16,
+      "z": 10448,
+      "glb_x": 4064,
+      "glb_z": 208,
+      "model_id": 19,
+      "object": 26,
+      "name_id": 28
+    },
+    {
+      "kind": "city",
+      "key": "city:12",
+      "name": "Urartu Station",
+      "zone": 12,
+      "x": 2944,
+      "y": -48,
+      "z": 15488,
+      "glb_x": -7296,
+      "glb_z": 5248,
+      "model_id": 13,
+      "object": 19,
+      "name_id": 22
+    },
+    {
+      "kind": "city",
+      "key": "city:24",
+      "name": "Urartu Station",
+      "zone": 24,
+      "x": 4320,
+      "y": -48,
+      "z": 10944,
+      "glb_x": -5920,
+      "glb_z": 704,
+      "model_id": 13,
+      "object": 20,
+      "name_id": 22
+    },
+    {
+      "kind": "city",
+      "key": "city:97",
+      "name": "Valeria Chateau",
+      "zone": 97,
+      "x": 14592,
+      "y": -144,
+      "z": 11072,
+      "glb_x": 4352,
+      "glb_z": 832,
+      "model_id": 3,
+      "object": 8,
+      "name_id": 6
+    },
+    {
+      "kind": "city",
+      "key": "city:21",
+      "name": "Werewolf's Den",
+      "zone": 21,
+      "x": 4112,
+      "y": -32,
+      "z": 13984,
+      "glb_x": -6128,
+      "glb_z": 3744,
+      "model_id": 19,
+      "object": 66,
+      "name_id": 77
+    },
+    {
+      "kind": "city",
+      "key": "city:60",
+      "name": "Wind Tiger's Den",
+      "zone": 60,
+      "x": 8832,
+      "y": -48,
+      "z": 15616,
+      "glb_x": -1408,
+      "glb_z": 5376,
+      "model_id": 20,
+      "object": 73,
+      "name_id": 84
+    },
+    {
+      "kind": "city",
+      "key": "city:103",
+      "name": "Withered Ruins",
+      "zone": 103,
+      "x": 15072,
+      "y": -32,
+      "z": 10592,
+      "glb_x": 4832,
+      "glb_z": 352,
+      "model_id": 14,
+      "object": 21,
+      "name_id": 23
+    },
+    {
+      "kind": "item",
+      "key": "item:35",
+      "name": "Ambrosia",
+      "zone": 35,
+      "x": 5824,
+      "y": -64,
+      "z": 8944,
+      "glb_x": -4416,
+      "glb_z": -1296,
+      "item_id": 18,
+      "category": "Consumable/Key",
+      "description": "Cures all & restores full HP/Single",
+      "nearest": "Trapezohedron",
+      "distance": 592
+    },
+    {
+      "kind": "item",
+      "key": "item:38",
+      "name": "Bullet Load",
+      "zone": 38,
+      "x": 6368,
+      "y": -64,
+      "z": 7632,
+      "glb_x": -3872,
+      "glb_z": -2608,
+      "item_id": 30,
+      "category": "Consumable/Key",
+      "description": "Reloads an ARM with bullets",
+      "nearest": "Alchemic Plant",
+      "distance": 632
+    },
+    {
+      "kind": "item",
+      "key": "item:53",
+      "name": "Bullet Load",
+      "zone": 53,
+      "x": 7936,
+      "y": -32,
+      "z": 4912,
+      "glb_x": -2304,
+      "glb_z": -5328,
+      "item_id": 30,
+      "category": "Consumable/Key",
+      "description": "Reloads an ARM with bullets",
+      "nearest": "Golgotha Prison",
+      "distance": 350
+    },
+    {
+      "kind": "item",
+      "key": "item:110",
+      "name": "Bullet Load",
+      "zone": 110,
+      "x": 16048,
+      "y": -16,
+      "z": 12992,
+      "glb_x": 5808,
+      "glb_z": 2752,
+      "item_id": 30,
+      "category": "Consumable/Key",
+      "description": "Reloads an ARM with bullets",
+      "nearest": "Illsveil Prison",
+      "distance": 64
+    },
+    {
+      "kind": "item",
+      "key": "item:52",
+      "name": "Bullet Load",
+      "zone": 52,
+      "x": 7888,
+      "y": -48,
+      "z": 12336,
+      "glb_x": -2352,
+      "glb_z": 2096,
+      "item_id": 30,
+      "category": "Consumable/Key",
+      "description": "Reloads an ARM with bullets",
+      "nearest": "Shining Garden",
+      "distance": 1097
+    },
+    {
+      "kind": "item",
+      "key": "item:8",
+      "name": "Bullet Load",
+      "zone": 8,
+      "x": 2400,
+      "y": -32,
+      "z": 15840,
+      "glb_x": -7840,
+      "glb_z": 5600,
+      "item_id": 30,
+      "category": "Consumable/Key",
+      "description": "Reloads an ARM with bullets",
+      "nearest": "Urartu Station",
+      "distance": 647
+    },
+    {
+      "kind": "item",
+      "key": "item:34",
+      "name": "Coin Purse",
+      "zone": 34,
+      "x": 5760,
+      "y": -32,
+      "z": 3904,
+      "glb_x": -4480,
+      "glb_z": -6336,
+      "item_id": 99,
+      "category": "Gear",
+      "description": "2X Gella earned on a 1/3 probability",
+      "nearest": "Fab Science Lab",
+      "distance": 844
+    },
+    {
+      "kind": "item",
+      "key": "item:4",
+      "name": "Crest",
+      "zone": 4,
+      "x": 1952,
+      "y": -160,
+      "z": 10656,
+      "glb_x": -8288,
+      "glb_z": 416,
+      "item_id": 20,
+      "category": "Consumable/Key",
+      "description": "Card for inscribing spells on",
+      "nearest": "Holst",
+      "distance": 492
+    },
+    {
+      "kind": "item",
+      "key": "item:30",
+      "name": "Duplicator",
+      "zone": 30,
+      "x": 5408,
+      "y": -48,
+      "z": 8032,
+      "glb_x": -4832,
+      "glb_z": -2208,
+      "item_id": 46,
+      "category": "Consumable/Key",
+      "description": "Key opens closed doors and chests",
+      "nearest": "Coffin of 100 Eyes",
+      "distance": 588
+    },
+    {
+      "kind": "item",
+      "key": "item:0",
+      "name": "Duplicator",
+      "zone": 0,
+      "x": 1056,
+      "y": -32,
+      "z": 10224,
+      "glb_x": -9184,
+      "glb_z": -16,
+      "item_id": 46,
+      "category": "Consumable/Key",
+      "description": "Key opens closed doors and chests",
+      "nearest": "Holst",
+      "distance": 608
+    },
+    {
+      "kind": "item",
+      "key": "item:88",
+      "name": "Duplicator",
+      "zone": 88,
+      "x": 13344,
+      "y": -48,
+      "z": 17312,
+      "glb_x": 3104,
+      "glb_z": 7072,
+      "item_id": 46,
+      "category": "Consumable/Key",
+      "description": "Key opens closed doors and chests",
+      "nearest": "Live Reflector",
+      "distance": 628
+    },
+    {
+      "kind": "item",
+      "key": "item:50",
+      "name": "Duplicator",
+      "zone": 50,
+      "x": 7328,
+      "y": -32,
+      "z": 4720,
+      "glb_x": -2912,
+      "glb_z": -5520,
+      "item_id": 46,
+      "category": "Consumable/Key",
+      "description": "Key opens closed doors and chests",
+      "nearest": "Sylvaland Castle",
+      "distance": 754
+    },
+    {
+      "kind": "item",
+      "key": "item:20",
+      "name": "Duplicator",
+      "zone": 20,
+      "x": 3968,
+      "y": -32,
+      "z": 11328,
+      "glb_x": -6272,
+      "glb_z": 1088,
+      "item_id": 46,
+      "category": "Consumable/Key",
+      "description": "Key opens closed doors and chests",
+      "nearest": "Urartu Station",
+      "distance": 520
+    },
+    {
+      "kind": "item",
+      "key": "item:23",
+      "name": "Elven Boots",
+      "zone": 23,
+      "x": 4320,
+      "y": -80,
+      "z": 13280,
+      "glb_x": -5920,
+      "glb_z": 3040,
+      "item_id": 104,
+      "category": "Gear",
+      "description": "Gains surprise on a 1/3 probability",
+      "nearest": "Werewolf's Den",
+      "distance": 734
+    },
+    {
+      "kind": "item",
+      "key": "item:87",
+      "name": "Full Carrot",
+      "zone": 87,
+      "x": 12944,
+      "y": -32,
+      "z": 5936,
+      "glb_x": 2704,
+      "glb_z": -4304,
+      "item_id": 28,
+      "category": "Consumable/Key",
+      "description": "Boosts force gage to the MAX",
+      "nearest": "Good Luck Zone",
+      "distance": 680
+    },
+    {
+      "kind": "item",
+      "key": "item:27",
+      "name": "Lucky Card",
+      "zone": 27,
+      "x": 4944,
+      "y": -48,
+      "z": 17664,
+      "glb_x": -5296,
+      "glb_z": 7424,
+      "item_id": 19,
+      "category": "Consumable/Key",
+      "description": "2X EXP and Gella earned in battle",
+      "nearest": "Guild Galad",
+      "distance": 1540
+    },
+    {
+      "kind": "item",
+      "key": "item:79",
+      "name": "Lucky Card",
+      "zone": 79,
+      "x": 11360,
+      "y": -64,
+      "z": 12960,
+      "glb_x": 1120,
+      "glb_z": 2720,
+      "item_id": 19,
+      "category": "Consumable/Key",
+      "description": "2X EXP and Gella earned in battle",
+      "nearest": "Live Reflector",
+      "distance": 706
+    },
+    {
+      "kind": "item",
+      "key": "item:106",
+      "name": "Lucky Card",
+      "zone": 106,
+      "x": 15360,
+      "y": -32,
+      "z": 9200,
+      "glb_x": 5120,
+      "glb_z": -1040,
+      "item_id": 19,
+      "category": "Consumable/Key",
+      "description": "2X EXP and Gella earned in battle",
+      "nearest": "Telepath Tower",
+      "distance": 683
+    },
+    {
+      "kind": "item",
+      "key": "item:37",
+      "name": "Lucky Card",
+      "zone": 37,
+      "x": 6304,
+      "y": -80,
+      "z": 8672,
+      "glb_x": -3936,
+      "glb_z": -1568,
+      "item_id": 19,
+      "category": "Consumable/Key",
+      "description": "2X EXP and Gella earned in battle",
+      "nearest": "Thunder Lion Cage",
+      "distance": 684
+    },
+    {
+      "kind": "item",
+      "key": "item:43",
+      "name": "Lucky Card",
+      "zone": 43,
+      "x": 6752,
+      "y": -48,
+      "z": 16224,
+      "glb_x": -3488,
+      "glb_z": 5984,
+      "item_id": 19,
+      "category": "Consumable/Key",
+      "description": "2X EXP and Gella earned in battle",
+      "nearest": "Wind Tiger's Den",
+      "distance": 2167
+    },
+    {
+      "kind": "item",
+      "key": "item:29",
+      "name": "RES Apple",
+      "zone": 29,
+      "x": 5408,
+      "y": -48,
+      "z": 6304,
+      "glb_x": -4832,
+      "glb_z": -3936,
+      "item_id": 37,
+      "category": "Consumable/Key",
+      "description": "Ups RES/Single",
+      "nearest": "Coffin of 100 Eyes",
+      "distance": 1205
+    },
+    {
+      "kind": "item",
+      "key": "item:80",
+      "name": "RES Apple",
+      "zone": 80,
+      "x": 11456,
+      "y": -64,
+      "z": 5968,
+      "glb_x": 1216,
+      "glb_z": -4272,
+      "item_id": 37,
+      "category": "Consumable/Key",
+      "description": "Ups RES/Single",
+      "nearest": "Greenhell",
+      "distance": 816
+    },
+    {
+      "kind": "item",
+      "key": "item:108",
+      "name": "Scapegoat",
+      "zone": 108,
+      "x": 15648,
+      "y": -80,
+      "z": 15216,
+      "glb_x": 5408,
+      "glb_z": 4976,
+      "item_id": 100,
+      "category": "Gear",
+      "description": "Dies and revives fallen character",
+      "nearest": "Palace Village",
+      "distance": 776
+    },
+    {
+      "kind": "item",
+      "key": "item:84",
+      "name": "Scapegoat",
+      "zone": 84,
+      "x": 12128,
+      "y": -80,
+      "z": 14112,
+      "glb_x": 1888,
+      "glb_z": 3872,
+      "item_id": 100,
+      "category": "Gear",
+      "description": "Dies and revives fallen character",
+      "nearest": "Raline Observatory",
+      "distance": 932
+    },
+    {
+      "kind": "item",
+      "key": "item:11",
+      "name": "Scapegoat",
+      "zone": 11,
+      "x": 2784,
+      "y": -96,
+      "z": 6160,
+      "glb_x": -7456,
+      "glb_z": -4080,
+      "item_id": 100,
+      "category": "Gear",
+      "description": "Dies and revives fallen character",
+      "nearest": "Raypoint Wing",
+      "distance": 1076
+    },
+    {
+      "kind": "item",
+      "key": "item:66",
+      "name": "SOR Apple",
+      "zone": 66,
+      "x": 9856,
+      "y": -48,
+      "z": 5728,
+      "glb_x": -384,
+      "glb_z": -4512,
+      "item_id": 36,
+      "category": "Consumable/Key",
+      "description": "Ups SOR/Single",
+      "nearest": "Greenhell",
+      "distance": 643
+    },
+    {
+      "kind": "item",
+      "key": "item:96",
+      "name": "SOR Apple",
+      "zone": 96,
+      "x": 14480,
+      "y": -32,
+      "z": 6304,
+      "glb_x": 4240,
+      "glb_z": -3936,
+      "item_id": 36,
+      "category": "Consumable/Key",
+      "description": "Ups SOR/Single",
+      "nearest": "Sielje Region",
+      "distance": 474
+    },
+    {
+      "kind": "item",
+      "key": "item:19",
+      "name": "STR Apple",
+      "zone": 19,
+      "x": 3792,
+      "y": -48,
+      "z": 14928,
+      "glb_x": -6448,
+      "glb_z": 4688,
+      "item_id": 34,
+      "category": "Consumable/Key",
+      "description": "Ups STR/Single",
+      "nearest": "Crimson Castle",
+      "distance": 945
+    },
+    {
+      "kind": "item",
+      "key": "item:14",
+      "name": "STR Apple",
+      "zone": 14,
+      "x": 3088,
+      "y": -32,
+      "z": 9920,
+      "glb_x": -7152,
+      "glb_z": -320,
+      "item_id": 34,
+      "category": "Consumable/Key",
+      "description": "Ups STR/Single",
+      "nearest": "Live Reflector",
+      "distance": 843
+    },
+    {
+      "kind": "item",
+      "key": "item:72",
+      "name": "Viper Fang",
+      "zone": 72,
+      "x": 10688,
+      "y": -48,
+      "z": 9408,
+      "glb_x": 448,
+      "glb_z": -832,
+      "item_id": 55,
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 8",
+      "nearest": "Spiral Tower",
+      "distance": 1229
+    },
+    {
+      "kind": "item",
+      "key": "item:63",
+      "name": "VIT Apple",
+      "zone": 63,
+      "x": 9168,
+      "y": -48,
+      "z": 7136,
+      "glb_x": -1072,
+      "glb_z": -3104,
+      "item_id": 35,
+      "category": "Consumable/Key",
+      "description": "Ups VIT/Single",
+      "nearest": "Diablo P. Antenora",
+      "distance": 368
+    },
+    {
+      "kind": "item",
+      "key": "item:25",
+      "name": "VIT Apple",
+      "zone": 25,
+      "x": 4384,
+      "y": -80,
+      "z": 8864,
+      "glb_x": -5856,
+      "glb_z": -1376,
+      "item_id": 35,
+      "category": "Consumable/Key",
+      "description": "Ups VIT/Single",
+      "nearest": "Quartly",
+      "distance": 778
+    },
+    {
+      "kind": "item",
+      "key": "item:26",
+      "name": "War Respite",
+      "zone": 26,
+      "x": 4896,
+      "y": -80,
+      "z": 16864,
+      "glb_x": -5344,
+      "glb_z": 6624,
+      "item_id": 16,
+      "category": "Consumable/Key",
+      "description": "Cures all abnormal states/Single",
+      "nearest": "Guild Galad",
+      "distance": 1248
+    },
+    {
+      "kind": "item",
+      "key": "item:86",
+      "name": "War Respite",
+      "zone": 86,
+      "x": 12688,
+      "y": -80,
+      "z": 1296,
+      "glb_x": 2448,
+      "glb_z": -8944,
+      "item_id": 16,
+      "category": "Consumable/Key",
+      "description": "Cures all abnormal states/Single",
+      "nearest": "Meteorite Crater",
+      "distance": 1137
+    },
+    {
+      "kind": "item",
+      "key": "item:15",
+      "name": "War Respite",
+      "zone": 15,
+      "x": 3248,
+      "y": -64,
+      "z": 12448,
+      "glb_x": -6992,
+      "glb_z": 2208,
+      "item_id": 16,
+      "category": "Consumable/Key",
+      "description": "Cures all abnormal states/Single",
+      "nearest": "Sacrificial Altar",
+      "distance": 989
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:12",
+      "name": "Sea region 12",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 12,
+      "x": 8063,
+      "y": 0,
+      "z": 7821,
+      "x0": 7900,
+      "z0": 7419,
+      "x1": 8226,
+      "z1": 8223,
+      "glb_x": -2177,
+      "glb_z": -2419,
+      "glb_x0": -2340,
+      "glb_z0": -2821,
+      "glb_x1": -2014,
+      "glb_z1": -2017,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 17,
+          "formation": "Kelpie x3",
+          "share": 54.55
+        },
+        {
+          "group": 16,
+          "formation": "Kelpie x2",
+          "share": 45.45
+        }
+      ],
+      "species": [
+        "Kelpie"
+      ],
+      "species_count": 1,
+      "same_box": [
+        26
+      ],
+      "nearest": "Baskar",
+      "distance": 200,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:26",
+      "name": "Sea region 26",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 26,
+      "x": 8063,
+      "y": 0,
+      "z": 7821,
+      "x0": 7900,
+      "z0": 7419,
+      "x1": 8226,
+      "z1": 8223,
+      "glb_x": -2177,
+      "glb_z": -2419,
+      "glb_x0": -2340,
+      "glb_z0": -2821,
+      "glb_x1": -2014,
+      "glb_z1": -2017,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 18,
+          "formation": "Aughisky x2",
+          "share": 27.27
+        },
+        {
+          "group": 19,
+          "formation": "Aughisky x3",
+          "share": 18.18
+        },
+        {
+          "group": 20,
+          "formation": "Aughisky x1 + Kelpie x2",
+          "share": 18.18
+        },
+        {
+          "group": 21,
+          "formation": "Aughisky x2 + Kelpie x1",
+          "share": 18.18
+        },
+        {
+          "group": 16,
+          "formation": "Kelpie x2",
+          "share": 9.09
+        },
+        {
+          "group": 17,
+          "formation": "Kelpie x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Aughisky",
+        "Kelpie"
+      ],
+      "species_count": 2,
+      "same_box": [
+        12
+      ],
+      "nearest": "Baskar",
+      "distance": 200,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:8",
+      "name": "Sea region 8",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 8,
+      "x": 9067,
+      "y": 0,
+      "z": 8988,
+      "x0": 6939,
+      "z0": 8224,
+      "x1": 11196,
+      "z1": 9753,
+      "glb_x": -1173,
+      "glb_z": -1252,
+      "glb_x0": -3301,
+      "glb_z0": -2016,
+      "glb_x1": 956,
+      "glb_z1": -487,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 13,
+          "formation": "Cuttlefish x1",
+          "share": 27.27
+        },
+        {
+          "group": 14,
+          "formation": "Cuttlefish x2",
+          "share": 27.27
+        },
+        {
+          "group": 4,
+          "formation": "Bower x2",
+          "share": 18.18
+        },
+        {
+          "group": 15,
+          "formation": "Cuttlefish x1 + Cuttlefish x1",
+          "share": 18.18
+        },
+        {
+          "group": 5,
+          "formation": "Bower x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Bower",
+        "Cuttlefish"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Baskar",
+      "distance": 1380,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:18",
+      "name": "Land region 18",
+      "table": "land",
+      "table_label": "Land",
+      "index": 18,
+      "x": 5688,
+      "y": 0,
+      "z": 7466,
+      "x0": 3712,
+      "z0": 6228,
+      "x1": 7664,
+      "z1": 8704,
+      "glb_x": -4552,
+      "glb_z": -2774,
+      "glb_x0": -6528,
+      "glb_z0": -4012,
+      "glb_x1": -2576,
+      "glb_z1": -1536,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 189,
+          "formation": "Sand Crab x2",
+          "share": 18.18
+        },
+        {
+          "group": 190,
+          "formation": "Twin Tail x3",
+          "share": 18.18
+        },
+        {
+          "group": 191,
+          "formation": "Ant Lion x2",
+          "share": 18.18
+        },
+        {
+          "group": 192,
+          "formation": "Sand Crab x1 + Twin Tail x1",
+          "share": 18.18
+        },
+        {
+          "group": 193,
+          "formation": "Ant Lion x1 + Twin Tail x1",
+          "share": 18.18
+        },
+        {
+          "group": 194,
+          "formation": "Ant Lion x1 + Sand Crab x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Ant Lion",
+        "Sand Crab",
+        "Twin Tail"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Coffin of 100 Eyes",
+      "distance": 60,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:5",
+      "name": "Land region 5",
+      "table": "land",
+      "table_label": "Land",
+      "index": 5,
+      "x": 2596,
+      "y": 0,
+      "z": 14671,
+      "x0": 1294,
+      "z0": 13920,
+      "x1": 3898,
+      "z1": 15423,
+      "glb_x": -7644,
+      "glb_z": 4431,
+      "glb_x0": -8946,
+      "glb_z0": 3680,
+      "glb_x1": -6342,
+      "glb_z1": 5183,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 227,
+          "formation": "Rock Buster x1 + Jackolantern x1",
+          "share": 36.36
+        },
+        {
+          "group": 228,
+          "formation": "Rock Buster x2",
+          "share": 36.36
+        },
+        {
+          "group": 229,
+          "formation": "Jackolantern x2",
+          "share": 27.27
+        }
+      ],
+      "species": [
+        "Jackolantern",
+        "Rock Buster"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Crimson Castle",
+      "distance": 493,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:4",
+      "name": "Land region 4",
+      "table": "land",
+      "table_label": "Land",
+      "index": 4,
+      "x": 1695,
+      "y": 0,
+      "z": 15648,
+      "x0": 1344,
+      "z0": 15424,
+      "x1": 2047,
+      "z1": 15872,
+      "glb_x": -8545,
+      "glb_z": 5408,
+      "glb_x0": -8896,
+      "glb_z0": 5184,
+      "glb_x1": -8193,
+      "glb_z1": 5632,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 227,
+          "formation": "Rock Buster x1 + Jackolantern x1",
+          "share": 36.36
+        },
+        {
+          "group": 228,
+          "formation": "Rock Buster x2",
+          "share": 36.36
+        },
+        {
+          "group": 229,
+          "formation": "Jackolantern x2",
+          "share": 27.27
+        }
+      ],
+      "species": [
+        "Jackolantern",
+        "Rock Buster"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Diablo P. Caina",
+      "distance": 507,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:39",
+      "name": "Land region 39",
+      "table": "land",
+      "table_label": "Land",
+      "index": 39,
+      "x": 18064,
+      "y": 0,
+      "z": 18752,
+      "x0": 17697,
+      "z0": 18400,
+      "x1": 18432,
+      "z1": 19104,
+      "glb_x": 7824,
+      "glb_z": 8512,
+      "glb_x0": 7457,
+      "glb_z0": 8160,
+      "glb_x1": 8192,
+      "glb_z1": 8864,
+      "chance": 25,
+      "encounters": [
+        {
+          "group": 60,
+          "formation": "Spawn x2",
+          "share": 9.09
+        },
+        {
+          "group": 64,
+          "formation": "Bogey x2",
+          "share": 9.09
+        },
+        {
+          "group": 66,
+          "formation": "Gohm x3",
+          "share": 9.09
+        },
+        {
+          "group": 68,
+          "formation": "Blue Book x2",
+          "share": 9.09
+        },
+        {
+          "group": 365,
+          "formation": "Shanzen x1 + Blackou x1",
+          "share": 9.09
+        },
+        {
+          "group": 447,
+          "formation": "Ninja Hound x3",
+          "share": 9.09
+        },
+        {
+          "group": 448,
+          "formation": "Iron Maiden x2",
+          "share": 9.09
+        },
+        {
+          "group": 450,
+          "formation": "Clay Puppet x2",
+          "share": 9.09
+        },
+        {
+          "group": 510,
+          "formation": "Grabsk x2",
+          "share": 9.09
+        },
+        {
+          "group": 513,
+          "formation": "Targum x2 + Targum x2",
+          "share": 9.09
+        },
+        {
+          "group": 514,
+          "formation": "Primevals x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Blackou",
+        "Blue Book",
+        "Bogey",
+        "Clay Puppet",
+        "Gohm",
+        "Grabsk",
+        "Iron Maiden",
+        "Ninja Hound",
+        "Primevals",
+        "Shanzen",
+        "Spawn",
+        "Targum"
+      ],
+      "species_count": 12,
+      "same_box": [],
+      "nearest": "Diablo P. Judecca",
+      "distance": 3390,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:19",
+      "name": "Sea region 19",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 19,
+      "x": 18182,
+      "y": 0,
+      "z": 18866,
+      "x0": 17399,
+      "z0": 18101,
+      "x1": 18965,
+      "z1": 19631,
+      "glb_x": 7942,
+      "glb_z": 8626,
+      "glb_x0": 7159,
+      "glb_z0": 7861,
+      "glb_x1": 8725,
+      "glb_z1": 9391,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 302,
+          "formation": "Gryphon x2",
+          "share": 27.27
+        },
+        {
+          "group": 288,
+          "formation": "Hrimthurs x2",
+          "share": 18.18
+        },
+        {
+          "group": 303,
+          "formation": "Olvader x3 + Gryphon x1",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 289,
+          "formation": "Hrimthurs x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Gryphon",
+        "Hrimthurs",
+        "Olvader"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Diablo P. Judecca",
+      "distance": 3547,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:22",
+      "name": "Sea region 22",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 22,
+      "x": 17770,
+      "y": 0,
+      "z": 7564,
+      "x0": 17059,
+      "z0": 7069,
+      "x1": 18481,
+      "z1": 8059,
+      "glb_x": 7530,
+      "glb_z": -2676,
+      "glb_x0": 6819,
+      "glb_z0": -3171,
+      "glb_x1": 8241,
+      "glb_z1": -2181,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 41,
+          "formation": "Rahab x2",
+          "share": 27.27
+        },
+        {
+          "group": 42,
+          "formation": "Rahab x3",
+          "share": 27.27
+        },
+        {
+          "group": 43,
+          "formation": "Rahab x2 + Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Olvader",
+        "Rahab"
+      ],
+      "species_count": 2,
+      "same_box": [
+        29
+      ],
+      "nearest": "Diablo P. Ptolomea",
+      "distance": 190,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:29",
+      "name": "Sea region 29",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 29,
+      "x": 17770,
+      "y": 0,
+      "z": 7564,
+      "x0": 17059,
+      "z0": 7069,
+      "x1": 18481,
+      "z1": 8059,
+      "glb_x": 7530,
+      "glb_z": -2676,
+      "glb_x0": 6819,
+      "glb_z0": -3171,
+      "glb_x1": 8241,
+      "glb_z1": -2181,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 44,
+          "formation": "Scylla x1",
+          "share": 27.27
+        },
+        {
+          "group": 41,
+          "formation": "Rahab x2",
+          "share": 18.18
+        },
+        {
+          "group": 42,
+          "formation": "Rahab x3",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 43,
+          "formation": "Rahab x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Olvader",
+        "Rahab",
+        "Scylla"
+      ],
+      "species_count": 3,
+      "same_box": [
+        22
+      ],
+      "nearest": "Diablo P. Ptolomea",
+      "distance": 190,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:21",
+      "name": "Land region 21",
+      "table": "land",
+      "table_label": "Land",
+      "index": 21,
+      "x": 6288,
+      "y": 0,
+      "z": 3787,
+      "x0": 4944,
+      "z0": 2944,
+      "x1": 7632,
+      "z1": 4630,
+      "glb_x": -3952,
+      "glb_z": -6453,
+      "glb_x0": -5296,
+      "glb_z0": -7296,
+      "glb_x1": -2608,
+      "glb_z1": -5610,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 696,
+          "formation": "ShapeShifter x1 + ShapeShifter x1",
+          "share": 24.55
+        },
+        {
+          "group": 681,
+          "formation": "Melchom Lich x1 + Crash Bunny x2",
+          "share": 16.36
+        },
+        {
+          "group": 686,
+          "formation": "Humpty x1 + Dumpty x1",
+          "share": 16.36
+        },
+        {
+          "group": 270,
+          "formation": "Shambler x2 + N.U.E. x1",
+          "share": 8.18
+        },
+        {
+          "group": 271,
+          "formation": "Shambler x1 + N.U.E. x2",
+          "share": 8.18
+        },
+        {
+          "group": 645,
+          "formation": "Item Carrier x1 + Negalord x1",
+          "share": 8.18
+        },
+        {
+          "group": 702,
+          "formation": "Imitator x1 + Dimholnos x2",
+          "share": 8.18
+        },
+        {
+          "group": 268,
+          "formation": "Shambler x1 + Gela Cactus x1",
+          "share": 5.45
+        },
+        {
+          "group": 269,
+          "formation": "Gela Cactus x2",
+          "share": 4.55
+        }
+      ],
+      "species": [
+        "Crash Bunny",
+        "Dimholnos",
+        "Dumpty",
+        "Gela Cactus",
+        "Humpty",
+        "Imitator",
+        "Item Carrier",
+        "Melchom Lich",
+        "N.U.E.",
+        "Negalord",
+        "Shambler",
+        "ShapeShifter"
+      ],
+      "species_count": 12,
+      "same_box": [],
+      "nearest": "Fab Science Lab",
+      "distance": 401,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:28",
+      "name": "Land region 28",
+      "table": "land",
+      "table_label": "Land",
+      "index": 28,
+      "x": 10976,
+      "y": 0,
+      "z": 5147,
+      "x0": 9792,
+      "z0": 4688,
+      "x1": 12160,
+      "z1": 5607,
+      "glb_x": 736,
+      "glb_z": -5093,
+      "glb_x0": -448,
+      "glb_z0": -5552,
+      "glb_x1": 1920,
+      "glb_z1": -4633,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 278,
+          "formation": "Urchin Bug x1 + Melchom x1",
+          "share": 64.55
+        },
+        {
+          "group": 276,
+          "formation": "Melchom x1",
+          "share": 17.27
+        },
+        {
+          "group": 277,
+          "formation": "Melchom x2",
+          "share": 9.55
+        },
+        {
+          "group": 280,
+          "formation": "Urchin Bug x3 + Melchom x1",
+          "share": 8.64
+        }
+      ],
+      "species": [
+        "Melchom",
+        "Urchin Bug"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Fiery Wreckage",
+      "distance": 566,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:35",
+      "name": "Land region 35",
+      "table": "land",
+      "table_label": "Land",
+      "index": 35,
+      "x": 13630,
+      "y": 0,
+      "z": 5221,
+      "x0": 13468,
+      "z0": 4939,
+      "x1": 13792,
+      "z1": 5504,
+      "glb_x": 3390,
+      "glb_z": -5019,
+      "glb_x0": 3228,
+      "glb_z0": -5301,
+      "glb_x1": 3552,
+      "glb_z1": -4736,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 177,
+          "formation": "White Fear x2",
+          "share": 18.18
+        },
+        {
+          "group": 178,
+          "formation": "Wendigo x2",
+          "share": 18.18
+        },
+        {
+          "group": 179,
+          "formation": "Fleurety x3",
+          "share": 18.18
+        },
+        {
+          "group": 180,
+          "formation": "Wendigo x1 + White Fear x1",
+          "share": 18.18
+        },
+        {
+          "group": 181,
+          "formation": "Wendigo x1 + Fleurety x2",
+          "share": 18.18
+        },
+        {
+          "group": 182,
+          "formation": "Fleurety x1 + White Fear x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Fleurety",
+        "Wendigo",
+        "White Fear"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Gate Bridge",
+      "distance": 59,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:20",
+      "name": "Land region 20",
+      "table": "land",
+      "table_label": "Land",
+      "index": 20,
+      "x": 8592,
+      "y": 0,
+      "z": 4464,
+      "x0": 7633,
+      "z0": 3232,
+      "x1": 9552,
+      "z1": 5696,
+      "glb_x": -1648,
+      "glb_z": -5776,
+      "glb_x0": -2607,
+      "glb_z0": -7008,
+      "glb_x1": -688,
+      "glb_z1": -4544,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 155,
+          "formation": "Dwergar x3",
+          "share": 18.18
+        },
+        {
+          "group": 156,
+          "formation": "Man Trap x2",
+          "share": 18.18
+        },
+        {
+          "group": 157,
+          "formation": "Man Trap x3",
+          "share": 18.18
+        },
+        {
+          "group": 158,
+          "formation": "Dwergar x2 + Man Trap x1",
+          "share": 18.18
+        },
+        {
+          "group": 159,
+          "formation": "Dwergar x1 + Man Trap x2",
+          "share": 18.18
+        },
+        {
+          "group": 160,
+          "formation": "Peryton x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Dwergar",
+        "Man Trap",
+        "Peryton"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Golgotha Prison",
+      "distance": 796,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:11",
+      "name": "Sea region 11",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 11,
+      "x": 8207,
+      "y": 0,
+      "z": 6064,
+      "x0": 7042,
+      "z0": 4710,
+      "x1": 9373,
+      "z1": 7418,
+      "glb_x": -2033,
+      "glb_z": -4176,
+      "glb_x0": -3198,
+      "glb_z0": -5530,
+      "glb_x1": -867,
+      "glb_z1": -2822,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 17,
+          "formation": "Kelpie x3",
+          "share": 54.55
+        },
+        {
+          "group": 16,
+          "formation": "Kelpie x2",
+          "share": 45.45
+        }
+      ],
+      "species": [
+        "Kelpie"
+      ],
+      "species_count": 1,
+      "same_box": [
+        25
+      ],
+      "nearest": "Golgotha Prison",
+      "distance": 912,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:25",
+      "name": "Sea region 25",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 25,
+      "x": 8207,
+      "y": 0,
+      "z": 6064,
+      "x0": 7042,
+      "z0": 4710,
+      "x1": 9373,
+      "z1": 7418,
+      "glb_x": -2033,
+      "glb_z": -4176,
+      "glb_x0": -3198,
+      "glb_z0": -5530,
+      "glb_x1": -867,
+      "glb_z1": -2822,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 18,
+          "formation": "Aughisky x2",
+          "share": 27.27
+        },
+        {
+          "group": 19,
+          "formation": "Aughisky x3",
+          "share": 18.18
+        },
+        {
+          "group": 20,
+          "formation": "Aughisky x1 + Kelpie x2",
+          "share": 18.18
+        },
+        {
+          "group": 21,
+          "formation": "Aughisky x2 + Kelpie x1",
+          "share": 18.18
+        },
+        {
+          "group": 16,
+          "formation": "Kelpie x2",
+          "share": 9.09
+        },
+        {
+          "group": 17,
+          "formation": "Kelpie x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Aughisky",
+        "Kelpie"
+      ],
+      "species_count": 2,
+      "same_box": [
+        11
+      ],
+      "nearest": "Golgotha Prison",
+      "distance": 912,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:42",
+      "name": "Land region 42",
+      "table": "land",
+      "table_label": "Land",
+      "index": 42,
+      "x": 8472,
+      "y": 0,
+      "z": 3448,
+      "x0": 8016,
+      "z0": 3232,
+      "x1": 8928,
+      "z1": 3664,
+      "glb_x": -1768,
+      "glb_z": -6792,
+      "glb_x0": -2224,
+      "glb_z0": -7008,
+      "glb_x1": -1312,
+      "glb_z1": -6576,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 211,
+          "formation": "Myrmecoleo x1",
+          "share": 27.27
+        },
+        {
+          "group": 212,
+          "formation": "Myrmecoleo x2",
+          "share": 18.18
+        },
+        {
+          "group": 213,
+          "formation": "Graboid x1",
+          "share": 18.18
+        },
+        {
+          "group": 214,
+          "formation": "Graboid x2",
+          "share": 18.18
+        },
+        {
+          "group": 215,
+          "formation": "Graboid x1 + Myrmecoleo x1",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Graboid",
+        "Myrmecoleo"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Golgotha Prison",
+      "distance": 1727,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:15",
+      "name": "Sea region 15",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 15,
+      "x": 12786,
+      "y": 0,
+      "z": 6551,
+      "x0": 11408,
+      "z0": 5159,
+      "x1": 14164,
+      "z1": 7944,
+      "glb_x": 2546,
+      "glb_z": -3689,
+      "glb_x0": 1168,
+      "glb_z0": -5081,
+      "glb_x1": 3924,
+      "glb_z1": -2296,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 292,
+          "formation": "Hresvelgr x1 + Hresvelgr x1",
+          "share": 27.27
+        },
+        {
+          "group": 293,
+          "formation": "Hresvelgr x2",
+          "share": 18.18
+        },
+        {
+          "group": 304,
+          "formation": "Neptul x2",
+          "share": 18.18
+        },
+        {
+          "group": 305,
+          "formation": "Neptul x3",
+          "share": 18.18
+        },
+        {
+          "group": 306,
+          "formation": "Neptul x2 + Neptul x2",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Hresvelgr",
+        "Neptul"
+      ],
+      "species_count": 2,
+      "same_box": [
+        30
+      ],
+      "nearest": "Good Luck Zone",
+      "distance": 179,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:30",
+      "name": "Sea region 30",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 30,
+      "x": 12786,
+      "y": 0,
+      "z": 6551,
+      "x0": 11408,
+      "z0": 5159,
+      "x1": 14164,
+      "z1": 7944,
+      "glb_x": 2546,
+      "glb_z": -3689,
+      "glb_x0": 1168,
+      "glb_z0": -5081,
+      "glb_x1": 3924,
+      "glb_z1": -2296,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 310,
+          "formation": "Xelas x1",
+          "share": 27.27
+        },
+        {
+          "group": 292,
+          "formation": "Hresvelgr x1 + Hresvelgr x1",
+          "share": 18.18
+        },
+        {
+          "group": 293,
+          "formation": "Hresvelgr x2",
+          "share": 18.18
+        },
+        {
+          "group": 305,
+          "formation": "Neptul x3",
+          "share": 18.18
+        },
+        {
+          "group": 304,
+          "formation": "Neptul x2",
+          "share": 9.09
+        },
+        {
+          "group": 306,
+          "formation": "Neptul x2 + Neptul x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Hresvelgr",
+        "Neptul",
+        "Xelas"
+      ],
+      "species_count": 3,
+      "same_box": [
+        15
+      ],
+      "nearest": "Good Luck Zone",
+      "distance": 179,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:2",
+      "name": "Land region 2",
+      "table": "land",
+      "table_label": "Land",
+      "index": 2,
+      "x": 12090,
+      "y": 0,
+      "z": 6763,
+      "x0": 10713,
+      "z0": 5608,
+      "x1": 13467,
+      "z1": 7919,
+      "glb_x": 1850,
+      "glb_z": -3477,
+      "glb_x0": 473,
+      "glb_z0": -4632,
+      "glb_x1": 3227,
+      "glb_z1": -2321,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 77,
+          "formation": "Balloon x2",
+          "share": 73.27
+        },
+        {
+          "group": 78,
+          "formation": "Balloon x3",
+          "share": 26.45
+        },
+        {
+          "group": 72,
+          "formation": "Pill Bug x1",
+          "share": 0.27
+        }
+      ],
+      "species": [
+        "Balloon",
+        "Pill Bug"
+      ],
+      "species_count": 2,
+      "same_box": [
+        30
+      ],
+      "nearest": "Good Luck Zone",
+      "distance": 569,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:30",
+      "name": "Land region 30",
+      "table": "land",
+      "table_label": "Land",
+      "index": 30,
+      "x": 12090,
+      "y": 0,
+      "z": 6763,
+      "x0": 10713,
+      "z0": 5608,
+      "x1": 13467,
+      "z1": 7919,
+      "glb_x": 1850,
+      "glb_z": -3477,
+      "glb_x0": 473,
+      "glb_z0": -4632,
+      "glb_x1": 3227,
+      "glb_z1": -2321,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 183,
+          "formation": "Triffid x2",
+          "share": 18.18
+        },
+        {
+          "group": 184,
+          "formation": "Triffid x1 + Triffid x1",
+          "share": 18.18
+        },
+        {
+          "group": 185,
+          "formation": "Triffid x3",
+          "share": 18.18
+        },
+        {
+          "group": 186,
+          "formation": "Triffid x2 + Urchin Bug x1",
+          "share": 18.18
+        },
+        {
+          "group": 187,
+          "formation": "Blue Snail x1",
+          "share": 18.18
+        },
+        {
+          "group": 188,
+          "formation": "Urchin Bug x1 + Urchin Bug x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Blue Snail",
+        "Triffid",
+        "Urchin Bug"
+      ],
+      "species_count": 3,
+      "same_box": [
+        2
+      ],
+      "nearest": "Good Luck Zone",
+      "distance": 569,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:37",
+      "name": "Land region 37",
+      "table": "land",
+      "table_label": "Land",
+      "index": 37,
+      "x": 13637,
+      "y": 0,
+      "z": 7400,
+      "x0": 13482,
+      "z0": 7216,
+      "x1": 13792,
+      "z1": 7584,
+      "glb_x": 3397,
+      "glb_z": -2840,
+      "glb_x0": 3242,
+      "glb_z0": -3024,
+      "glb_x1": 3552,
+      "glb_z1": -2656,
+      "chance": 30,
+      "encounters": [
+        {
+          "group": 451,
+          "formation": "Arioch x1",
+          "share": 18.0
+        },
+        {
+          "group": 452,
+          "formation": "Big Critter x1",
+          "share": 18.0
+        },
+        {
+          "group": 453,
+          "formation": "Balam x1",
+          "share": 18.0
+        },
+        {
+          "group": 454,
+          "formation": "Sekmet x1",
+          "share": 10.36
+        },
+        {
+          "group": 455,
+          "formation": "Simurgh x1",
+          "share": 9.0
+        },
+        {
+          "group": 456,
+          "formation": "Beowulf x1",
+          "share": 9.0
+        },
+        {
+          "group": 457,
+          "formation": "Yulungur x1",
+          "share": 9.0
+        },
+        {
+          "group": 491,
+          "formation": "Bad News x1 + Murdoch x1",
+          "share": 8.64
+        }
+      ],
+      "species": [
+        "Arioch",
+        "Bad News",
+        "Balam",
+        "Beowulf",
+        "Big Critter",
+        "Murdoch",
+        "Sekmet",
+        "Simurgh",
+        "Yulungur"
+      ],
+      "species_count": 9,
+      "same_box": [],
+      "nearest": "Good Luck Zone",
+      "distance": 1349,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:27",
+      "name": "Land region 27",
+      "table": "land",
+      "table_label": "Land",
+      "index": 27,
+      "x": 10252,
+      "y": 0,
+      "z": 5873,
+      "x0": 9792,
+      "z0": 5608,
+      "x1": 10712,
+      "z1": 6139,
+      "glb_x": 12,
+      "glb_z": -4367,
+      "glb_x0": -448,
+      "glb_z0": -4632,
+      "glb_x1": 472,
+      "glb_z1": -4101,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 278,
+          "formation": "Urchin Bug x1 + Melchom x1",
+          "share": 64.55
+        },
+        {
+          "group": 276,
+          "formation": "Melchom x1",
+          "share": 17.27
+        },
+        {
+          "group": 277,
+          "formation": "Melchom x2",
+          "share": 9.55
+        },
+        {
+          "group": 280,
+          "formation": "Urchin Bug x3 + Melchom x1",
+          "share": 8.64
+        }
+      ],
+      "species": [
+        "Melchom",
+        "Urchin Bug"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Greenhell",
+      "distance": 259,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:1",
+      "name": "Sea region 1",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 1,
+      "x": 3726,
+      "y": 0,
+      "z": 17112,
+      "x0": 1736,
+      "z0": 15761,
+      "x1": 5716,
+      "z1": 18464,
+      "glb_x": -6514,
+      "glb_z": 6872,
+      "glb_x0": -8504,
+      "glb_z0": 5521,
+      "glb_x1": -4524,
+      "glb_z1": 8224,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 25,
+          "formation": "Crab Bubbler x2",
+          "share": 45.45
+        },
+        {
+          "group": 26,
+          "formation": "Crab Bubbler x1 + Olvader x2",
+          "share": 27.27
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Crab Bubbler",
+        "Olvader"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Guild Galad",
+      "distance": 291,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:3",
+      "name": "Land region 3",
+      "table": "land",
+      "table_label": "Land",
+      "index": 3,
+      "x": 3743,
+      "y": 0,
+      "z": 17177,
+      "x0": 2048,
+      "z0": 15424,
+      "x1": 5439,
+      "z1": 18930,
+      "glb_x": -6497,
+      "glb_z": 6937,
+      "glb_x0": -8192,
+      "glb_z0": 5184,
+      "glb_x1": -4801,
+      "glb_z1": 8690,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 221,
+          "formation": "Uraenus x1",
+          "share": 18.18
+        },
+        {
+          "group": 222,
+          "formation": "Death Tiles x2",
+          "share": 18.18
+        },
+        {
+          "group": 223,
+          "formation": "Death Tiles x3",
+          "share": 18.18
+        },
+        {
+          "group": 224,
+          "formation": "Zabat x2",
+          "share": 18.18
+        },
+        {
+          "group": 225,
+          "formation": "Zabat x3",
+          "share": 18.18
+        },
+        {
+          "group": 226,
+          "formation": "Death Tiles x2 + Zabat x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Death Tiles",
+        "Uraenus",
+        "Zabat"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Guild Galad",
+      "distance": 358,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:21",
+      "name": "Sea region 21",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 21,
+      "x": 18266,
+      "y": 0,
+      "z": 2144,
+      "x0": 16103,
+      "z0": 169,
+      "x1": 20430,
+      "z1": 4120,
+      "glb_x": 8026,
+      "glb_z": -8096,
+      "glb_x0": 5863,
+      "glb_z0": -10071,
+      "glb_x1": 10190,
+      "glb_z1": -6120,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 288,
+          "formation": "Hrimthurs x2",
+          "share": 18.18
+        },
+        {
+          "group": 294,
+          "formation": "Skid Lancer x1",
+          "share": 18.18
+        },
+        {
+          "group": 296,
+          "formation": "Skid Lancer x1 + Skid Lancer x1",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 289,
+          "formation": "Hrimthurs x3",
+          "share": 9.09
+        },
+        {
+          "group": 295,
+          "formation": "Skid Lancer x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Hrimthurs",
+        "Olvader",
+        "Skid Lancer"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Heimdal Gazzo",
+      "distance": 1826,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:22",
+      "name": "Land region 22",
+      "table": "land",
+      "table_label": "Land",
+      "index": 22,
+      "x": 8304,
+      "y": 0,
+      "z": 6840,
+      "x0": 8064,
+      "z0": 6000,
+      "x1": 8544,
+      "z1": 7680,
+      "glb_x": -1936,
+      "glb_z": -3400,
+      "glb_x0": -2176,
+      "glb_z0": -4240,
+      "glb_x1": -1696,
+      "glb_z1": -2560,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 176,
+          "formation": "Owlbear x1 + Tabanga x1",
+          "share": 36.36
+        },
+        {
+          "group": 173,
+          "formation": "Owlbear x2",
+          "share": 27.27
+        },
+        {
+          "group": 174,
+          "formation": "Tabanga x2",
+          "share": 18.18
+        },
+        {
+          "group": 175,
+          "formation": "Tabanga x3",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Owlbear",
+        "Tabanga"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Hidden Trial Arena",
+      "distance": 447,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:9",
+      "name": "Land region 9",
+      "table": "land",
+      "table_label": "Land",
+      "index": 9,
+      "x": 1583,
+      "y": 0,
+      "z": 10632,
+      "x0": 464,
+      "z0": 9120,
+      "x1": 2703,
+      "z1": 12144,
+      "glb_x": -8657,
+      "glb_z": 392,
+      "glb_x0": -9776,
+      "glb_z0": -1120,
+      "glb_x1": -7537,
+      "glb_z1": 1904,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 161,
+          "formation": "Assassin Bug x3",
+          "share": 18.18
+        },
+        {
+          "group": 163,
+          "formation": "Berserker x3",
+          "share": 18.18
+        },
+        {
+          "group": 164,
+          "formation": "Assassin Bug x2 + Berserker x2",
+          "share": 18.18
+        },
+        {
+          "group": 165,
+          "formation": "Berserker x1 + Assassin Bug x3",
+          "share": 18.18
+        },
+        {
+          "group": 172,
+          "formation": "Cockatrice x2",
+          "share": 18.18
+        },
+        {
+          "group": 162,
+          "formation": "Assassin Bug x2 + Assassin Bug x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Assassin Bug",
+        "Berserker",
+        "Cockatrice"
+      ],
+      "species_count": 3,
+      "same_box": [
+        61
+      ],
+      "nearest": "Holst",
+      "distance": 385,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:61",
+      "name": "Land region 61",
+      "table": "land",
+      "table_label": "Land",
+      "index": 61,
+      "x": 1583,
+      "y": 0,
+      "z": 10632,
+      "x0": 464,
+      "z0": 9120,
+      "x1": 2703,
+      "z1": 12144,
+      "glb_x": -8657,
+      "glb_z": 392,
+      "glb_x0": -9776,
+      "glb_z0": -1120,
+      "glb_x1": -7537,
+      "glb_z1": 1904,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 202,
+          "formation": "Rick Gob x3",
+          "share": 18.18
+        },
+        {
+          "group": 204,
+          "formation": "Lindwurm x1",
+          "share": 18.18
+        },
+        {
+          "group": 164,
+          "formation": "Assassin Bug x2 + Berserker x2",
+          "share": 9.09
+        },
+        {
+          "group": 172,
+          "formation": "Cockatrice x2",
+          "share": 9.09
+        },
+        {
+          "group": 201,
+          "formation": "Rick Gob x2",
+          "share": 9.09
+        },
+        {
+          "group": 203,
+          "formation": "Basilisk x2",
+          "share": 9.09
+        },
+        {
+          "group": 205,
+          "formation": "Basilisk x1 + Rick Gob x1",
+          "share": 9.09
+        },
+        {
+          "group": 266,
+          "formation": "Earth Figure x2",
+          "share": 9.09
+        },
+        {
+          "group": 267,
+          "formation": "Earth Figure x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Assassin Bug",
+        "Basilisk",
+        "Berserker",
+        "Cockatrice",
+        "Earth Figure",
+        "Lindwurm",
+        "Rick Gob"
+      ],
+      "species_count": 7,
+      "same_box": [
+        9
+      ],
+      "nearest": "Holst",
+      "distance": 385,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:18",
+      "name": "Sea region 18",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 18,
+      "x": 15907,
+      "y": 0,
+      "z": 12994,
+      "x0": 15340,
+      "z0": 12526,
+      "x1": 16474,
+      "z1": 13462,
+      "glb_x": 5667,
+      "glb_z": 2754,
+      "glb_x0": 5100,
+      "glb_z0": 2286,
+      "glb_x1": 6234,
+      "glb_z1": 3222,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 45,
+          "formation": "Vaget x2",
+          "share": 27.27
+        },
+        {
+          "group": 46,
+          "formation": "Vaget x3",
+          "share": 27.27
+        },
+        {
+          "group": 47,
+          "formation": "Vaget x2 + Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Olvader",
+        "Vaget"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Illsveil Prison",
+      "distance": 154,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:44",
+      "name": "Land region 44",
+      "table": "land",
+      "table_label": "Land",
+      "index": 44,
+      "x": 15872,
+      "y": 0,
+      "z": 12928,
+      "x0": 15104,
+      "z0": 12289,
+      "x1": 16640,
+      "z1": 13568,
+      "glb_x": 5632,
+      "glb_z": 2688,
+      "glb_x0": 4864,
+      "glb_z0": 2049,
+      "glb_x1": 6400,
+      "glb_z1": 3328,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 168,
+          "formation": "Bearcat x2",
+          "share": 27.27
+        },
+        {
+          "group": 167,
+          "formation": "Shambler x2",
+          "share": 18.18
+        },
+        {
+          "group": 169,
+          "formation": "Shambler x3",
+          "share": 18.18
+        },
+        {
+          "group": 170,
+          "formation": "Shambler x1 + Bearcat x1",
+          "share": 18.18
+        },
+        {
+          "group": 171,
+          "formation": "Bearcat x1 + Shambler x1",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Bearcat",
+        "Shambler"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Illsveil Prison",
+      "distance": 218,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:20",
+      "name": "Sea region 20",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 20,
+      "x": 19072,
+      "y": 0,
+      "z": 13139,
+      "x0": 18523,
+      "z0": 10205,
+      "x1": 19621,
+      "z1": 16073,
+      "glb_x": 8832,
+      "glb_z": 2899,
+      "glb_x0": 8283,
+      "glb_z0": -35,
+      "glb_x1": 9381,
+      "glb_z1": 5833,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 294,
+          "formation": "Skid Lancer x1",
+          "share": 27.27
+        },
+        {
+          "group": 295,
+          "formation": "Skid Lancer x2",
+          "share": 27.27
+        },
+        {
+          "group": 296,
+          "formation": "Skid Lancer x1 + Skid Lancer x1",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Olvader",
+        "Skid Lancer"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Illsveil Prison",
+      "distance": 3025,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:41",
+      "name": "Land region 41",
+      "table": "land",
+      "table_label": "Land",
+      "index": 41,
+      "x": 5376,
+      "y": 0,
+      "z": 12240,
+      "x0": 5120,
+      "z0": 12032,
+      "x1": 5632,
+      "z1": 12448,
+      "glb_x": -4864,
+      "glb_z": 2000,
+      "glb_x0": -5120,
+      "glb_z0": 1792,
+      "glb_x1": -4608,
+      "glb_z1": 2208,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 216,
+          "formation": "Saracenian x2",
+          "share": 54.55
+        },
+        {
+          "group": 217,
+          "formation": "Saracenian x3",
+          "share": 45.45
+        }
+      ],
+      "species": [
+        "Saracenian"
+      ],
+      "species_count": 1,
+      "same_box": [],
+      "nearest": "Island Outpost",
+      "distance": 36,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:2",
+      "name": "Sea region 2",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 2,
+      "x": 5362,
+      "y": 0,
+      "z": 12400,
+      "x0": 4890,
+      "z0": 11932,
+      "x1": 5834,
+      "z1": 12868,
+      "glb_x": -4878,
+      "glb_z": 2160,
+      "glb_x0": -5350,
+      "glb_z0": 1692,
+      "glb_x1": -4406,
+      "glb_z1": 2628,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 30,
+          "formation": "Vepar x2",
+          "share": 27.27
+        },
+        {
+          "group": 31,
+          "formation": "Vepar x3",
+          "share": 27.27
+        },
+        {
+          "group": 32,
+          "formation": "Vepar x2 + Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Olvader",
+        "Vepar"
+      ],
+      "species_count": 2,
+      "same_box": [
+        23
+      ],
+      "nearest": "Island Outpost",
+      "distance": 151,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:23",
+      "name": "Sea region 23",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 23,
+      "x": 5362,
+      "y": 0,
+      "z": 12400,
+      "x0": 4890,
+      "z0": 11932,
+      "x1": 5834,
+      "z1": 12868,
+      "glb_x": -4878,
+      "glb_z": 2160,
+      "glb_x0": -5350,
+      "glb_z0": 1692,
+      "glb_x1": -4406,
+      "glb_z1": 2628,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 34,
+          "formation": "Forneus x3",
+          "share": 27.27
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 30,
+          "formation": "Vepar x2",
+          "share": 9.09
+        },
+        {
+          "group": 31,
+          "formation": "Vepar x3",
+          "share": 9.09
+        },
+        {
+          "group": 32,
+          "formation": "Vepar x2 + Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 33,
+          "formation": "Forneus x2",
+          "share": 9.09
+        },
+        {
+          "group": 35,
+          "formation": "Forneus x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Forneus",
+        "Olvader",
+        "Vepar"
+      ],
+      "species_count": 3,
+      "same_box": [
+        2
+      ],
+      "nearest": "Island Outpost",
+      "distance": 151,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:3",
+      "name": "Sea region 3",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 3,
+      "x": 2673,
+      "y": 0,
+      "z": 11186,
+      "x0": 2228,
+      "z0": 10521,
+      "x1": 3119,
+      "z1": 11851,
+      "glb_x": -7567,
+      "glb_z": 946,
+      "glb_x0": -8012,
+      "glb_z0": 281,
+      "glb_x1": -7121,
+      "glb_z1": 1611,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 36,
+          "formation": "Brokel x1",
+          "share": 45.45
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 27.27
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Brokel",
+        "Olvader"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Live Reflector",
+      "distance": 564,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:10",
+      "name": "Land region 10",
+      "table": "land",
+      "table_label": "Land",
+      "index": 10,
+      "x": 2992,
+      "y": 0,
+      "z": 9992,
+      "x0": 2704,
+      "z0": 9120,
+      "x1": 3280,
+      "z1": 10864,
+      "glb_x": -7248,
+      "glb_z": -248,
+      "glb_x0": -7536,
+      "glb_z0": -1120,
+      "glb_x1": -6960,
+      "glb_z1": 624,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 161,
+          "formation": "Assassin Bug x3",
+          "share": 18.18
+        },
+        {
+          "group": 163,
+          "formation": "Berserker x3",
+          "share": 18.18
+        },
+        {
+          "group": 164,
+          "formation": "Assassin Bug x2 + Berserker x2",
+          "share": 18.18
+        },
+        {
+          "group": 165,
+          "formation": "Berserker x1 + Assassin Bug x3",
+          "share": 18.18
+        },
+        {
+          "group": 172,
+          "formation": "Cockatrice x2",
+          "share": 18.18
+        },
+        {
+          "group": 162,
+          "formation": "Assassin Bug x2 + Assassin Bug x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Assassin Bug",
+        "Berserker",
+        "Cockatrice"
+      ],
+      "species_count": 3,
+      "same_box": [
+        62
+      ],
+      "nearest": "Live Reflector",
+      "distance": 731,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:62",
+      "name": "Land region 62",
+      "table": "land",
+      "table_label": "Land",
+      "index": 62,
+      "x": 2992,
+      "y": 0,
+      "z": 9992,
+      "x0": 2704,
+      "z0": 9120,
+      "x1": 3280,
+      "z1": 10864,
+      "glb_x": -7248,
+      "glb_z": -248,
+      "glb_x0": -7536,
+      "glb_z0": -1120,
+      "glb_x1": -6960,
+      "glb_z1": 624,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 202,
+          "formation": "Rick Gob x3",
+          "share": 18.18
+        },
+        {
+          "group": 204,
+          "formation": "Lindwurm x1",
+          "share": 18.18
+        },
+        {
+          "group": 164,
+          "formation": "Assassin Bug x2 + Berserker x2",
+          "share": 9.09
+        },
+        {
+          "group": 172,
+          "formation": "Cockatrice x2",
+          "share": 9.09
+        },
+        {
+          "group": 201,
+          "formation": "Rick Gob x2",
+          "share": 9.09
+        },
+        {
+          "group": 203,
+          "formation": "Basilisk x2",
+          "share": 9.09
+        },
+        {
+          "group": 205,
+          "formation": "Basilisk x1 + Rick Gob x1",
+          "share": 9.09
+        },
+        {
+          "group": 266,
+          "formation": "Earth Figure x2",
+          "share": 9.09
+        },
+        {
+          "group": 267,
+          "formation": "Earth Figure x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Assassin Bug",
+        "Basilisk",
+        "Berserker",
+        "Cockatrice",
+        "Earth Figure",
+        "Lindwurm",
+        "Rick Gob"
+      ],
+      "species_count": 7,
+      "same_box": [
+        10
+      ],
+      "nearest": "Live Reflector",
+      "distance": 731,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:26",
+      "name": "Land region 26",
+      "table": "land",
+      "table_label": "Land",
+      "index": 26,
+      "x": 13207,
+      "y": 0,
+      "z": 10095,
+      "x0": 13056,
+      "z0": 9940,
+      "x1": 13359,
+      "z1": 10251,
+      "glb_x": 2967,
+      "glb_z": -145,
+      "glb_x0": 2816,
+      "glb_z0": -300,
+      "glb_x1": 3119,
+      "glb_z1": 11,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 77,
+          "formation": "Balloon x2",
+          "share": 47.91
+        },
+        {
+          "group": 78,
+          "formation": "Balloon x3",
+          "share": 34.55
+        },
+        {
+          "group": 72,
+          "formation": "Pill Bug x1",
+          "share": 17.55
+        }
+      ],
+      "species": [
+        "Balloon",
+        "Pill Bug"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Live Reflector",
+      "distance": 811,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:7",
+      "name": "Sea region 7",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 7,
+      "x": 10656,
+      "y": 0,
+      "z": 12498,
+      "x0": 8154,
+      "z0": 12148,
+      "x1": 13158,
+      "z1": 12848,
+      "glb_x": 416,
+      "glb_z": 2258,
+      "glb_x0": -2086,
+      "glb_z0": 1908,
+      "glb_x1": 2918,
+      "glb_z1": 2608,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 4,
+          "formation": "Bower x2",
+          "share": 54.55
+        },
+        {
+          "group": 5,
+          "formation": "Bower x3",
+          "share": 45.45
+        }
+      ],
+      "species": [
+        "Bower"
+      ],
+      "species_count": 1,
+      "same_box": [],
+      "nearest": "Live Reflector",
+      "distance": 1272,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:17",
+      "name": "Land region 17",
+      "table": "land",
+      "table_label": "Land",
+      "index": 17,
+      "x": 5533,
+      "y": 0,
+      "z": 10294,
+      "x0": 4545,
+      "z0": 8968,
+      "x1": 6521,
+      "z1": 11621,
+      "glb_x": -4707,
+      "glb_z": 54,
+      "glb_x0": -5695,
+      "glb_z0": -1272,
+      "glb_x1": -3719,
+      "glb_z1": 1381,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 195,
+          "formation": "Remnant x3",
+          "share": 18.18
+        },
+        {
+          "group": 196,
+          "formation": "Necrosaurus x2",
+          "share": 18.18
+        },
+        {
+          "group": 197,
+          "formation": "Macabre x3",
+          "share": 18.18
+        },
+        {
+          "group": 198,
+          "formation": "Necrosaurus x1 + Remnant x1",
+          "share": 18.18
+        },
+        {
+          "group": 199,
+          "formation": "Necrosaurus x1 + Macabre x1",
+          "share": 18.18
+        },
+        {
+          "group": 200,
+          "formation": "Remnant x1 + Macabre x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Macabre",
+        "Necrosaurus",
+        "Remnant"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Lost City Archheim",
+      "distance": 396,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:6",
+      "name": "Sea region 6",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 6,
+      "x": 10265,
+      "y": 0,
+      "z": 10953,
+      "x0": 7097,
+      "z0": 9760,
+      "x1": 13433,
+      "z1": 12147,
+      "glb_x": 25,
+      "glb_z": 713,
+      "glb_x0": -3143,
+      "glb_z0": -480,
+      "glb_x1": 3193,
+      "glb_z1": 1907,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 4,
+          "formation": "Bower x2",
+          "share": 54.55
+        },
+        {
+          "group": 5,
+          "formation": "Bower x3",
+          "share": 45.45
+        }
+      ],
+      "species": [
+        "Bower"
+      ],
+      "species_count": 1,
+      "same_box": [],
+      "nearest": "Lost Garden",
+      "distance": 506,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:24",
+      "name": "Land region 24",
+      "table": "land",
+      "table_label": "Land",
+      "index": 24,
+      "x": 11232,
+      "y": 0,
+      "z": 9431,
+      "x0": 9410,
+      "z0": 7920,
+      "x1": 13055,
+      "z1": 10943,
+      "glb_x": 992,
+      "glb_z": -809,
+      "glb_x0": -830,
+      "glb_z0": -2320,
+      "glb_x1": 2815,
+      "glb_z1": 703,
+      "chance": 15,
+      "encounters": [
+        {
+          "group": 272,
+          "formation": "Agawogdent x1",
+          "share": 16.36
+        },
+        {
+          "group": 274,
+          "formation": "Aello x1 + Pantagruel x2",
+          "share": 16.36
+        },
+        {
+          "group": 671,
+          "formation": "Agion x1 + Agion x1",
+          "share": 10.0
+        },
+        {
+          "group": 688,
+          "formation": "M. Therion x1",
+          "share": 8.18
+        },
+        {
+          "group": 689,
+          "formation": "Grendel x1",
+          "share": 8.18
+        },
+        {
+          "group": 690,
+          "formation": "Wisglover x2",
+          "share": 8.18
+        },
+        {
+          "group": 691,
+          "formation": "A Bao A Qu x1",
+          "share": 8.18
+        },
+        {
+          "group": 692,
+          "formation": "Gasnoid 1st x1",
+          "share": 8.18
+        },
+        {
+          "group": 693,
+          "formation": "Necromicon x2 + Wojanoid x1",
+          "share": 8.18
+        },
+        {
+          "group": 694,
+          "formation": "Wojanoid x1 + Ose x1",
+          "share": 8.18
+        }
+      ],
+      "species": [
+        "A Bao A Qu",
+        "Aello",
+        "Agawogdent",
+        "Agion",
+        "Gasnoid 1st",
+        "Grendel",
+        "M. Therion",
+        "Necromicon",
+        "Ose",
+        "Pantagruel",
+        "Wisglover",
+        "Wojanoid"
+      ],
+      "species_count": 12,
+      "same_box": [],
+      "nearest": "Lost Garden",
+      "distance": 1466,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:31",
+      "name": "Land region 31",
+      "table": "land",
+      "table_label": "Land",
+      "index": 31,
+      "x": 11743,
+      "y": 0,
+      "z": 1200,
+      "x0": 10720,
+      "z0": 674,
+      "x1": 12767,
+      "z1": 1727,
+      "glb_x": 1503,
+      "glb_z": -9040,
+      "glb_x0": 480,
+      "glb_z0": -9566,
+      "glb_x1": 2527,
+      "glb_z1": -8513,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 263,
+          "formation": "Flauros x2",
+          "share": 18.18
+        },
+        {
+          "group": 265,
+          "formation": "Gila Monster x1 + Flauros x1",
+          "share": 18.18
+        },
+        {
+          "group": 209,
+          "formation": "Gila Monster x2",
+          "share": 9.09
+        },
+        {
+          "group": 210,
+          "formation": "Gila Monster x3",
+          "share": 9.09
+        },
+        {
+          "group": 253,
+          "formation": "Babalou x2",
+          "share": 9.09
+        },
+        {
+          "group": 254,
+          "formation": "Babalou x3",
+          "share": 9.09
+        },
+        {
+          "group": 255,
+          "formation": "Gila Monster x2 + Babalou x1",
+          "share": 9.09
+        },
+        {
+          "group": 262,
+          "formation": "Flauros x1",
+          "share": 9.09
+        },
+        {
+          "group": 264,
+          "formation": "Gila Monster x2 + Flauros x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Babalou",
+        "Flauros",
+        "Gila Monster"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Meteorite Crater",
+      "distance": 197,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:16",
+      "name": "Sea region 16",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 16,
+      "x": 11795,
+      "y": 0,
+      "z": 1195,
+      "x0": 10283,
+      "z0": 169,
+      "x1": 13307,
+      "z1": 2221,
+      "glb_x": 1555,
+      "glb_z": -9045,
+      "glb_x0": 43,
+      "glb_z0": -10071,
+      "glb_x1": 3067,
+      "glb_z1": -8019,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 27.27
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 290,
+          "formation": "Muspell x2",
+          "share": 18.18
+        },
+        {
+          "group": 291,
+          "formation": "Muspell x3",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Muspell",
+        "Olvader"
+      ],
+      "species_count": 2,
+      "same_box": [
+        27
+      ],
+      "nearest": "Meteorite Crater",
+      "distance": 249,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:27",
+      "name": "Sea region 27",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 27,
+      "x": 11795,
+      "y": 0,
+      "z": 1195,
+      "x0": 10283,
+      "z0": 169,
+      "x1": 13307,
+      "z1": 2221,
+      "glb_x": 1555,
+      "glb_z": -9045,
+      "glb_x0": 43,
+      "glb_z0": -10071,
+      "glb_x1": 3067,
+      "glb_z1": -8019,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 38,
+          "formation": "Melusine x2",
+          "share": 18.18
+        },
+        {
+          "group": 39,
+          "formation": "Melusine x3",
+          "share": 18.18
+        },
+        {
+          "group": 40,
+          "formation": "Melusine x2 + Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 290,
+          "formation": "Muspell x2",
+          "share": 9.09
+        },
+        {
+          "group": 291,
+          "formation": "Muspell x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Melusine",
+        "Muspell",
+        "Olvader"
+      ],
+      "species_count": 3,
+      "same_box": [
+        16
+      ],
+      "nearest": "Meteorite Crater",
+      "distance": 249,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:32",
+      "name": "Land region 32",
+      "table": "land",
+      "table_label": "Land",
+      "index": 32,
+      "x": 14944,
+      "y": 0,
+      "z": 15959,
+      "x0": 12993,
+      "z0": 14400,
+      "x1": 16896,
+      "z1": 17519,
+      "glb_x": 4704,
+      "glb_z": 5719,
+      "glb_x0": 2753,
+      "glb_z0": 4160,
+      "glb_x1": 6656,
+      "glb_z1": 7279,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 250,
+          "formation": "Fafnir x1",
+          "share": 27.27
+        },
+        {
+          "group": 251,
+          "formation": "Fafnir x2",
+          "share": 27.27
+        },
+        {
+          "group": 169,
+          "formation": "Shambler x3",
+          "share": 18.18
+        },
+        {
+          "group": 252,
+          "formation": "Shambler x1 + Fafnir x1",
+          "share": 18.18
+        },
+        {
+          "group": 167,
+          "formation": "Shambler x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Fafnir",
+        "Shambler"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Palace Village",
+      "distance": 301,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:40",
+      "name": "Land region 40",
+      "table": "land",
+      "table_label": "Land",
+      "index": 40,
+      "x": 19921,
+      "y": 0,
+      "z": 8256,
+      "x0": 19650,
+      "z0": 8064,
+      "x1": 20192,
+      "z1": 8448,
+      "glb_x": 9681,
+      "glb_z": -1984,
+      "glb_x0": 9410,
+      "glb_z0": -2176,
+      "glb_x1": 9952,
+      "glb_z1": -1792,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 259,
+          "formation": "Nybbas x1",
+          "share": 27.27
+        },
+        {
+          "group": 260,
+          "formation": "Nybbas x2",
+          "share": 27.27
+        },
+        {
+          "group": 261,
+          "formation": "Shambler x1 + Nybbas x1",
+          "share": 27.27
+        },
+        {
+          "group": 167,
+          "formation": "Shambler x2",
+          "share": 9.09
+        },
+        {
+          "group": 169,
+          "formation": "Shambler x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Nybbas",
+        "Shambler"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Pirate's Warren",
+      "distance": 59,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:12",
+      "name": "Land region 12",
+      "table": "land",
+      "table_label": "Land",
+      "index": 12,
+      "x": 2624,
+      "y": 0,
+      "z": 3704,
+      "x0": 1536,
+      "z0": 2768,
+      "x1": 3712,
+      "z1": 4640,
+      "glb_x": -7616,
+      "glb_z": -6536,
+      "glb_x0": -8704,
+      "glb_z0": -7472,
+      "glb_x1": -6528,
+      "glb_z1": -5600,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 237,
+          "formation": "Potatohead x2 + Jacklizard x1",
+          "share": 27.27
+        },
+        {
+          "group": 233,
+          "formation": "Jacklizard x1",
+          "share": 18.18
+        },
+        {
+          "group": 234,
+          "formation": "Jacklizard x2",
+          "share": 18.18
+        },
+        {
+          "group": 235,
+          "formation": "Potatohead x2",
+          "share": 18.18
+        },
+        {
+          "group": 236,
+          "formation": "Potatohead x3",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Jacklizard",
+        "Potatohead"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Promised Catacombs",
+      "distance": 919,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:23",
+      "name": "Land region 23",
+      "table": "land",
+      "table_label": "Land",
+      "index": 23,
+      "x": 11304,
+      "y": 0,
+      "z": 14429,
+      "x0": 10321,
+      "z0": 12567,
+      "x1": 12288,
+      "z1": 16291,
+      "glb_x": 1064,
+      "glb_z": 4189,
+      "glb_x0": 81,
+      "glb_z0": 2327,
+      "glb_x1": 2048,
+      "glb_z1": 6051,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 161,
+          "formation": "Assassin Bug x3",
+          "share": 18.18
+        },
+        {
+          "group": 163,
+          "formation": "Berserker x3",
+          "share": 18.18
+        },
+        {
+          "group": 164,
+          "formation": "Assassin Bug x2 + Berserker x2",
+          "share": 18.18
+        },
+        {
+          "group": 165,
+          "formation": "Berserker x1 + Assassin Bug x3",
+          "share": 18.18
+        },
+        {
+          "group": 166,
+          "formation": "Myconid x2",
+          "share": 18.18
+        },
+        {
+          "group": 162,
+          "formation": "Assassin Bug x2 + Assassin Bug x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Assassin Bug",
+        "Berserker",
+        "Myconid"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Raline Observatory",
+      "distance": 722,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:17",
+      "name": "Sea region 17",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 17,
+      "x": 13467,
+      "y": 0,
+      "z": 14889,
+      "x0": 12315,
+      "z0": 13395,
+      "x1": 14619,
+      "z1": 16383,
+      "glb_x": 3227,
+      "glb_z": 4649,
+      "glb_x0": 2075,
+      "glb_z0": 3155,
+      "glb_x1": 4379,
+      "glb_z1": 6143,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 297,
+          "formation": "Oannes x2",
+          "share": 27.27
+        },
+        {
+          "group": 290,
+          "formation": "Muspell x2",
+          "share": 18.18
+        },
+        {
+          "group": 298,
+          "formation": "Olvader x3 + Oannes x1",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 291,
+          "formation": "Muspell x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Muspell",
+        "Oannes",
+        "Olvader"
+      ],
+      "species_count": 3,
+      "same_box": [
+        28
+      ],
+      "nearest": "Raline Observatory",
+      "distance": 1693,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:28",
+      "name": "Sea region 28",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 28,
+      "x": 13467,
+      "y": 0,
+      "z": 14889,
+      "x0": 12315,
+      "z0": 13395,
+      "x1": 14619,
+      "z1": 16383,
+      "glb_x": 3227,
+      "glb_z": 4649,
+      "glb_x0": 2075,
+      "glb_z0": 3155,
+      "glb_x1": 4379,
+      "glb_z1": 6143,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 300,
+          "formation": "Bemzuu x3",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 290,
+          "formation": "Muspell x2",
+          "share": 9.09
+        },
+        {
+          "group": 291,
+          "formation": "Muspell x3",
+          "share": 9.09
+        },
+        {
+          "group": 297,
+          "formation": "Oannes x2",
+          "share": 9.09
+        },
+        {
+          "group": 298,
+          "formation": "Olvader x3 + Oannes x1",
+          "share": 9.09
+        },
+        {
+          "group": 299,
+          "formation": "Bemzuu x2",
+          "share": 9.09
+        },
+        {
+          "group": 301,
+          "formation": "Bemzuu x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Bemzuu",
+        "Muspell",
+        "Oannes",
+        "Olvader"
+      ],
+      "species_count": 4,
+      "same_box": [
+        17
+      ],
+      "nearest": "Raline Observatory",
+      "distance": 1693,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:14",
+      "name": "Land region 14",
+      "table": "land",
+      "table_label": "Land",
+      "index": 14,
+      "x": 6912,
+      "y": 0,
+      "z": 14120,
+      "x0": 6144,
+      "z0": 13392,
+      "x1": 7680,
+      "z1": 14848,
+      "glb_x": -3328,
+      "glb_z": 3880,
+      "glb_x0": -4096,
+      "glb_z0": 3152,
+      "glb_x1": -2560,
+      "glb_z1": 4608,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 246,
+          "formation": "Graboid x1 + Cactus Man x1",
+          "share": 27.27
+        },
+        {
+          "group": 214,
+          "formation": "Graboid x2",
+          "share": 18.18
+        },
+        {
+          "group": 243,
+          "formation": "Graboid x1 + Graboid x1",
+          "share": 18.18
+        },
+        {
+          "group": 244,
+          "formation": "Cactus Man x1",
+          "share": 18.18
+        },
+        {
+          "group": 245,
+          "formation": "Cactus Man x1 + Cactus Man x1",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Cactus Man",
+        "Graboid"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Raypoint Geo",
+      "distance": 165,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:45",
+      "name": "Land region 45",
+      "table": "land",
+      "table_label": "Land",
+      "index": 45,
+      "x": 13926,
+      "y": 0,
+      "z": 8768,
+      "x0": 13643,
+      "z0": 8384,
+      "x1": 14209,
+      "z1": 9153,
+      "glb_x": 3686,
+      "glb_z": -1472,
+      "glb_x0": 3403,
+      "glb_z0": -1856,
+      "glb_x1": 3969,
+      "glb_z1": -1087,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 256,
+          "formation": "Elephantine x1",
+          "share": 27.27
+        },
+        {
+          "group": 257,
+          "formation": "Elephantine x2",
+          "share": 27.27
+        },
+        {
+          "group": 258,
+          "formation": "Graboid x1 + Elephantine x1",
+          "share": 27.27
+        },
+        {
+          "group": 214,
+          "formation": "Graboid x2",
+          "share": 9.09
+        },
+        {
+          "group": 243,
+          "formation": "Graboid x1 + Graboid x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Elephantine",
+        "Graboid"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Raypoint Muse",
+      "distance": 134,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:34",
+      "name": "Land region 34",
+      "table": "land",
+      "table_label": "Land",
+      "index": 34,
+      "x": 13608,
+      "y": 0,
+      "z": 9085,
+      "x0": 13574,
+      "z0": 7920,
+      "x1": 13642,
+      "z1": 10250,
+      "glb_x": 3368,
+      "glb_z": -1155,
+      "glb_x0": 3334,
+      "glb_z0": -2320,
+      "glb_x1": 3402,
+      "glb_z1": 10,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 105,
+          "formation": "Kelaeno x2 + Gob x1",
+          "share": 18.27
+        },
+        {
+          "group": 101,
+          "formation": "Trilobite x3",
+          "share": 17.64
+        },
+        {
+          "group": 106,
+          "formation": "Kelaeno x1 + Gob x2",
+          "share": 17.36
+        },
+        {
+          "group": 99,
+          "formation": "Gob x3",
+          "share": 16.09
+        },
+        {
+          "group": 104,
+          "formation": "Kelaeno x2",
+          "share": 11.09
+        },
+        {
+          "group": 95,
+          "formation": "Gob x2",
+          "share": 9.64
+        },
+        {
+          "group": 107,
+          "formation": "Dakleit x1",
+          "share": 7.73
+        },
+        {
+          "group": 100,
+          "formation": "Trilobite x2",
+          "share": 2.18
+        }
+      ],
+      "species": [
+        "Dakleit",
+        "Gob",
+        "Kelaeno",
+        "Trilobite"
+      ],
+      "species_count": 4,
+      "same_box": [],
+      "nearest": "Raypoint Muse",
+      "distance": 338,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:25",
+      "name": "Land region 25",
+      "table": "land",
+      "table_label": "Land",
+      "index": 25,
+      "x": 13315,
+      "y": 0,
+      "z": 8929,
+      "x0": 13056,
+      "z0": 7920,
+      "x1": 13575,
+      "z1": 9939,
+      "glb_x": 3075,
+      "glb_z": -1311,
+      "glb_x0": 2816,
+      "glb_z0": -2320,
+      "glb_x1": 3335,
+      "glb_z1": -301,
+      "chance": 15,
+      "encounters": [
+        {
+          "group": 272,
+          "formation": "Agawogdent x1",
+          "share": 16.36
+        },
+        {
+          "group": 274,
+          "formation": "Aello x1 + Pantagruel x2",
+          "share": 16.36
+        },
+        {
+          "group": 671,
+          "formation": "Agion x1 + Agion x1",
+          "share": 10.0
+        },
+        {
+          "group": 688,
+          "formation": "M. Therion x1",
+          "share": 8.18
+        },
+        {
+          "group": 689,
+          "formation": "Grendel x1",
+          "share": 8.18
+        },
+        {
+          "group": 690,
+          "formation": "Wisglover x2",
+          "share": 8.18
+        },
+        {
+          "group": 691,
+          "formation": "A Bao A Qu x1",
+          "share": 8.18
+        },
+        {
+          "group": 692,
+          "formation": "Gasnoid 1st x1",
+          "share": 8.18
+        },
+        {
+          "group": 693,
+          "formation": "Necromicon x2 + Wojanoid x1",
+          "share": 8.18
+        },
+        {
+          "group": 694,
+          "formation": "Wojanoid x1 + Ose x1",
+          "share": 8.18
+        }
+      ],
+      "species": [
+        "A Bao A Qu",
+        "Aello",
+        "Agawogdent",
+        "Agion",
+        "Gasnoid 1st",
+        "Grendel",
+        "M. Therion",
+        "Necromicon",
+        "Ose",
+        "Pantagruel",
+        "Wisglover",
+        "Wojanoid"
+      ],
+      "species_count": 12,
+      "same_box": [],
+      "nearest": "Raypoint Muse",
+      "distance": 574,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:10",
+      "name": "Sea region 10",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 10,
+      "x": 12736,
+      "y": 0,
+      "z": 8961,
+      "x0": 11537,
+      "z0": 8170,
+      "x1": 13936,
+      "z1": 9753,
+      "glb_x": 2496,
+      "glb_z": -1279,
+      "glb_x0": 1297,
+      "glb_z0": -2070,
+      "glb_x1": 3696,
+      "glb_z1": -487,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 6,
+          "formation": "Axe Beak x1",
+          "share": 27.27
+        },
+        {
+          "group": 7,
+          "formation": "Axe Beak x2",
+          "share": 27.27
+        },
+        {
+          "group": 4,
+          "formation": "Bower x2",
+          "share": 18.18
+        },
+        {
+          "group": 8,
+          "formation": "Axe Beak x1 + Bower x2",
+          "share": 18.18
+        },
+        {
+          "group": 5,
+          "formation": "Bower x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Axe Beak",
+        "Bower"
+      ],
+      "species_count": 2,
+      "same_box": [
+        24
+      ],
+      "nearest": "Raypoint Muse",
+      "distance": 1154,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:24",
+      "name": "Sea region 24",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 24,
+      "x": 12736,
+      "y": 0,
+      "z": 8961,
+      "x0": 11537,
+      "z0": 8170,
+      "x1": 13936,
+      "z1": 9753,
+      "glb_x": 2496,
+      "glb_z": -1279,
+      "glb_x0": 1297,
+      "glb_z0": -2070,
+      "glb_x1": 3696,
+      "glb_z1": -487,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 6,
+          "formation": "Axe Beak x1",
+          "share": 18.18
+        },
+        {
+          "group": 7,
+          "formation": "Axe Beak x2",
+          "share": 18.18
+        },
+        {
+          "group": 4,
+          "formation": "Bower x2",
+          "share": 9.09
+        },
+        {
+          "group": 5,
+          "formation": "Bower x3",
+          "share": 9.09
+        },
+        {
+          "group": 8,
+          "formation": "Axe Beak x1 + Bower x2",
+          "share": 9.09
+        },
+        {
+          "group": 9,
+          "formation": "Trifindrake x1",
+          "share": 9.09
+        },
+        {
+          "group": 10,
+          "formation": "Trifindrake x2",
+          "share": 9.09
+        },
+        {
+          "group": 11,
+          "formation": "Trifindrake x1 + Axe Beak x1",
+          "share": 9.09
+        },
+        {
+          "group": 12,
+          "formation": "Trifindrake x1 + Bower x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Axe Beak",
+        "Bower",
+        "Trifindrake"
+      ],
+      "species_count": 3,
+      "same_box": [
+        10
+      ],
+      "nearest": "Raypoint Muse",
+      "distance": 1154,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:11",
+      "name": "Land region 11",
+      "table": "land",
+      "table_label": "Land",
+      "index": 11,
+      "x": 3008,
+      "y": 0,
+      "z": 5920,
+      "x0": 2720,
+      "z0": 5632,
+      "x1": 3296,
+      "z1": 6208,
+      "glb_x": -7232,
+      "glb_z": -4320,
+      "glb_x0": -7520,
+      "glb_z0": -4608,
+      "glb_x1": -6944,
+      "glb_z1": -4032,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 207,
+          "formation": "Armordrake x1",
+          "share": 18.18
+        },
+        {
+          "group": 208,
+          "formation": "Gila Monster x1 + Gila Monster x1",
+          "share": 18.18
+        },
+        {
+          "group": 209,
+          "formation": "Gila Monster x2",
+          "share": 18.18
+        },
+        {
+          "group": 210,
+          "formation": "Gila Monster x3",
+          "share": 18.18
+        },
+        {
+          "group": 212,
+          "formation": "Myrmecoleo x2",
+          "share": 18.18
+        },
+        {
+          "group": 213,
+          "formation": "Graboid x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Armordrake",
+        "Gila Monster",
+        "Graboid",
+        "Myrmecoleo"
+      ],
+      "species_count": 4,
+      "same_box": [],
+      "nearest": "Raypoint Wing",
+      "distance": 750,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:46",
+      "name": "Land region 46",
+      "table": "land",
+      "table_label": "Land",
+      "index": 46,
+      "x": 4275,
+      "y": 0,
+      "z": 12072,
+      "x0": 4071,
+      "z0": 11632,
+      "x1": 4480,
+      "z1": 12512,
+      "glb_x": -5965,
+      "glb_z": 1832,
+      "glb_x0": -6169,
+      "glb_z0": 1392,
+      "glb_x1": -5760,
+      "glb_z1": 2272,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 167,
+          "formation": "Shambler x2",
+          "share": 54.55
+        },
+        {
+          "group": 169,
+          "formation": "Shambler x3",
+          "share": 45.45
+        }
+      ],
+      "species": [
+        "Shambler"
+      ],
+      "species_count": 1,
+      "same_box": [],
+      "nearest": "Sacrificial Altar",
+      "distance": 222,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:47",
+      "name": "Land region 47",
+      "table": "land",
+      "table_label": "Land",
+      "index": 47,
+      "x": 4360,
+      "y": 0,
+      "z": 12623,
+      "x0": 4240,
+      "z0": 12513,
+      "x1": 4480,
+      "z1": 12733,
+      "glb_x": -5880,
+      "glb_z": 2383,
+      "glb_x0": -6000,
+      "glb_z0": 2273,
+      "glb_x1": -5760,
+      "glb_z1": 2493,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 77,
+          "formation": "Balloon x2",
+          "share": 47.91
+        },
+        {
+          "group": 78,
+          "formation": "Balloon x3",
+          "share": 34.55
+        },
+        {
+          "group": 72,
+          "formation": "Pill Bug x1",
+          "share": 17.55
+        }
+      ],
+      "species": [
+        "Balloon",
+        "Pill Bug"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Sacrificial Altar",
+      "distance": 362,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:7",
+      "name": "Land region 7",
+      "table": "land",
+      "table_label": "Land",
+      "index": 7,
+      "x": 3443,
+      "y": 0,
+      "z": 12248,
+      "x0": 2816,
+      "z0": 10865,
+      "x1": 4070,
+      "z1": 13631,
+      "glb_x": -6797,
+      "glb_z": 2008,
+      "glb_x0": -7424,
+      "glb_z0": 625,
+      "glb_x1": -6170,
+      "glb_z1": 3391,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 230,
+          "formation": "Bockle x3",
+          "share": 9.09
+        },
+        {
+          "group": 650,
+          "formation": "Dalawa Bunny x1 + Nosferatu x1",
+          "share": 9.09
+        },
+        {
+          "group": 651,
+          "formation": "Albion x1 + Bamulvris x1",
+          "share": 9.09
+        },
+        {
+          "group": 653,
+          "formation": "Pumpkinhead x2 + Aaman x1",
+          "share": 9.09
+        },
+        {
+          "group": 655,
+          "formation": "Zazan Bronzo x2 + Albion x1",
+          "share": 9.09
+        },
+        {
+          "group": 661,
+          "formation": "Nosferatu x1",
+          "share": 9.09
+        },
+        {
+          "group": 662,
+          "formation": "Belphegor x1 + Chrysalis x3",
+          "share": 9.09
+        },
+        {
+          "group": 663,
+          "formation": "Chrysalis x2 + Geldam x2",
+          "share": 9.09
+        },
+        {
+          "group": 665,
+          "formation": "Eldersing x2",
+          "share": 9.09
+        },
+        {
+          "group": 683,
+          "formation": "Justa x2 + Baphomet x1",
+          "share": 9.09
+        },
+        {
+          "group": 685,
+          "formation": "Agungaluda x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Aaman",
+        "Agungaluda",
+        "Albion",
+        "Bamulvris",
+        "Baphomet",
+        "Belphegor",
+        "Bockle",
+        "Chrysalis",
+        "Dalawa Bunny",
+        "Eldersing",
+        "Geldam",
+        "Justa",
+        "Nosferatu",
+        "Pumpkinhead",
+        "Zazan Bronzo"
+      ],
+      "species_count": 15,
+      "same_box": [],
+      "nearest": "Sacrificial Altar",
+      "distance": 782,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:15",
+      "name": "Land region 15",
+      "table": "land",
+      "table_label": "Land",
+      "index": 15,
+      "x": 8904,
+      "y": 0,
+      "z": 12478,
+      "x0": 7568,
+      "z0": 11696,
+      "x1": 10240,
+      "z1": 13260,
+      "glb_x": -1336,
+      "glb_z": 2238,
+      "glb_x0": -2672,
+      "glb_z0": 1456,
+      "glb_x1": 0,
+      "glb_z1": 3020,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 247,
+          "formation": "Carbuncle x3",
+          "share": 27.27
+        },
+        {
+          "group": 248,
+          "formation": "Carbuncle x2 + Carbuncle x1",
+          "share": 27.27
+        },
+        {
+          "group": 249,
+          "formation": "Carbuncle x2 + Graboid x1",
+          "share": 27.27
+        },
+        {
+          "group": 214,
+          "formation": "Graboid x2",
+          "share": 9.09
+        },
+        {
+          "group": 243,
+          "formation": "Graboid x1 + Graboid x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Carbuncle",
+        "Graboid"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Shining Garden",
+      "distance": 532,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:36",
+      "name": "Land region 36",
+      "table": "land",
+      "table_label": "Land",
+      "index": 36,
+      "x": 15544,
+      "y": 0,
+      "z": 6429,
+      "x0": 13793,
+      "z0": 4939,
+      "x1": 17296,
+      "z1": 7919,
+      "glb_x": 5304,
+      "glb_z": -3811,
+      "glb_x0": 3553,
+      "glb_z0": -5301,
+      "glb_x1": 7056,
+      "glb_z1": -2321,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 177,
+          "formation": "White Fear x2",
+          "share": 18.18
+        },
+        {
+          "group": 178,
+          "formation": "Wendigo x2",
+          "share": 18.18
+        },
+        {
+          "group": 179,
+          "formation": "Fleurety x3",
+          "share": 18.18
+        },
+        {
+          "group": 180,
+          "formation": "Wendigo x1 + White Fear x1",
+          "share": 18.18
+        },
+        {
+          "group": 181,
+          "formation": "Wendigo x1 + Fleurety x2",
+          "share": 18.18
+        },
+        {
+          "group": 182,
+          "formation": "Fleurety x1 + White Fear x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Fleurety",
+        "Wendigo",
+        "White Fear"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Sielje Region",
+      "distance": 677,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:51",
+      "name": "Land region 51",
+      "table": "land",
+      "table_label": "Land",
+      "index": 51,
+      "x": 7232,
+      "y": 0,
+      "z": 10294,
+      "x0": 7195,
+      "z0": 8968,
+      "x1": 7270,
+      "z1": 11621,
+      "glb_x": -3008,
+      "glb_z": 54,
+      "glb_x0": -3045,
+      "glb_z0": -1272,
+      "glb_x1": -2970,
+      "glb_z1": 1381,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 195,
+          "formation": "Remnant x3",
+          "share": 18.18
+        },
+        {
+          "group": 196,
+          "formation": "Necrosaurus x2",
+          "share": 18.18
+        },
+        {
+          "group": 197,
+          "formation": "Macabre x3",
+          "share": 18.18
+        },
+        {
+          "group": 198,
+          "formation": "Necrosaurus x1 + Remnant x1",
+          "share": 18.18
+        },
+        {
+          "group": 199,
+          "formation": "Necrosaurus x1 + Macabre x1",
+          "share": 18.18
+        },
+        {
+          "group": 200,
+          "formation": "Remnant x1 + Macabre x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Macabre",
+        "Necrosaurus",
+        "Remnant"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Slayheim Castle",
+      "distance": 1093,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:48",
+      "name": "Land region 48",
+      "table": "land",
+      "table_label": "Land",
+      "index": 48,
+      "x": 13696,
+      "y": 0,
+      "z": 12880,
+      "x0": 13056,
+      "z0": 12289,
+      "x1": 14336,
+      "z1": 13471,
+      "glb_x": 3456,
+      "glb_z": 2640,
+      "glb_x0": 2816,
+      "glb_z0": 2049,
+      "glb_x1": 4096,
+      "glb_z1": 3231,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 77,
+          "formation": "Balloon x2",
+          "share": 47.91
+        },
+        {
+          "group": 78,
+          "formation": "Balloon x3",
+          "share": 34.55
+        },
+        {
+          "group": 72,
+          "formation": "Pill Bug x1",
+          "share": 17.55
+        }
+      ],
+      "species": [
+        "Balloon",
+        "Pill Bug"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Sword Cathedral",
+      "distance": 679,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:19",
+      "name": "Land region 19",
+      "table": "land",
+      "table_label": "Land",
+      "index": 19,
+      "x": 6920,
+      "y": 0,
+      "z": 5433,
+      "x0": 6208,
+      "z0": 4634,
+      "x1": 7632,
+      "z1": 6233,
+      "glb_x": -3320,
+      "glb_z": -4807,
+      "glb_x0": -4032,
+      "glb_z0": -5606,
+      "glb_x1": -2608,
+      "glb_z1": -4007,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 155,
+          "formation": "Dwergar x3",
+          "share": 18.18
+        },
+        {
+          "group": 156,
+          "formation": "Man Trap x2",
+          "share": 18.18
+        },
+        {
+          "group": 157,
+          "formation": "Man Trap x3",
+          "share": 18.18
+        },
+        {
+          "group": 158,
+          "formation": "Dwergar x2 + Man Trap x1",
+          "share": 18.18
+        },
+        {
+          "group": 159,
+          "formation": "Dwergar x1 + Man Trap x2",
+          "share": 18.18
+        },
+        {
+          "group": 160,
+          "formation": "Peryton x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Dwergar",
+        "Man Trap",
+        "Peryton"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Sylvaland Castle",
+      "distance": 184,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:4",
+      "name": "Sea region 4",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 4,
+      "x": 5971,
+      "y": 0,
+      "z": 5171,
+      "x0": 5008,
+      "z0": 4019,
+      "x1": 6934,
+      "z1": 6323,
+      "glb_x": -4269,
+      "glb_z": -5069,
+      "glb_x0": -5232,
+      "glb_z0": -6221,
+      "glb_x1": -3306,
+      "glb_z1": -3917,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 37,
+          "formation": "Deep One x2",
+          "share": 45.45
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 27.27
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Deep One",
+        "Olvader"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Sylvaland Castle",
+      "distance": 1164,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:9",
+      "name": "Sea region 9",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 9,
+      "x": 9955,
+      "y": 0,
+      "z": 7697,
+      "x0": 8324,
+      "z0": 7172,
+      "x1": 11587,
+      "z1": 8223,
+      "glb_x": -285,
+      "glb_z": -2543,
+      "glb_x0": -1916,
+      "glb_z0": -3068,
+      "glb_x1": 1347,
+      "glb_z1": -2017,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 13,
+          "formation": "Cuttlefish x1",
+          "share": 27.27
+        },
+        {
+          "group": 14,
+          "formation": "Cuttlefish x2",
+          "share": 27.27
+        },
+        {
+          "group": 4,
+          "formation": "Bower x2",
+          "share": 18.18
+        },
+        {
+          "group": 15,
+          "formation": "Cuttlefish x1 + Cuttlefish x1",
+          "share": 18.18
+        },
+        {
+          "group": 5,
+          "formation": "Bower x3",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Bower",
+        "Cuttlefish"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "T'Bok Village",
+      "distance": 339,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:1",
+      "name": "Land region 1",
+      "table": "land",
+      "table_label": "Land",
+      "index": 1,
+      "x": 10308,
+      "y": 0,
+      "z": 7029,
+      "x0": 9904,
+      "z0": 6140,
+      "x1": 10712,
+      "z1": 7919,
+      "glb_x": 68,
+      "glb_z": -3211,
+      "glb_x0": -336,
+      "glb_z0": -4100,
+      "glb_x1": 472,
+      "glb_z1": -2321,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 77,
+          "formation": "Balloon x2",
+          "share": 73.27
+        },
+        {
+          "group": 78,
+          "formation": "Balloon x3",
+          "share": 26.45
+        },
+        {
+          "group": 72,
+          "formation": "Pill Bug x1",
+          "share": 0.27
+        }
+      ],
+      "species": [
+        "Balloon",
+        "Pill Bug"
+      ],
+      "species_count": 2,
+      "same_box": [
+        29
+      ],
+      "nearest": "T'Bok Village",
+      "distance": 603,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:29",
+      "name": "Land region 29",
+      "table": "land",
+      "table_label": "Land",
+      "index": 29,
+      "x": 10308,
+      "y": 0,
+      "z": 7029,
+      "x0": 9904,
+      "z0": 6140,
+      "x1": 10712,
+      "z1": 7919,
+      "glb_x": 68,
+      "glb_z": -3211,
+      "glb_x0": -336,
+      "glb_z0": -4100,
+      "glb_x1": 472,
+      "glb_z1": -2321,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 183,
+          "formation": "Triffid x2",
+          "share": 18.18
+        },
+        {
+          "group": 184,
+          "formation": "Triffid x1 + Triffid x1",
+          "share": 18.18
+        },
+        {
+          "group": 185,
+          "formation": "Triffid x3",
+          "share": 18.18
+        },
+        {
+          "group": 186,
+          "formation": "Triffid x2 + Urchin Bug x1",
+          "share": 18.18
+        },
+        {
+          "group": 187,
+          "formation": "Blue Snail x1",
+          "share": 18.18
+        },
+        {
+          "group": 188,
+          "formation": "Urchin Bug x1 + Urchin Bug x1",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Blue Snail",
+        "Triffid",
+        "Urchin Bug"
+      ],
+      "species_count": 3,
+      "same_box": [
+        1
+      ],
+      "nearest": "T'Bok Village",
+      "distance": 603,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:13",
+      "name": "Sea region 13",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 13,
+      "x": 14536,
+      "y": 0,
+      "z": 8142,
+      "x0": 12963,
+      "z0": 7308,
+      "x1": 16110,
+      "z1": 8976,
+      "glb_x": 4296,
+      "glb_z": -2098,
+      "glb_x0": 2723,
+      "glb_z0": -2932,
+      "glb_x1": 5870,
+      "glb_z1": -1264,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 308,
+          "formation": "Gill Serpent x3",
+          "share": 27.27
+        },
+        {
+          "group": 305,
+          "formation": "Neptul x3",
+          "share": 18.18
+        },
+        {
+          "group": 307,
+          "formation": "Gill Serpent x2",
+          "share": 18.18
+        },
+        {
+          "group": 309,
+          "formation": "Neptul x2 + Gill Serpent x2",
+          "share": 18.18
+        },
+        {
+          "group": 304,
+          "formation": "Neptul x2",
+          "share": 9.09
+        },
+        {
+          "group": 306,
+          "formation": "Neptul x2 + Neptul x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Gill Serpent",
+        "Neptul"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Telepath Tower",
+      "distance": 733,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:53",
+      "name": "Land region 53",
+      "table": "land",
+      "table_label": "Land",
+      "index": 53,
+      "x": 15669,
+      "y": 0,
+      "z": 9085,
+      "x0": 14210,
+      "z0": 7920,
+      "x1": 17128,
+      "z1": 10250,
+      "glb_x": 5429,
+      "glb_z": -1155,
+      "glb_x0": 3970,
+      "glb_z0": -2320,
+      "glb_x1": 6888,
+      "glb_z1": 10,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 105,
+          "formation": "Kelaeno x2 + Gob x1",
+          "share": 18.27
+        },
+        {
+          "group": 101,
+          "formation": "Trilobite x3",
+          "share": 17.64
+        },
+        {
+          "group": 106,
+          "formation": "Kelaeno x1 + Gob x2",
+          "share": 17.36
+        },
+        {
+          "group": 99,
+          "formation": "Gob x3",
+          "share": 16.09
+        },
+        {
+          "group": 104,
+          "formation": "Kelaeno x2",
+          "share": 11.09
+        },
+        {
+          "group": 95,
+          "formation": "Gob x2",
+          "share": 9.64
+        },
+        {
+          "group": 107,
+          "formation": "Dakleit x1",
+          "share": 7.73
+        },
+        {
+          "group": 100,
+          "formation": "Trilobite x2",
+          "share": 2.18
+        }
+      ],
+      "species": [
+        "Dakleit",
+        "Gob",
+        "Kelaeno",
+        "Trilobite"
+      ],
+      "species_count": 4,
+      "same_box": [],
+      "nearest": "Telepath Tower",
+      "distance": 920,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:49",
+      "name": "Land region 49",
+      "table": "land",
+      "table_label": "Land",
+      "index": 49,
+      "x": 6861,
+      "y": 0,
+      "z": 9504,
+      "x0": 6528,
+      "z0": 8897,
+      "x1": 7194,
+      "z1": 10111,
+      "glb_x": -3379,
+      "glb_z": -736,
+      "glb_x0": -3712,
+      "glb_z0": -1343,
+      "glb_x1": -3046,
+      "glb_z1": -129,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 218,
+          "formation": "Lycanthrope x1",
+          "share": 36.36
+        },
+        {
+          "group": 219,
+          "formation": "Lycanthrope x2",
+          "share": 36.36
+        },
+        {
+          "group": 220,
+          "formation": "Lycanthrope x1 + Lycanthrope x1",
+          "share": 27.27
+        }
+      ],
+      "species": [
+        "Lycanthrope"
+      ],
+      "species_count": 1,
+      "same_box": [],
+      "nearest": "Thunder Lion Cage",
+      "distance": 416,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:52",
+      "name": "Land region 52",
+      "table": "land",
+      "table_label": "Land",
+      "index": 52,
+      "x": 13926,
+      "y": 0,
+      "z": 9627,
+      "x0": 13643,
+      "z0": 9004,
+      "x1": 14209,
+      "z1": 10250,
+      "glb_x": 3686,
+      "glb_z": -613,
+      "glb_x0": 3403,
+      "glb_z0": -1236,
+      "glb_x1": 3969,
+      "glb_z1": 10,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 105,
+          "formation": "Kelaeno x2 + Gob x1",
+          "share": 18.27
+        },
+        {
+          "group": 101,
+          "formation": "Trilobite x3",
+          "share": 17.64
+        },
+        {
+          "group": 106,
+          "formation": "Kelaeno x1 + Gob x2",
+          "share": 17.36
+        },
+        {
+          "group": 99,
+          "formation": "Gob x3",
+          "share": 16.09
+        },
+        {
+          "group": 104,
+          "formation": "Kelaeno x2",
+          "share": 11.09
+        },
+        {
+          "group": 95,
+          "formation": "Gob x2",
+          "share": 9.64
+        },
+        {
+          "group": 107,
+          "formation": "Dakleit x1",
+          "share": 7.73
+        },
+        {
+          "group": 100,
+          "formation": "Trilobite x2",
+          "share": 2.18
+        }
+      ],
+      "species": [
+        "Dakleit",
+        "Gob",
+        "Kelaeno",
+        "Trilobite"
+      ],
+      "species_count": 4,
+      "same_box": [],
+      "nearest": "Under Traffic",
+      "distance": 446,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:16",
+      "name": "Land region 16",
+      "table": "land",
+      "table_label": "Land",
+      "index": 16,
+      "x": 4353,
+      "y": 0,
+      "z": 9893,
+      "x0": 4162,
+      "z0": 8756,
+      "x1": 4544,
+      "z1": 11030,
+      "glb_x": -5887,
+      "glb_z": -347,
+      "glb_x0": -6078,
+      "glb_z0": -1484,
+      "glb_x1": -5696,
+      "glb_z1": 790,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 195,
+          "formation": "Remnant x3",
+          "share": 18.18
+        },
+        {
+          "group": 196,
+          "formation": "Necrosaurus x2",
+          "share": 18.18
+        },
+        {
+          "group": 197,
+          "formation": "Macabre x3",
+          "share": 18.18
+        },
+        {
+          "group": 198,
+          "formation": "Necrosaurus x1 + Remnant x1",
+          "share": 18.18
+        },
+        {
+          "group": 199,
+          "formation": "Necrosaurus x1 + Macabre x1",
+          "share": 18.18
+        },
+        {
+          "group": 200,
+          "formation": "Remnant x1 + Macabre x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Macabre",
+        "Necrosaurus",
+        "Remnant"
+      ],
+      "species_count": 3,
+      "same_box": [],
+      "nearest": "Urartu Station",
+      "distance": 1052,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:33",
+      "name": "Land region 33",
+      "table": "land",
+      "table_label": "Land",
+      "index": 33,
+      "x": 14751,
+      "y": 0,
+      "z": 11270,
+      "x0": 13056,
+      "z0": 10252,
+      "x1": 16447,
+      "z1": 12288,
+      "glb_x": 4511,
+      "glb_z": 1030,
+      "glb_x0": 2816,
+      "glb_z0": 12,
+      "glb_x1": 6207,
+      "glb_z1": 2048,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 77,
+          "formation": "Balloon x2",
+          "share": 47.91
+        },
+        {
+          "group": 78,
+          "formation": "Balloon x3",
+          "share": 34.55
+        },
+        {
+          "group": 72,
+          "formation": "Pill Bug x1",
+          "share": 17.55
+        }
+      ],
+      "species": [
+        "Balloon",
+        "Pill Bug"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Valeria Chateau",
+      "distance": 254,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:6",
+      "name": "Land region 6",
+      "table": "land",
+      "table_label": "Land",
+      "index": 6,
+      "x": 4213,
+      "y": 0,
+      "z": 13928,
+      "x0": 3899,
+      "z0": 13632,
+      "x1": 4528,
+      "z1": 14224,
+      "glb_x": -6027,
+      "glb_z": 3688,
+      "glb_x0": -6341,
+      "glb_z0": 3392,
+      "glb_x1": -5712,
+      "glb_z1": 3984,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 167,
+          "formation": "Shambler x2",
+          "share": 54.55
+        },
+        {
+          "group": 169,
+          "formation": "Shambler x3",
+          "share": 45.45
+        }
+      ],
+      "species": [
+        "Shambler"
+      ],
+      "species_count": 1,
+      "same_box": [],
+      "nearest": "Werewolf's Den",
+      "distance": 115,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:8",
+      "name": "Land region 8",
+      "table": "land",
+      "table_label": "Land",
+      "index": 8,
+      "x": 4307,
+      "y": 0,
+      "z": 13182,
+      "x0": 4071,
+      "z0": 12734,
+      "x1": 4544,
+      "z1": 13631,
+      "glb_x": -5933,
+      "glb_z": 2942,
+      "glb_x0": -6169,
+      "glb_z0": 2494,
+      "glb_x1": -5696,
+      "glb_z1": 3391,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 230,
+          "formation": "Bockle x3",
+          "share": 9.09
+        },
+        {
+          "group": 650,
+          "formation": "Dalawa Bunny x1 + Nosferatu x1",
+          "share": 9.09
+        },
+        {
+          "group": 651,
+          "formation": "Albion x1 + Bamulvris x1",
+          "share": 9.09
+        },
+        {
+          "group": 653,
+          "formation": "Pumpkinhead x2 + Aaman x1",
+          "share": 9.09
+        },
+        {
+          "group": 655,
+          "formation": "Zazan Bronzo x2 + Albion x1",
+          "share": 9.09
+        },
+        {
+          "group": 661,
+          "formation": "Nosferatu x1",
+          "share": 9.09
+        },
+        {
+          "group": 662,
+          "formation": "Belphegor x1 + Chrysalis x3",
+          "share": 9.09
+        },
+        {
+          "group": 663,
+          "formation": "Chrysalis x2 + Geldam x2",
+          "share": 9.09
+        },
+        {
+          "group": 665,
+          "formation": "Eldersing x2",
+          "share": 9.09
+        },
+        {
+          "group": 683,
+          "formation": "Justa x2 + Baphomet x1",
+          "share": 9.09
+        },
+        {
+          "group": 685,
+          "formation": "Agungaluda x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Aaman",
+        "Agungaluda",
+        "Albion",
+        "Bamulvris",
+        "Baphomet",
+        "Belphegor",
+        "Bockle",
+        "Chrysalis",
+        "Dalawa Bunny",
+        "Eldersing",
+        "Geldam",
+        "Justa",
+        "Nosferatu",
+        "Pumpkinhead",
+        "Zazan Bronzo"
+      ],
+      "species_count": 15,
+      "same_box": [],
+      "nearest": "Werewolf's Den",
+      "distance": 825,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:13",
+      "name": "Land region 13",
+      "table": "land",
+      "table_label": "Land",
+      "index": 13,
+      "x": 8576,
+      "y": 0,
+      "z": 15872,
+      "x0": 7681,
+      "z0": 15104,
+      "x1": 9472,
+      "z1": 16640,
+      "glb_x": -1664,
+      "glb_z": 5632,
+      "glb_x0": -2559,
+      "glb_z0": 4864,
+      "glb_x1": -768,
+      "glb_z1": 6400,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 242,
+          "formation": "Gila Monster x1",
+          "share": 100.0
+        }
+      ],
+      "species": [
+        "Gila Monster"
+      ],
+      "species_count": 1,
+      "same_box": [],
+      "nearest": "Wind Tiger's Den",
+      "distance": 362,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:5",
+      "name": "Sea region 5",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 5,
+      "x": 8771,
+      "y": 0,
+      "z": 15021,
+      "x0": 6788,
+      "z0": 13669,
+      "x1": 10755,
+      "z1": 16373,
+      "glb_x": -1469,
+      "glb_z": 4781,
+      "glb_x0": -3452,
+      "glb_z0": 3429,
+      "glb_x1": 515,
+      "glb_z1": 6133,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 27,
+          "formation": "Coral Eater x2",
+          "share": 27.27
+        },
+        {
+          "group": 28,
+          "formation": "Coral Eater x1 + Coral Eater x1",
+          "share": 27.27
+        },
+        {
+          "group": 29,
+          "formation": "Coral Eater x2 + Olvader x2",
+          "share": 18.18
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 9.09
+        },
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 9.09
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 9.09
+        }
+      ],
+      "species": [
+        "Coral Eater",
+        "Olvader"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Wind Tiger's Den",
+      "distance": 598,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:43",
+      "name": "Land region 43",
+      "table": "land",
+      "table_label": "Land",
+      "index": 43,
+      "x": 7040,
+      "y": 0,
+      "z": 15872,
+      "x0": 6400,
+      "z0": 15104,
+      "x1": 7680,
+      "z1": 16640,
+      "glb_x": -3200,
+      "glb_z": 5632,
+      "glb_x0": -3840,
+      "glb_z0": 4864,
+      "glb_x1": -2560,
+      "glb_z1": 6400,
+      "chance": 8,
+      "encounters": [
+        {
+          "group": 240,
+          "formation": "Shambler x1 + Jabberwock x2",
+          "share": 34.55
+        },
+        {
+          "group": 167,
+          "formation": "Shambler x2",
+          "share": 17.27
+        },
+        {
+          "group": 238,
+          "formation": "Jabberwock x2",
+          "share": 17.27
+        },
+        {
+          "group": 239,
+          "formation": "Jabberwock x3",
+          "share": 17.27
+        },
+        {
+          "group": 169,
+          "formation": "Shambler x3",
+          "share": 8.64
+        },
+        {
+          "group": 0,
+          "formation": "no encounter",
+          "share": 5.0
+        }
+      ],
+      "species": [
+        "Jabberwock",
+        "Shambler"
+      ],
+      "species_count": 2,
+      "same_box": [],
+      "nearest": "Wind Tiger's Den",
+      "distance": 1810,
+      "full_map": false
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:0",
+      "name": "Land region 0",
+      "table": "land",
+      "table_label": "Land",
+      "index": 0,
+      "x": 10240,
+      "y": 0,
+      "z": 10240,
+      "x0": 0,
+      "z0": 0,
+      "x1": 20480,
+      "z1": 20480,
+      "glb_x": 0,
+      "glb_z": 0,
+      "glb_x0": -10240,
+      "glb_z0": -10240,
+      "glb_x1": 10240,
+      "glb_z1": 10240,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 49,
+          "formation": "Balloon x1",
+          "share": 100.0
+        }
+      ],
+      "species": [
+        "Balloon"
+      ],
+      "species_count": 1,
+      "same_box": [
+        63
+      ],
+      "nearest": "",
+      "distance": 0,
+      "full_map": true
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:land:63",
+      "name": "Land region 63",
+      "table": "land",
+      "table_label": "Land",
+      "index": 63,
+      "x": 10240,
+      "y": 0,
+      "z": 10240,
+      "x0": 0,
+      "z0": 0,
+      "x1": 20480,
+      "z1": 20480,
+      "glb_x": 0,
+      "glb_z": 0,
+      "glb_x0": -10240,
+      "glb_z0": -10240,
+      "glb_x1": 10240,
+      "glb_z1": 10240,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 49,
+          "formation": "Balloon x1",
+          "share": 100.0
+        }
+      ],
+      "species": [
+        "Balloon"
+      ],
+      "species_count": 1,
+      "same_box": [
+        0
+      ],
+      "nearest": "",
+      "distance": 0,
+      "full_map": true
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:0",
+      "name": "Sea region 0",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 0,
+      "x": 10240,
+      "y": 0,
+      "z": 10240,
+      "x0": 0,
+      "z0": 0,
+      "x1": 20480,
+      "z1": 20480,
+      "glb_x": 0,
+      "glb_z": 0,
+      "glb_x0": -10240,
+      "glb_z0": -10240,
+      "glb_x1": 10240,
+      "glb_z1": 10240,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 45.45
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 36.36
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Olvader"
+      ],
+      "species_count": 1,
+      "same_box": [
+        31
+      ],
+      "nearest": "",
+      "distance": 0,
+      "full_map": true
+    },
+    {
+      "kind": "encounter",
+      "key": "encounter:sea:31",
+      "name": "Sea region 31",
+      "table": "sea",
+      "table_label": "Sea",
+      "index": 31,
+      "x": 10240,
+      "y": 0,
+      "z": 10240,
+      "x0": 0,
+      "z0": 0,
+      "x1": 20480,
+      "z1": 20480,
+      "glb_x": 0,
+      "glb_z": 0,
+      "glb_x0": -10240,
+      "glb_z0": -10240,
+      "glb_x1": 10240,
+      "glb_z1": 10240,
+      "chance": 1,
+      "encounters": [
+        {
+          "group": 23,
+          "formation": "Olvader x3",
+          "share": 45.45
+        },
+        {
+          "group": 22,
+          "formation": "Olvader x2",
+          "share": 36.36
+        },
+        {
+          "group": 24,
+          "formation": "Olvader x2 + Olvader x2",
+          "share": 18.18
+        }
+      ],
+      "species": [
+        "Olvader"
+      ],
+      "species_count": 1,
+      "same_box": [
+        0
+      ],
+      "nearest": "",
+      "distance": 0,
+      "full_map": true
+    }
+  ]
+}

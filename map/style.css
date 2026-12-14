@@ -1,0 +1,351 @@
+/* World-map left menu and probe panel. Shared theme/layout lives in
+   ../css/viewer.css. */
+
+.model-picker {
+  padding: 11px 10px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.model-picker h2 {
+  margin: 0 0 7px;
+  padding: 0 2px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.model-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.model-btn {
+  background: var(--bg-card);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.model-btn.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.model-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 10px 10px 8px;
+}
+
+.category-tabs .tab-btn {
+  padding: 6px 4px;
+  font-size: 10px;
+  gap: 3px;
+}
+
+.spot-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 6px 10px;
+  min-height: 0;
+}
+
+.list-section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 4px 5px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+button.list-section {
+  cursor: pointer;
+}
+
+button.list-section:hover {
+  color: var(--text-main);
+}
+
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.section-chevron {
+  width: 9px;
+  font-size: 9px;
+  line-height: 1;
+  text-align: center;
+}
+
+.list-section .count {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.empty-state {
+  padding: 18px 8px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.spot-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 6px 8px;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 1px;
+}
+
+.spot-item:hover {
+  background: var(--bg-hover);
+}
+
+.spot-item.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.spot-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgba(106, 166, 255, 0.16);
+}
+
+.spot-item.kind-item .spot-dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.16);
+}
+
+.spot-item.active.kind-item {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+}
+
+.spot-item.kind-encounter .spot-dot {
+  background: var(--encounter);
+  box-shadow: 0 0 0 2px var(--encounter-dim);
+}
+
+.spot-item.active.kind-encounter {
+  background: var(--encounter-dim);
+  border-color: var(--encounter);
+}
+
+.spot-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.spot-side {
+  flex: none;
+  margin-left: auto;
+  color: var(--encounter);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.spot-copy .item-monsters {
+  color: #b8c4d8;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.spot-copy .item-title {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spot-copy .item-title .region-rate {
+  color: var(--danger);
+}
+
+.spot-copy .item-meta {
+  font-size: 10px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  padding: 8px 12px 10px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.sidebar-footer p {
+  margin: 0;
+}
+
+.sidebar-footer .mono {
+  color: #8d8061;
+}
+
+.probe {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 318px;
+  background: rgba(15, 17, 23, 0.86);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  border-radius: 6px;
+  padding: 8px 11px 9px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.probe.pinned {
+  border-color: #ff7ad9;
+}
+
+.probe-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.probe-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.probe.pinned .probe-label {
+  color: #ff7ad9;
+}
+
+.probe-chip {
+  font-size: 10px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.probe-coords {
+  font-size: 14px;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.probe-coords b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.probe.pinned .probe-coords b {
+  color: #ff7ad9;
+}
+
+.probe-line {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.probe-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.probe-actions button {
+  pointer-events: auto;
+  background: var(--bg-card);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.probe-actions button:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.probe-actions button.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.probe.pinned #probePinBtn {
+  color: #ff7ad9;
+  border-color: #ff7ad9;
+  background: rgba(255, 122, 217, 0.14);
+}
+
+@media (max-width: 760px) {
+  .probe {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    width: auto;
+  }
+}
