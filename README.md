@@ -5,6 +5,20 @@ locally in the browser; nothing is uploaded to a server.
 
 [Live Demo](https://haeretici.github.io/wa2/)
 
+## Disclaimer
+
+Wild Arms and Wild Arms 2, including all related names, characters, models,
+textures, music, game data, and other intellectual property, are the property of
+Sony Interactive Entertainment Inc. and Media.Vision Inc., or their respective
+owners.
+
+This is an unofficial, non-commercial fan project for research, preservation,
+and educational purposes. It is not affiliated with, sponsored by, endorsed by,
+or approved by Sony Interactive Entertainment Inc., Media.Vision Inc., or any
+of their subsidiaries or affiliates. No game disc images are included or
+distributed by this project; users must supply their own legally owned copy of
+the game. All trademarks and copyrights remain with their respective owners.
+
 ## Run
 
 Serve this folder with any static web server. For example, from this folder:
@@ -13,32 +27,32 @@ Serve this folder with any static web server. For example, from this folder:
 php -S 127.0.0.1:8080 -t .
 ```
 
-Then open `http://127.0.0.1:8080/`. The landing page links both apps:
+Then open `http://127.0.0.1:8080/`. The landing page links all apps:
 
 - **World Map** — `http://127.0.0.1:8080/map/`
 - **Models** — `http://127.0.0.1:8080/models/`
+- **Monster Album** — `http://127.0.0.1:8080/album/`
 
 The viewers load Three.js from a CDN, so the browser needs internet access for
-the viewer modules. Use the `Map` / `Models` switch in the left header to jump
-between the two apps.
+the viewer modules. Use the `Map` / `Models` / `Album` switch in the left header
+to jump between the apps.
 
 ## Loading data
 
-Both apps look for their models in the same order:
+All apps look for their models in the same order:
 
 1. **Shared `assets/` folder** — static files under `assets/wa2/` are used
    directly when present. The world-map app reads
    `assets/wa2/models/worldmap_filgaia_1.glb` and
-   `assets/wa2/models/worldmap_filgaia_2.glb`; the models app reads
-   `assets/wa2/manifest.json` and the GLBs under `assets/wa2/models/`.
-   If `assets/wa2/` is absent, the apps continue to the local browser sources
-   below.
+   `assets/wa2/models/worldmap_filgaia_2.glb`; the models app and the monster
+   album read `assets/wa2/manifest.json` and the GLBs under
+   `assets/wa2/models/`. If `assets/wa2/` is absent, the apps continue to the
+   local browser sources below.
 2. **IndexedDB models** — extracted GLBs already cached in this browser (and,
-   for the models app, the manifest and every GLB) are loaded from local
-   storage.
-3. **IndexedDB disc image** — if a Wild Arms 2 `.bin` was saved by either app
-   on the same site, it is parsed in the browser to rebuild and cache the
-   models.
+   for the models app and monster album, the manifest and every GLB) are loaded
+   from local storage.
+3. **IndexedDB disc image** — if a Wild Arms 2 `.bin` was saved by any app on
+   the same site, it is parsed in the browser to rebuild and cache the models.
 4. **Disc upload** — otherwise, the app opens a drop/upload dialog asking for
    a Wild Arms 2 disc image.
 
@@ -58,17 +72,19 @@ browser:
   `STG/OUTMAP.BIN`, and `STG/STGEVT.BIN`, builds both world-map GLBs
   (terrain, textures, town and landmark props, and field-search item markers),
   and caches them.
-- The **models app** reads `EXE/WILDARM2.EXE`, `BTL/BATL.BIN`,
-  `STG/STGMAP.BIN`, `STG/OUTMAP.BIN`, and `STG/STGEVT.BIN`, rebuilds the world
-  maps, stages, and BATL models with their textures and animations, and caches
-  the GLBs plus manifest.
+- The **models app and monster album** read `EXE/WILDARM2.EXE`, `BTL/BATL.BIN`,
+  `STG/STGMAP.BIN`, `STG/OUTMAP.BIN`, and `STG/STGEVT.BIN`, rebuild the world
+  maps, stages, and BATL models with their textures and animations, and cache
+  the GLBs plus manifest. Extracting in either one makes the cached models
+  available to the other.
 
 Clearing this site's browser data removes the cached disc and models and brings
 the import dialog back.
 
 ## Shared controls
 
-Both the map and model viewers share the same camera controls.
+All three viewers share the same camera controls and model-viewer display
+options.
 
 | Control | Behaviour |
 | :--- | :--- |
@@ -148,3 +164,36 @@ playback and per-slot animation selection.
 | `←` / `→` | Selects the previous or next model in the current filter. |
 | Right panel `Animations` | Rest pose or any animation slot; timeline scrubber, playback speed, and loop toggle. |
 | `Reset Camera` | Refits the current model. |
+
+## Monster Album app (`album/`)
+
+Read-only viewer for the retail monster battle records. It follows the same
+`356`-byte record fields as the custom monster editor, but it does not create,
+edit, export, or patch monsters. `album/data/monsters.json` drives the monster
+list and record cards.
+
+### Left panel
+
+| Control | Behaviour |
+| :--- | :--- |
+| Search box | Filters the retail monster list by name. |
+| A list row | Shows that monster's model and battle record. |
+
+### Viewer and record cards
+
+The model viewer sits at the top of the page, above the record cards. It loads
+the matching character model from the same manifest and IndexedDB cache as the
+models app, with animation playback and the shared camera and display controls.
+
+| Card | Contents |
+| :--- | :--- |
+| `Identity` | Name, monster id, album row, level, HP, gella, EXP, counter chance, and TOC index. |
+| `Stats` | The nine core stats: `STR, VIT, SOR, RES, ATP, DFP, MGR, EVA, LCK`. |
+| `Rewards` | Drop item, drop rate, and steal item. |
+| `Elements` | Attack, halved, resistant, absorbed, and weakness masks for the eight elements. |
+| `Skills` | All eight skill slots with each skill's damage against `DEF 0` (physical) or `MGR 0` (magic), HP-scaled magic at 100% / 50% HP, or heal amount. |
+| `AI rows` | The eight-row AI table: condition, skill slot, probability, and target mode. |
+
+The model viewer supports `Space` play/pause, `,` / `.` frame stepping,
+`←` / `→` previous or next filtered monster, and `R` camera reset. The raw
+record and animation-slot card from the editor is not shown.
