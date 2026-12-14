@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Arms 2 — 3D Explorer</title>
+  <link rel="stylesheet" href="../css/viewer.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar left-panel">
+      <div class="panel-header">
+        <nav class="app-switch" aria-label="Wild Arms 2 viewers">
+          <a href="../map/" data-app="map">Map</a>
+          <a href="../models/" data-app="models" class="active">Models</a>
+        </nav>
+        <h1 id="explorerTitle">Wild Arms 2 — 3D Explorer</h1>
+        <p class="subtitle" id="explorerSubtitle">BATL / STGMAP / OUTMAP</p>
+        <p class="note hidden" id="explorerNote"></p>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs"></div>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Filter by ID, TOC #, label..." autocomplete="off" />
+      </div>
+
+      <div class="model-list" id="modelList"></div>
+
+      <div class="nav-footer">
+        <button id="prevModelBtn" title="Previous model (Left Arrow)">&#9664; Prev</button>
+        <span id="navCounter" class="mono">0 / 0</span>
+        <button id="nextModelBtn" title="Next model (Right Arrow)">Next &#9654;</button>
+      </div>
+    </aside>
+
+    <main class="viewport" id="viewport">
+      <canvas id="glCanvas"></canvas>
+
+      <div class="hud">
+        <div class="hud-title" id="hudTitle">Loading manifest...</div>
+        <div class="hud-sub mono" id="hudStats"></div>
+      </div>
+
+      <div class="view-tools">
+        <button type="button" id="orbitModeBtn" class="active" title="Left-drag orbits. Shift+left-drag pans.">Orbit</button>
+        <button type="button" id="panModeBtn" title="Left-drag pans. Wheel still zooms.">Pan</button>
+        <span class="tool-sep"></span>
+        <button type="button" id="topBtn" title="Look straight down (T)">Top</button>
+        <button type="button" id="frontBtn" title="Look from the front (F)">Front</button>
+        <button type="button" id="fitBtn" title="Reset / fit the current model (R)">Reset</button>
+      </div>
+
+      <canvas id="orientGizmo" width="112" height="112" title="Click an axis. T snaps to top, F to front, R resets."></canvas>
+
+      <div class="loading hidden" id="loadingBanner">Loading model...</div>
+
+      <div class="timeline-bar" id="timelineBar">
+        <button id="playPauseBtn" title="Play / Pause (Space)">&#9654;</button>
+        <button id="stepBackBtn" title="Previous frame (,)">&#9664;|</button>
+        <button id="stepFwdBtn" title="Next frame (.)">|&#9654;</button>
+        <input type="range" id="scrubber" min="0" max="1" step="0.001" value="0" />
+        <span id="frameReadout" class="mono">0 / 0</span>
+        <label class="speed-wrap" title="Playback speed">
+          <span class="mono" id="speedReadout">1.0x</span>
+          <input type="range" id="speedSlider" min="0.1" max="2.0" step="0.1" value="1.0" />
+        </label>
+        <label class="loop-wrap" title="Loop playback">
+          <input type="checkbox" id="loopToggle" checked />
+          <span>Loop</span>
+        </label>
+      </div>
+    </main>
+
+    <aside class="sidebar right-panel">
+      <div class="inspector-section">
+        <h2>Animations</h2>
+        <div class="anim-list" id="animList"></div>
+      </div>
+
+      <div class="inspector-section">
+        <h2>Display</h2>
+        <div class="control-group">
+          <label class="toggle-row">
+            <input type="checkbox" id="unlitToggle" checked />
+            <span>PSX Unlit Mode</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="nearestToggle" checked />
+            <span>Pixelated (Nearest)</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="wireframeToggle" />
+            <span>Wireframe</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="doubleSidedToggle" checked />
+            <span>Double-Sided</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="gridToggle" checked />
+            <span>Grid Floor</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="autoRotateToggle" />
+            <span>Auto-Rotate</span>
+          </label>
+          <label class="toggle-row" title="Left-drag turns the view from the camera's position instead of orbiting the model.">
+            <input type="checkbox" id="lookToggle" />
+            <span>Look Around (Camera Pivot)</span>
+          </label>
+          <label class="toggle-row" title="Keep the current view angle when switching models, recentering and refitting each one instead of using the default framing angle.">
+            <input type="checkbox" id="keepCameraToggle" />
+            <span>Keep View on Model Change</span>
+          </label>
+        </div>
+
+        <div class="bg-row">
+          <span>Background</span>
+          <div class="swatches" id="bgSwatches">
+            <button class="swatch active" data-bg="#12151e" style="background:#12151e" title="Dark Slate"></button>
+            <button class="swatch" data-bg="#000000" style="background:#000000" title="Pure Black"></button>
+            <button class="swatch" data-bg="#1d2b3a" style="background:#1d2b3a" title="Studio Blue"></button>
+            <button class="swatch" data-bg="#cfd6e2" style="background:#cfd6e2" title="Light Gray"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector-section actions-section">
+        <button id="resetCamBtn" class="action-btn">Reset Camera (R)</button>
+      </div>
+
+      <div class="shortcuts-hint">
+        <span><kbd>Space</kbd> Play/Pause</span>
+        <span><kbd>&#8592;</kbd>/<kbd>&#8594;</kbd> Model</span>
+        <span><kbd>,</kbd>/<kbd>.</kbd> Frame</span>
+        <span><kbd>WASD</kbd> Pan / <kbd>Q</kbd>/<kbd>E</kbd> Forward/Back</span>
+        <span><kbd>Shift</kbd> Boost</span>
+        <span><kbd>T</kbd> Top</span>
+        <span><kbd>F</kbd> Front</span>
+        <span><kbd>R</kbd> Reset</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="import-overlay hidden" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="import-card">
+      <h2 id="importTitle">Load Wild Arms 2 disc</h2>
+      <p class="import-copy">
+        No pre-extracted model assets or cached models were found in this
+        browser. Drop a Wild Arms 2 disc image below, or click to choose one.
+        The disc image is saved in IndexedDB for other Wild Arms 2 viewers,
+        parsed locally in your browser, and the Wild Arms 2 models are cached
+        too; nothing is uploaded.
+      </p>
+      <div class="drop-zone" id="discDropZone" tabindex="0" role="button" aria-label="Drop or choose a Wild Arms 2 disc .bin file">
+        <div class="drop-icon" aria-hidden="true">⇩</div>
+        <div class="drop-title">Drop Wild Arms 2 .bin here</div>
+        <div class="drop-sub">or click to choose a file · raw MODE2/2352 or ISO 2048 · Disc 1 or Disc 2</div>
+      </div>
+      <input type="file" id="discFileInput" class="hidden" accept=".bin,.iso,application/octet-stream" />
+      <div class="import-status hidden" id="importStatus">
+        <div class="import-status-row">
+          <span id="importStatusText">Reading disc…</span>
+          <span class="mono" id="importProgressText">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="importProgressBar"></div></div>
+      </div>
+      <p class="import-error hidden" id="importError"></p>
+    </div>
+  </div>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

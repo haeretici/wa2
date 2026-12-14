@@ -1,0 +1,825 @@
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { createViewerControls, isTypingTarget } from "../js/viewer-controls.js";
+import { createDisplayManager } from "../js/viewer-display.js";
+import { createImportModal } from "../js/import-modal.js";
+import { extractWa2Models } from "../js/wa2_models.js";
+import {
+  detectStaticFile,
+  readSharedDisc,
+  readStoredManifest,
+  readStoredModel,
+  readStoredModelKeys,
+  saveSharedDisc,
+  saveStoredModels,
+  saveStoredManifest,
+} from "../js/storage.js";
+
+const FPS = 30;
+const STATIC_MANIFEST = "../assets/wa2/manifest.json";
+const TITLE = "Wild Arms 2 — 3D Explorer";
+const SUBTITLE = "BATL / STGMAP / OUTMAP";
+const WALLPAPER_CATEGORIES = [
+  { id: "worldmap", label: "World Maps" },
+  { id: "stage", label: "3D Stages" },
+  { id: "character", label: "Characters & Monsters" },
+  { id: "large", label: "Large / Guardians" },
+  { id: "arena", label: "Battle Arenas" },
+];
+
+const state = {
+  manifest: null,
+  manifestBaseUrl: "",
+  sourceMode: "",
+  sessionModels: new Map(),
+  filteredModels: [],
+  activeCategory: "all",
+  searchQuery: "",
+  currentModelMeta: null,
+  currentRoot: null,
+  mixer: null,
+  clips: [],
+  activeAction: null,
+  activeClipIndex: 0,
+  playing: true,
+  loop: true,
+  speed: 1.0,
+  loadToken: 0,
+  cameraFramed: false,
+};
+
+const els = {
+  explorerTitle: document.getElementById("explorerTitle"),
+  explorerSubtitle: document.getElementById("explorerSubtitle"),
+  explorerNote: document.getElementById("explorerNote"),
+  categoryTabs: document.getElementById("categoryTabs"),
+  searchInput: document.getElementById("searchInput"),
+  modelList: document.getElementById("modelList"),
+  prevModelBtn: document.getElementById("prevModelBtn"),
+  nextModelBtn: document.getElementById("nextModelBtn"),
+  navCounter: document.getElementById("navCounter"),
+  viewport: document.getElementById("viewport"),
+  canvas: document.getElementById("glCanvas"),
+  hudTitle: document.getElementById("hudTitle"),
+  hudStats: document.getElementById("hudStats"),
+  loadingBanner: document.getElementById("loadingBanner"),
+  playPauseBtn: document.getElementById("playPauseBtn"),
+  stepBackBtn: document.getElementById("stepBackBtn"),
+  stepFwdBtn: document.getElementById("stepFwdBtn"),
+  scrubber: document.getElementById("scrubber"),
+  frameReadout: document.getElementById("frameReadout"),
+  speedSlider: document.getElementById("speedSlider"),
+  speedReadout: document.getElementById("speedReadout"),
+  loopToggle: document.getElementById("loopToggle"),
+  animList: document.getElementById("animList"),
+  unlitToggle: document.getElementById("unlitToggle"),
+  nearestToggle: document.getElementById("nearestToggle"),
+  wireframeToggle: document.getElementById("wireframeToggle"),
+  doubleSidedToggle: document.getElementById("doubleSidedToggle"),
+  gridToggle: document.getElementById("gridToggle"),
+  autoRotateToggle: document.getElementById("autoRotateToggle"),
+  lookToggle: document.getElementById("lookToggle"),
+  keepCameraToggle: document.getElementById("keepCameraToggle"),
+  bgSwatches: document.getElementById("bgSwatches"),
+  resetCamBtn: document.getElementById("resetCamBtn"),
+  orbitModeBtn: document.getElementById("orbitModeBtn"),
+  panModeBtn: document.getElementById("panModeBtn"),
+  topBtn: document.getElementById("topBtn"),
+  frontBtn: document.getElementById("frontBtn"),
+  fitBtn: document.getElementById("fitBtn"),
+  orientGizmo: document.getElementById("orientGizmo"),
+  importModal: document.getElementById("importModal"),
+  discDropZone: document.getElementById("discDropZone"),
+  discFileInput: document.getElementById("discFileInput"),
+  importStatus: document.getElementById("importStatus"),
+  importStatusText: document.getElementById("importStatusText"),
+  importProgressText: document.getElementById("importProgressText"),
+  importProgressBar: document.getElementById("importProgressBar"),
+  importError: document.getElementById("importError"),
+};
+
+const renderer = new THREE.WebGLRenderer({ canvas: els.canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#12151e");
+
+const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 5000);
+camera.position.set(4, 3, 6);
+
+const gridHelper = new THREE.GridHelper(20, 20, 0x3a435c, 0x242938);
+scene.add(gridHelper);
+
+const viewerControls = createViewerControls({
+  camera,
+  canvas: els.canvas,
+  viewport: els.viewport,
+  gizmoCanvas: els.orientGizmo,
+  orbitButton: els.orbitModeBtn,
+  panButton: els.panModeBtn,
+  topButton: els.topBtn,
+  frontButton: els.frontBtn,
+  fitButton: els.fitBtn,
+  onReset: () => {
+    if (state.currentRoot) autoFrameCamera(state.currentRoot);
+  },
+});
+const controls = viewerControls.controls;
+
+const displayManager = createDisplayManager({
+  scene,
+  controls,
+  gridHelper,
+  viewerControls,
+});
+displayManager.bindUI(els);
+els.resetCamBtn.addEventListener("click", () => {
+  if (state.currentRoot) autoFrameCamera(state.currentRoot);
+});
+
+const hemiLight = new THREE.HemisphereLight(0xffffff, 0x3b4258, 1.35);
+scene.add(hemiLight);
+const dirLight = new THREE.DirectionalLight(0xffffff, 1.6);
+dirLight.position.set(8, 14, 10);
+scene.add(dirLight);
+const backLight = new THREE.DirectionalLight(0xaec8ff, 0.55);
+backLight.position.set(-8, 6, -10);
+scene.add(backLight);
+
+const gltfLoader = new GLTFLoader();
+const clock = new THREE.Clock();
+
+function resizeRenderer() {
+  const w = els.viewport.clientWidth || 1;
+  const h = els.viewport.clientHeight || 1;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resizeRenderer).observe(els.viewport);
+resizeRenderer();
+
+function disposeStaleScene(root) {
+  root.traverse((obj) => {
+    if (!obj.isMesh) return;
+    if (obj.geometry) obj.geometry.dispose();
+    const list = Array.isArray(obj.material) ? obj.material : [obj.material];
+    for (const mat of list) {
+      if (!mat) continue;
+      if (mat.map) mat.map.dispose();
+      mat.dispose();
+    }
+  });
+}
+
+function disposeCurrentModel() {
+  if (state.mixer) {
+    state.mixer.stopAllAction();
+    if (state.currentRoot) {
+      state.mixer.uncacheRoot(state.currentRoot);
+    }
+    state.mixer = null;
+  }
+  state.activeAction = null;
+  state.clips = [];
+
+  if (state.currentRoot) {
+    scene.remove(state.currentRoot);
+    state.currentRoot.traverse((obj) => {
+      if (obj.isMesh && obj.geometry) obj.geometry.dispose();
+    });
+    displayManager.detachRoot();
+    state.currentRoot = null;
+  }
+}
+
+// Recenter the orbit target on the model and place the eye along dir at the
+// distance that fits the bounds in view. A missing box still needs a usable
+// target, so fall back to the origin at the default eye distance.
+function frameCamera(object, dir) {
+  object.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(object);
+  if (box.isEmpty()) {
+    controls.target.set(0, 0, 0);
+    camera.position.copy(controls.target).addScaledVector(dir, 8);
+    controls.update();
+    return;
+  }
+  const center = new THREE.Vector3();
+  const size = new THREE.Vector3();
+  box.getCenter(center);
+  box.getSize(size);
+
+  const maxDim = Math.max(size.x, size.y, size.z, 0.25);
+  const fovRad = THREE.MathUtils.degToRad(camera.fov);
+  const dist = (maxDim / (2 * Math.tan(fovRad / 2))) * 1.6;
+
+  camera.near = Math.max(0.01, dist * 0.005);
+  camera.far = Math.max(2000, dist * 30);
+  camera.updateProjectionMatrix();
+
+  controls.minDistance = maxDim * 0.015;
+  controls.maxDistance = dist * 8;
+
+  camera.position.copy(center).addScaledVector(dir, dist);
+  controls.target.copy(center);
+  controls.update();
+}
+
+function autoFrameCamera(object) {
+  const isWorldmap = state.currentModelMeta?.category === "worldmap";
+  const dir = (
+    isWorldmap ? new THREE.Vector3(0.55, 0.75, 0.85) : new THREE.Vector3(0.65, 0.45, 1.0)
+  ).normalize();
+  frameCamera(object, dir);
+}
+
+// Model swaps recenter and refit the new bounds like the default framing, but
+// reuse the current eye direction so the view angle stays put for comparison.
+function keepCameraView(object) {
+  const dir = camera.position.clone().sub(controls.target);
+  if (dir.lengthSq() < 1e-8) {
+    dir.set(0.65, 0.45, 1.0);
+  }
+  frameCamera(object, dir.normalize());
+}
+
+function selectAnimation(clipIdx) {
+  state.activeClipIndex = clipIdx;
+  if (state.mixer) {
+    state.mixer.stopAllAction();
+  }
+  state.activeAction = null;
+
+  if (clipIdx >= 0 && state.mixer && state.clips[clipIdx]) {
+    const clip = state.clips[clipIdx];
+    const action = state.mixer.clipAction(clip);
+    action.setLoop(state.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+    action.clampWhenFinished = !state.loop;
+    action.reset();
+    action.play();
+    action.paused = !state.playing;
+    state.activeAction = action;
+  } else if (state.currentRoot) {
+    // Apply rest pose by letting clip 0 frame 0 stand when no action runs.
+    if (state.mixer && state.clips.length > 0) {
+      const action = state.mixer.clipAction(state.clips[0]);
+      action.reset();
+      action.play();
+      action.time = 0;
+      state.mixer.update(0);
+      action.paused = true;
+      state.activeAction = action;
+    }
+  }
+
+  renderAnimList();
+  updateTimelineUI();
+}
+
+function renderAnimList() {
+  const meta = state.currentModelMeta;
+  const anims = (meta && meta.animations) || [];
+  els.animList.innerHTML = "";
+
+  const restBtn = document.createElement("button");
+  restBtn.className = "anim-btn" + (state.activeClipIndex === -1 ? " active" : "");
+  restBtn.innerHTML = `<span>Rest Pose (Frame 0)</span><span class="mono">static</span>`;
+  restBtn.addEventListener("click", () => {
+    state.playing = false;
+    selectAnimation(-1);
+  });
+  els.animList.appendChild(restBtn);
+
+  anims.forEach((a, i) => {
+    const btn = document.createElement("button");
+    btn.className = "anim-btn" + (state.activeClipIndex === i ? " active" : "");
+    btn.innerHTML = `<span>${a.name}</span><span class="mono">${a.frames}f</span>`;
+    btn.addEventListener("click", () => {
+      state.playing = true;
+      selectAnimation(i);
+    });
+    els.animList.appendChild(btn);
+  });
+}
+
+function updateTimelineUI() {
+  const hasClips = state.clips.length > 0 && state.activeClipIndex >= 0;
+  els.playPauseBtn.disabled = !hasClips;
+  els.stepBackBtn.disabled = !hasClips;
+  els.stepFwdBtn.disabled = !hasClips;
+  els.scrubber.disabled = !hasClips;
+  els.playPauseBtn.innerHTML = state.playing && hasClips ? "&#10074;&#10074;" : "&#9654;";
+
+  if (!hasClips || !state.activeAction) {
+    els.scrubber.value = "0";
+    els.frameReadout.textContent = "0 / 0";
+    return;
+  }
+
+  const clip = state.activeAction.getClip();
+  const metaAnim = state.currentModelMeta?.animations[state.activeClipIndex];
+  const totalFrames = metaAnim ? metaAnim.frames : Math.max(1, Math.round(clip.duration * FPS));
+  const dur = Math.max(clip.duration, 1 / FPS);
+  const frac = Math.min(1, Math.max(0, state.activeAction.time / dur));
+  const curFrame = Math.min(totalFrames - 1, Math.floor(state.activeAction.time * FPS + 1e-4));
+
+  els.scrubber.value = frac.toFixed(4);
+  els.frameReadout.textContent = `${curFrame + 1} / ${totalFrames}`;
+}
+
+async function loadModel(meta) {
+  const token = ++state.loadToken;
+  state.currentModelMeta = meta;
+  window.location.hash = `model=${encodeURIComponent(meta.id)}`;
+
+  renderModelList();
+  els.loadingBanner.classList.remove("hidden");
+
+  try {
+    let gltf;
+    if (state.sourceMode === "assets") {
+      const modelUrl = new URL(meta.file, state.manifestBaseUrl).href;
+      gltf = await gltfLoader.loadAsync(modelUrl);
+    } else {
+      let buffer = state.sessionModels.get(meta.id) || null;
+      if (!buffer) {
+        const record = await readStoredModel(meta.id);
+        if (!record) {
+          throw new Error(`Cached model ${meta.id} was not found in IndexedDB.`);
+        }
+        buffer = record.bytes;
+      }
+      gltf = await gltfLoader.parseAsync(buffer, "");
+    }
+    if (token !== state.loadToken) {
+      disposeStaleScene(gltf.scene);
+      return;
+    }
+
+    disposeCurrentModel();
+    state.currentRoot = gltf.scene;
+    scene.add(state.currentRoot);
+    displayManager.attachRoot(state.currentRoot);
+
+    state.clips = gltf.animations || [];
+    if (state.clips.length > 0) {
+      state.mixer = new THREE.AnimationMixer(state.currentRoot);
+      state.playing = true;
+      selectAnimation(0);
+      state.mixer.update(0);
+    } else {
+      state.activeClipIndex = -1;
+      state.playing = false;
+      renderAnimList();
+      updateTimelineUI();
+    }
+
+    if (displayManager.display.keepCamera && state.cameraFramed) {
+      keepCameraView(state.currentRoot);
+    } else {
+      autoFrameCamera(state.currentRoot);
+      state.cameraFramed = true;
+    }
+
+    els.hudTitle.textContent = `${meta.label} (${meta.id})`;
+    const kb = ((meta.size_bytes || 0) / 1024).toFixed(1);
+    const extraParts = [];
+    if (meta.source) extraParts.push(meta.source);
+    if (meta.texture_file) extraParts.push(meta.texture_file);
+    if (meta.grid) extraParts.push(meta.grid);
+    if (meta.source_discs && meta.source_discs.length) {
+      extraParts.push(`discs: ${meta.source_discs.join("+")}`);
+    }
+    if (meta.alias_names && meta.alias_names.length) {
+      extraParts.push(`also: ${meta.alias_names.join(", ")}`);
+    }
+    if (meta.duplicate_tocs && meta.duplicate_tocs.length) {
+      extraParts.push(`also #${meta.duplicate_tocs.join(", ")}`);
+    }
+    const head = [];
+    if (meta.toc_index != null && !meta.source) head.push(`TOC #${meta.toc_index}`);
+    else if (meta.toc_index != null) head.push(`#${meta.toc_index}`);
+    if (meta.category) head.push(meta.category);
+    const anims = meta.animations || [];
+    els.hudStats.textContent =
+      `${head.join(" | ")} | ${meta.parts} parts | ` +
+      `${(meta.triangles || 0).toLocaleString()} tris | ${meta.textures || 0} tex | ` +
+      `${anims.length} anims | ${kb} KB` +
+      (extraParts.length ? ` | ${extraParts.join(" | ")}` : "");
+  } catch (err) {
+    if (token === state.loadToken) {
+      els.hudTitle.textContent = `Error loading ${meta.id}`;
+      els.hudStats.textContent = err.message;
+    }
+  } finally {
+    if (token === state.loadToken) {
+      els.loadingBanner.classList.add("hidden");
+    }
+  }
+}
+
+function applyFilter() {
+  if (!state.manifest) return;
+  const q = state.searchQuery.trim().toLowerCase();
+  state.filteredModels = (state.manifest.models || []).filter((m) => {
+    if (state.activeCategory !== "all" && m.category !== state.activeCategory) {
+      return false;
+    }
+    if (!q) return true;
+    return (
+      m.id.toLowerCase().includes(q) ||
+      m.label.toLowerCase().includes(q) ||
+      String(m.toc_index).includes(q) ||
+      (m.monster_id != null && String(m.monster_id).includes(q)) ||
+      (m.alias_names || []).some((n) => n.toLowerCase().includes(q))
+    );
+  });
+  renderModelList();
+}
+
+function renderModelList() {
+  els.modelList.innerHTML = "";
+  const curId = state.currentModelMeta?.id;
+  let activeIdx = -1;
+  let activeBtn = null;
+  const frag = document.createDocumentFragment();
+
+  state.filteredModels.forEach((m, idx) => {
+    const isActive = m.id === curId;
+    if (isActive) activeIdx = idx;
+    const btn = document.createElement("button");
+    btn.className = "model-item" + (isActive ? " active" : "");
+    const animCount = (m.animations || []).length;
+    const metaText = animCount
+      ? `${m.parts}p / ${animCount}a`
+      : `${(m.triangles || 0).toLocaleString()} tris`;
+    btn.innerHTML =
+      `<span class="item-title">${m.label}</span>` +
+      `<span class="item-meta mono">${metaText}</span>`;
+    btn.addEventListener("click", () => loadModel(m));
+    frag.appendChild(btn);
+    if (isActive) activeBtn = btn;
+  });
+  els.modelList.appendChild(frag);
+  if (activeBtn) {
+    activeBtn.scrollIntoView({ block: "nearest" });
+  }
+
+  const total = state.filteredModels.length;
+  els.navCounter.textContent = total ? `${activeIdx >= 0 ? activeIdx + 1 : 0} / ${total}` : "0 / 0";
+  els.prevModelBtn.disabled = activeIdx <= 0;
+  els.nextModelBtn.disabled = activeIdx < 0 || activeIdx >= total - 1;
+}
+
+function stepCurrentModel(delta) {
+  const total = state.filteredModels.length;
+  if (!total) return;
+  const idx = state.filteredModels.findIndex((m) => m.id === state.currentModelMeta?.id);
+  const next = idx < 0 ? 0 : Math.min(total - 1, Math.max(0, idx + delta));
+  loadModel(state.filteredModels[next]);
+}
+
+function stepAnimationFrame(delta) {
+  if (!state.activeAction || !state.mixer) return;
+  state.playing = false;
+  state.activeAction.paused = true;
+  const clip = state.activeAction.getClip();
+  const dur = Math.max(clip.duration, 1 / FPS);
+  let nextTime = state.activeAction.time + delta / FPS;
+  if (nextTime < 0) nextTime = Math.max(0, dur - 1 / FPS);
+  if (nextTime >= dur) nextTime = 0;
+  state.activeAction.time = nextTime;
+  state.mixer.update(0);
+  updateTimelineUI();
+}
+
+function renderCategoryTabs(data) {
+  const defined = data.categories?.length ? data.categories : WALLPAPER_CATEGORIES;
+  const cats = [{ id: "all", label: "All" }].concat(
+    defined.filter((cat) => (data.counts?.[cat.id] ?? 0) > 0)
+  );
+  els.categoryTabs.innerHTML = "";
+  for (const cat of cats) {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (state.activeCategory === cat.id ? " active" : "");
+    btn.dataset.cat = cat.id;
+    const count = cat.id === "all"
+      ? (data.total_models ?? data.models.length)
+      : (data.counts?.[cat.id] ?? 0);
+    btn.append(document.createTextNode(`${cat.label} `));
+    const badge = document.createElement("span");
+    badge.className = "count";
+    badge.textContent = String(count);
+    btn.append(badge);
+    els.categoryTabs.appendChild(btn);
+  }
+}
+
+function applyManifestChrome(data) {
+  const title = data.title || TITLE;
+  const subtitle = data.subtitle || SUBTITLE;
+  document.title = title;
+  els.explorerTitle.textContent = title;
+  els.explorerSubtitle.textContent = subtitle;
+  els.explorerNote.textContent = data.note || "";
+  els.explorerNote.classList.toggle("hidden", !data.note);
+}
+
+// UI event bindings
+els.categoryTabs.addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  for (const b of els.categoryTabs.querySelectorAll(".tab-btn")) {
+    b.classList.toggle("active", b === btn);
+  }
+  state.activeCategory = btn.dataset.cat;
+  applyFilter();
+});
+
+els.searchInput.addEventListener("input", () => {
+  state.searchQuery = els.searchInput.value;
+  applyFilter();
+});
+
+els.prevModelBtn.addEventListener("click", () => stepCurrentModel(-1));
+els.nextModelBtn.addEventListener("click", () => stepCurrentModel(1));
+
+els.playPauseBtn.addEventListener("click", () => {
+  if (!state.activeAction) return;
+  state.playing = !state.playing;
+  state.activeAction.paused = !state.playing;
+  updateTimelineUI();
+});
+els.stepBackBtn.addEventListener("click", () => stepAnimationFrame(-1));
+els.stepFwdBtn.addEventListener("click", () => stepAnimationFrame(1));
+els.scrubber.addEventListener("input", () => {
+  if (!state.activeAction || !state.mixer) return;
+  state.playing = false;
+  state.activeAction.paused = true;
+  const clip = state.activeAction.getClip();
+  state.activeAction.time = parseFloat(els.scrubber.value) * clip.duration;
+  state.mixer.update(0);
+  updateTimelineUI();
+});
+
+els.speedSlider.addEventListener("input", () => {
+  state.speed = parseFloat(els.speedSlider.value);
+  els.speedReadout.textContent = `${state.speed.toFixed(1)}x`;
+});
+
+els.loopToggle.addEventListener("change", () => {
+  state.loop = els.loopToggle.checked;
+  if (state.activeAction) {
+    state.activeAction.setLoop(state.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+    state.activeAction.clampWhenFinished = !state.loop;
+  }
+});
+
+function syncPlaybackUI() {
+  state.loop = els.loopToggle.checked;
+  state.speed = parseFloat(els.speedSlider.value) || 1;
+  els.speedReadout.textContent = `${state.speed.toFixed(1)}x`;
+}
+
+window.addEventListener("keydown", (e) => {
+  if (isTypingTarget(e.target)) return;
+  if (e.repeat) return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    els.playPauseBtn.click();
+  } else if (e.code === "ArrowLeft") {
+    e.preventDefault();
+    stepCurrentModel(-1);
+  } else if (e.code === "ArrowRight") {
+    e.preventDefault();
+    stepCurrentModel(1);
+  } else if (e.key === ",") {
+    stepAnimationFrame(-1);
+  } else if (e.key === ".") {
+    stepAnimationFrame(1);
+  }
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (state.mixer && state.playing && state.activeClipIndex >= 0) {
+    state.mixer.update(dt * state.speed);
+    updateTimelineUI();
+  }
+  viewerControls.update(dt);
+  renderer.render(scene, camera);
+}
+
+async function loadManifestAt(url) {
+  const resp = await fetch(url, { cache: "no-store" });
+  if (!resp.ok) {
+    throw new Error(`Failed to load manifest at ${url} (HTTP ${resp.status}).`);
+  }
+  const data = await resp.json();
+  const resolved = new URL(url, window.location.href);
+  const base = resolved.href.substring(0, resolved.href.lastIndexOf("/") + 1);
+  return { data, base };
+}
+
+let fieldItemSpotsPromise = null;
+
+function loadFieldItemSpots() {
+  if (!fieldItemSpotsPromise) {
+    fieldItemSpotsPromise = fetch("../map/data/worldmap.json", {
+      cache: "no-store",
+    })
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .then((data) =>
+        (data?.spots || [])
+          .filter((spot) => spot.kind === "item")
+          .map((spot) => ({ x: spot.x, y: spot.y, z: spot.z }))
+      )
+      .catch(() => []);
+  }
+  return fieldItemSpotsPromise;
+}
+
+async function activateManifest(data, base, sourceMode) {
+  state.manifest = data;
+  state.manifestBaseUrl = base;
+  state.sourceMode = sourceMode;
+  state.activeCategory = "all";
+  state.currentModelMeta = null;
+  state.searchQuery = "";
+  els.searchInput.value = "";
+  applyManifestChrome(data);
+  renderCategoryTabs(data);
+  applyFilter();
+
+  const hashMatch = window.location.hash.match(/model=([^&]+)/);
+  const wantedId = hashMatch ? decodeURIComponent(hashMatch[1]) : null;
+  const preferred = data.default_category;
+  const initial =
+    (wantedId && data.models.find((m) => m.id === wantedId)) ||
+    (preferred && data.models.find((m) => m.category === preferred)) ||
+    data.models.find((m) => m.category === "worldmap") ||
+    data.models.find((m) => m.category === "character") ||
+    data.models[0];
+  if (initial) {
+    await loadModel(initial);
+  } else {
+    els.hudTitle.textContent = "No models found in manifest";
+    els.hudStats.textContent = "";
+  }
+}
+
+async function handleDiscSource(file, { storeDisc = false, sourceName } = {}) {
+  const name = sourceName || file.name || "Wild Arms 2 disc image";
+  importModal.setProgress(
+    storeDisc
+      ? `Saving ${name} in IndexedDB…`
+      : `Rebuilding models from cached ${name}…`,
+    0.01
+  );
+  if (storeDisc) {
+    try {
+      await saveSharedDisc(file, name);
+    } catch (err) {
+      console.warn("Could not cache the disc image in IndexedDB.", err);
+    }
+  }
+
+  state.sessionModels.clear();
+  const fieldItemSpots = await loadFieldItemSpots();
+  const pending = [];
+  const flush = async () => {
+    if (!pending.length) return;
+    const batch = pending.splice(0);
+    try {
+      await saveStoredModels(batch, name);
+    } catch (err) {
+      console.warn("Could not cache extracted models in IndexedDB.", err);
+      for (const model of batch) {
+        state.sessionModels.set(model.id, model.bytes);
+      }
+    }
+  };
+
+  const manifest = await extractWa2Models(file, {
+    fieldItemSpots,
+    onProgress: (message, ratio) =>
+      importModal.setProgress(
+        message,
+        0.04 + Math.min(1, Math.max(0, ratio || 0)) * 0.90
+      ),
+    onModel: async (result) => {
+      pending.push(result);
+      if (pending.length >= 16) await flush();
+    },
+  });
+  await flush();
+
+  importModal.setProgress("Saving model manifest in IndexedDB…", 0.97);
+  try {
+    await saveStoredManifest(manifest, name);
+  } catch (err) {
+    console.warn("Could not cache the model manifest in IndexedDB.", err);
+  }
+
+  importModal.setProgress("Ready", 1);
+  importModal.hide();
+  await activateManifest(manifest, "", "indexeddb");
+}
+
+async function handleDiscFile(file) {
+  await handleDiscSource(file, { storeDisc: true });
+}
+
+const importModal = createImportModal(
+  {
+    modal: els.importModal,
+    dropZone: els.discDropZone,
+    fileInput: els.discFileInput,
+    status: els.importStatus,
+    statusText: els.importStatusText,
+    progressText: els.importProgressText,
+    progressBar: els.importProgressBar,
+    error: els.importError,
+  },
+  { onFile: handleDiscFile }
+);
+
+function setUploadPrompt() {
+  els.hudTitle.textContent = "Load a Wild Arms 2 disc";
+  els.hudStats.textContent =
+    "Drop or choose a game .bin file to extract the Wild Arms 2 models in your browser.";
+  importModal.show();
+}
+
+async function init() {
+  displayManager.syncFromDOM(els);
+  syncPlaybackUI();
+  animate();
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const explicitUrl = params.get("data");
+    if (explicitUrl) {
+      const { data, base } = await loadManifestAt(explicitUrl);
+      await activateManifest(data, base, "assets");
+      return;
+    }
+
+    if (await detectStaticFile(STATIC_MANIFEST)) {
+      try {
+        const { data, base } = await loadManifestAt(
+          new URL(STATIC_MANIFEST, window.location.href).href
+        );
+        await activateManifest(data, base, "assets");
+        return;
+      } catch (err) {
+        console.warn("Static WA2 manifest failed; trying cached data.", err);
+      }
+    }
+
+    const storedManifest = await readStoredManifest();
+    const storedKeys = await readStoredModelKeys();
+    if (
+      storedManifest &&
+      storedKeys &&
+      storedManifest.models.length > 0 &&
+      storedManifest.models.every((model) => storedKeys.has(model.id))
+    ) {
+      await activateManifest(storedManifest, "", "indexeddb");
+      return;
+    }
+
+    const storedDisc = await readSharedDisc();
+    if (storedDisc) {
+      els.hudTitle.textContent = "Preparing models…";
+      els.hudStats.textContent =
+        "Rebuilding the Wild Arms 2 models from the disc image saved in this browser.";
+      importModal.show();
+      const ok = await importModal.run(() =>
+        handleDiscSource(storedDisc.bytes, { sourceName: storedDisc.name })
+      );
+      if (ok) return;
+      els.hudTitle.textContent = "Load a Wild Arms 2 disc";
+      els.hudStats.textContent =
+        "Drop or choose a game .bin file to extract the Wild Arms 2 models in your browser.";
+      return;
+    }
+
+    setUploadPrompt();
+  } catch (err) {
+    console.error(err);
+    els.hudTitle.textContent = "Manifest Load Error";
+    els.hudStats.textContent = err.message;
+  }
+}
+
+init();
+
+// Some browsers restore form state after the module has run, so re-read the
+// controls once the page is shown.
+window.addEventListener("pageshow", () => {
+  displayManager.syncFromDOM(els);
+  syncPlaybackUI();
+});

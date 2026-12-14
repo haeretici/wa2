@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Arms 2 - Filgaia Toolkit</title>
+  <link rel="stylesheet" href="css/viewer.css" />
+  <style>
+    html, body {
+      height: auto;
+      min-height: 100%;
+      overflow: auto;
+    }
+
+    .landing {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .landing-header {
+      margin-bottom: 32px;
+    }
+
+    .landing-header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .landing-header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .card:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-dim);
+    }
+
+    .card .tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="landing">
+    <header class="landing-header">
+      <h1>Wild Arms 2</h1>
+      <p>3D viewers for the Filgaia world map and the game's models.</p>
+    </header>
+
+    <section class="card-grid">
+      <a class="card" href="map/">
+        <h2>World Map</h2>
+        <p>
+          Explore both Filgaia maps (Normal and Changed) with named locations,
+          field-search item spots, encounter regions, and a coordinate probe.
+        </p>
+        <span class="tag">Normal &amp; Changed maps</span>
+      </a>
+
+      <a class="card" href="models/">
+        <h2>Models</h2>
+        <p>
+          Browse world maps, 3D stages, characters and monsters, large models,
+          and battle arenas with animation playback.
+        </p>
+        <span class="tag">Models &amp; animations</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
