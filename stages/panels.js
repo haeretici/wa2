@@ -29,7 +29,7 @@ function h(tag, props = {}, ...kids) {
     else if (k === "style") el.style.cssText = v;
     else el.setAttribute(k, v === true ? "" : String(v));
   }
-  for (const kid of kids.flat()) {
+  for (const kid of kids.flat(Infinity)) {
     if (kid === null || kid === undefined || kid === false) continue;
     el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   }
@@ -452,7 +452,7 @@ export function createPanels(els, handlers) {
     }
     const scroll = els.tabBody.scrollTop;
     els.tabBody.innerHTML = "";
-    els.tabBody.append(...[TAB_RENDERERS[tab](ctx)].flat());
+    els.tabBody.append(...[TAB_RENDERERS[tab](ctx)].flat(Infinity));
     els.tabBody.scrollTop = scroll;
   }
 
