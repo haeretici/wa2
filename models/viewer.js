@@ -25,6 +25,22 @@ const WALLPAPER_CATEGORIES = [
   { id: "large", label: "Large / Guardians" },
   { id: "arena", label: "Battle Arenas" },
 ];
+const ITEM_KIND_COLORS = {
+  chest: 0xffc636,
+  crate: 0xff8a3d,
+  crest_chest: 0x55d6ff,
+  duplicator_chest: 0x7dff8a,
+  special_arm_chest: 0xff5e8a,
+};
+const ITEM_KIND_LABELS = {
+  chest: "Chest",
+  crate: "Crate",
+  crest_chest: "Crest Chest",
+  duplicator_chest: "Duplicator Chest",
+  special_arm_chest: "ARM Chest",
+};
+const STAGE_ROOT_SCALE = 0.01;
+const ITEM_MARKER_LIFT = 0.45;
 
 const state = {
   manifest: null,
@@ -45,6 +61,9 @@ const state = {
   speed: 1.0,
   loadToken: 0,
   cameraFramed: false,
+  itemMarkerGroup: null,
+  selectedItemIndex: -1,
+  roomEncounterData: null,
 };
 
 const els = {
@@ -71,6 +90,10 @@ const els = {
   speedReadout: document.getElementById("speedReadout"),
   loopToggle: document.getElementById("loopToggle"),
   animList: document.getElementById("animList"),
+  itemsSection: document.getElementById("itemsSection"),
+  itemsList: document.getElementById("itemsList"),
+  encountersSection: document.getElementById("encountersSection"),
+  encountersList: document.getElementById("encountersList"),
   connectionsSection: document.getElementById("connectionsSection"),
   connectionsList: document.getElementById("connectionsList"),
   unlitToggle: document.getElementById("unlitToggle"),
@@ -78,6 +101,7 @@ const els = {
   wireframeToggle: document.getElementById("wireframeToggle"),
   doubleSidedToggle: document.getElementById("doubleSidedToggle"),
   gridToggle: document.getElementById("gridToggle"),
+  itemMarkersToggle: document.getElementById("itemMarkersToggle"),
   autoRotateToggle: document.getElementById("autoRotateToggle"),
   lookToggle: document.getElementById("lookToggle"),
   keepCameraToggle: document.getElementById("keepCameraToggle"),
@@ -150,6 +174,19 @@ scene.add(backLight);
 
 const gltfLoader = new GLTFLoader();
 const clock = new THREE.Clock();
+let roomEncounterDataPromise = null;
+
+function loadRoomEncounterData() {
+  if (!roomEncounterDataPromise) {
+    roomEncounterDataPromise = fetch(
+      new URL("../models/data/room_encounters.json", import.meta.url),
+      { cache: "no-store" }
+    )
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .catch(() => null);
+  }
+  return roomEncounterDataPromise;
+}
 
 function resizeRenderer() {
   const w = els.viewport.clientWidth || 1;
@@ -174,6 +211,264 @@ function disposeStaleScene(root) {
   });
 }
 
+function itemWorldPosition(item) {
+  const [x, y, z] = item.xyz || [0, 0, 0];
+  return new THREE.Vector3(
+    x * STAGE_ROOT_SCALE,
+    -y * STAGE_ROOT_SCALE,
+    -z * STAGE_ROOT_SCALE
+  );
+}
+
+function itemDisplayName(item) {
+  if (item.arm_name) return item.arm_name;
+  if (item.item_name) return item.item_name;
+  if (item.item_id != null) return `Item #${item.item_id}`;
+  return "Reward";
+}
+
+function disposeItemMarkers() {
+  if (!state.itemMarkerGroup) return;
+  scene.remove(state.itemMarkerGroup);
+  state.itemMarkerGroup.traverse((obj) => {
+    if (obj.geometry) obj.geometry.dispose();
+    const materials = Array.isArray(obj.material)
+      ? obj.material
+      : obj.material
+        ? [obj.material]
+        : [];
+    for (const mat of materials) mat.dispose();
+  });
+  state.itemMarkerGroup = null;
+  state.selectedItemIndex = -1;
+}
+
+function setSelectedItem(index) {
+  state.selectedItemIndex = index;
+  if (state.itemMarkerGroup) {
+    for (const child of state.itemMarkerGroup.children) {
+      if (child.userData.itemIndex == null) continue;
+      const selected = child.userData.itemIndex === index;
+      child.scale.setScalar(selected ? 1.4 : 1);
+    }
+  }
+  for (const btn of els.itemsList.querySelectorAll(".item-btn")) {
+    btn.classList.toggle("active", Number(btn.dataset.itemIndex) === index);
+  }
+}
+
+function focusItem(index, items) {
+  const item = items[index];
+  if (!item) return;
+  setSelectedItem(index);
+  const world = itemWorldPosition(item);
+  world.y += ITEM_MARKER_LIFT;
+  const offset = camera.position.clone().sub(controls.target);
+  if (offset.lengthSq() < 1e-8) offset.set(0.65, 0.45, 1.0);
+  offset.normalize().multiplyScalar(2.4);
+  controls.target.copy(world);
+  camera.position.copy(world).add(offset);
+  controls.update();
+}
+
+function renderItemMarkers(meta) {
+  disposeItemMarkers();
+  const items = (meta.room_connections && meta.room_connections.items) || [];
+  if (!items.length) return;
+  const group = new THREE.Group();
+  group.name = "room_item_markers";
+  items.forEach((item, index) => {
+    const kind = item.container_kind || "chest";
+    const color = ITEM_KIND_COLORS[kind] ?? ITEM_KIND_COLORS.chest;
+    const marker = new THREE.Group();
+    marker.position.copy(itemWorldPosition(item));
+    marker.userData.itemIndex = index;
+
+    const diamond = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.13, 0),
+      new THREE.MeshBasicMaterial({ color })
+    );
+    diamond.position.y = ITEM_MARKER_LIFT;
+    diamond.scale.y = 1.35;
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.16, 0.018, 6, 20),
+      new THREE.MeshBasicMaterial({ color })
+    );
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.02;
+    marker.add(diamond, ring);
+    group.add(marker);
+  });
+  if (els.itemMarkersToggle) group.visible = els.itemMarkersToggle.checked;
+  state.itemMarkerGroup = group;
+  scene.add(group);
+}
+
+function renderItemsList(meta) {
+  if (!els.itemsSection || !els.itemsList) return;
+  const items = (meta.room_connections && meta.room_connections.items) || [];
+  els.itemsList.innerHTML = "";
+  if (!items.length) {
+    els.itemsSection.classList.add("hidden");
+    return;
+  }
+  els.itemsSection.classList.remove("hidden");
+  items.forEach((item, index) => {
+    const kind = item.container_kind || "chest";
+    const label = ITEM_KIND_LABELS[kind] || kind;
+    const xyz = item.xyz || [0, 0, 0];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "anim-btn item-btn";
+    btn.dataset.itemIndex = String(index);
+    if (index === state.selectedItemIndex) btn.classList.add("active");
+    btn.title =
+      `${label} · zone ${item.zone_index} · ` +
+      `x ${xyz[0]} y ${xyz[1]} z ${xyz[2]}` +
+      (item.arm_owner ? ` · ${item.arm_owner}` : "");
+    const dot = document.createElement("span");
+    dot.className = "item-dot";
+    const color = ITEM_KIND_COLORS[kind] ?? ITEM_KIND_COLORS.chest;
+    dot.style.background = `#${color.toString(16).padStart(6, "0")}`;
+    const name = document.createElement("span");
+    name.className = "item-name";
+    name.textContent = itemDisplayName(item);
+    const metaSpan = document.createElement("span");
+    metaSpan.className = "mono item-kind";
+    metaSpan.textContent = `${label} · z${item.zone_index}`;
+    btn.append(dot, name, metaSpan);
+    btn.addEventListener("click", () => focusItem(index, items));
+    els.itemsList.appendChild(btn);
+  });
+}
+
+function formatChance(value) {
+  const digits = value < 1 ? 2 : 1;
+  return `${Number(value.toFixed(digits))}%`;
+}
+
+function collectEncounterTables(meta) {
+  const rc = meta.room_connections || {};
+  let tables = [];
+  if (rc.encounter_tables && rc.encounter_tables.length) {
+    tables = rc.encounter_tables;
+  } else if (state.roomEncounterData && state.roomEncounterData.stages) {
+    const tocs = [meta.toc_index, ...(meta.duplicate_tocs || [])];
+    for (const toc of tocs) {
+      const stage = state.roomEncounterData.stages[String(toc)];
+      for (const rec of stage?.records || []) {
+        tables.push({ stage_toc: toc, ...rec });
+      }
+    }
+  }
+  const unique = [];
+  const seen = new Set();
+  for (const rec of tables) {
+    const sig = JSON.stringify([rec.gate, rec.meter, rec.slots]);
+    if (seen.has(sig)) continue;
+    seen.add(sig);
+    unique.push(rec);
+  }
+  return unique;
+}
+
+function buildEncounterFormations(rec) {
+  const slots = rec.slots || [];
+  const totalWeight = slots.reduce((sum, slot) => sum + (slot.weight || 0), 0);
+  if (!totalWeight) return { totalWeight: 0, formations: [] };
+  const totals = new Map();
+  for (const slot of slots) {
+    const counts = new Map();
+    for (const id of slot.ids || []) {
+      counts.set(id, (counts.get(id) || 0) + 1);
+    }
+    for (const [id, count] of counts) {
+      const share = (slot.weight / totalWeight) * (count / 11) * 100;
+      totals.set(id, (totals.get(id) || 0) + share);
+    }
+  }
+  const groups = state.roomEncounterData?.groups || {};
+  const formations = [...totals.entries()]
+    .map(([group, share]) => ({
+      group,
+      share,
+      formation:
+        group === 0
+          ? "no encounter"
+          : groups[String(group)]?.formation || `Group ${group}`,
+    }))
+    .sort((a, b) => b.share - a.share || a.group - b.group);
+  return { totalWeight, formations };
+}
+
+function renderEncountersList(meta) {
+  if (!els.encountersSection || !els.encountersList) return;
+  const tables = collectEncounterTables(meta);
+  els.encountersList.innerHTML = "";
+  if (!tables.length) {
+    els.encountersSection.classList.add("hidden");
+    return;
+  }
+  els.encountersSection.classList.remove("hidden");
+  const tocCounts = new Map();
+  for (const rec of tables) {
+    tocCounts.set(rec.stage_toc, (tocCounts.get(rec.stage_toc) || 0) + 1);
+  }
+  const showLabels = tables.length > 1;
+  for (const rec of tables) {
+    const block = document.createElement("div");
+    block.className = "encounter-block";
+
+    const head = document.createElement("div");
+    head.className = "encounter-head";
+    const label = document.createElement("span");
+    label.className = "encounter-label";
+    if (showLabels) {
+      const suffix =
+        (tocCounts.get(rec.stage_toc) || 0) > 1
+          ? ` · record ${rec.record_index}`
+          : "";
+      label.textContent = `TOC #${rec.stage_toc}${suffix}`;
+    }
+    head.appendChild(label);
+
+    const { totalWeight, formations } = buildEncounterFormations(rec);
+    const gate = rec.gate ?? 0;
+    const chance = rec.chance_percent ?? (rec.meter || 0) * 0.5;
+    if (totalWeight > 0 && gate >= 0) {
+      const base = document.createElement("span");
+      base.className = "mono encounter-base";
+      base.textContent = `${formatChance(chance)} base`;
+      base.title = `Base chance per encounter check (meter byte ${rec.meter} * 5 / 10)`;
+      head.appendChild(base);
+      block.appendChild(head);
+      for (const entry of formations) {
+        const row = document.createElement("div");
+        row.className = "encounter-row";
+        const name = document.createElement("span");
+        name.className = "encounter-name";
+        name.textContent = entry.formation;
+        const share = document.createElement("span");
+        share.className = "mono encounter-share";
+        share.textContent = formatChance(entry.share);
+        share.title = `${entry.share.toFixed(2)}% of encounter rolls · group ${entry.group}`;
+        row.append(name, share);
+        block.appendChild(row);
+      }
+    } else {
+      block.appendChild(head);
+      const note = document.createElement("div");
+      note.className = "encounter-note";
+      note.textContent =
+        totalWeight > 0 && gate < 0
+          ? "No random encounters (gate -1)"
+          : "No random encounters";
+      block.appendChild(note);
+    }
+    els.encountersList.appendChild(block);
+  }
+}
+
 function disposeCurrentModel() {
   if (state.mixer) {
     state.mixer.stopAllAction();
@@ -184,6 +479,7 @@ function disposeCurrentModel() {
   }
   state.activeAction = null;
   state.clips = [];
+  disposeItemMarkers();
 
   if (state.currentRoot) {
     scene.remove(state.currentRoot);
@@ -425,6 +721,9 @@ async function loadModel(meta) {
       updateTimelineUI();
     }
     renderConnectionsList();
+    renderEncountersList(meta);
+    renderItemMarkers(meta);
+    renderItemsList(meta);
 
     if (displayManager.display.keepCamera && state.cameraFramed) {
       keepCameraView(state.currentRoot);
@@ -617,6 +916,14 @@ els.searchInput.addEventListener("input", () => {
   applyFilter();
 });
 
+if (els.itemMarkersToggle) {
+  els.itemMarkersToggle.addEventListener("change", () => {
+    if (state.itemMarkerGroup) {
+      state.itemMarkerGroup.visible = els.itemMarkersToggle.checked;
+    }
+  });
+}
+
 els.prevModelBtn.addEventListener("click", () => stepCurrentModel(-1));
 els.nextModelBtn.addEventListener("click", () => stepCurrentModel(1));
 
@@ -772,6 +1079,7 @@ async function init() {
   displayManager.syncFromDOM(els);
   syncPlaybackUI();
   animate();
+  state.roomEncounterData = await loadRoomEncounterData();
   try {
     const storedCache = await updateNotice.refresh();
     const params = new URLSearchParams(window.location.search);

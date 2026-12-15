@@ -10,6 +10,19 @@ import {
 } from "./storage.js";
 
 let fieldItemSpotsPromise = null;
+let roomItemTablesPromise = null;
+
+function loadRoomItemTables() {
+  if (!roomItemTablesPromise) {
+    roomItemTablesPromise = fetch(
+      new URL("../models/data/room_items.json", import.meta.url),
+      { cache: "no-store" }
+    )
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .catch(() => null);
+  }
+  return roomItemTablesPromise;
+}
 
 function loadFieldItemSpots() {
   if (!fieldItemSpotsPromise) {
@@ -48,6 +61,7 @@ export async function parseDiscToCache(
   }
 
   const fieldItemSpots = await loadFieldItemSpots();
+  const itemTables = await loadRoomItemTables();
   const pending = [];
   const sessionModels = new Map();
   const flush = async () => {
@@ -65,6 +79,7 @@ export async function parseDiscToCache(
 
   const manifest = await extractWa2Models(file, {
     fieldItemSpots,
+    itemTables,
     onProgress: (message, ratio) =>
       onProgress(message, 0.04 + Math.min(1, Math.max(0, ratio || 0)) * 0.90),
     onModel: async (result) => {

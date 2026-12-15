@@ -15,6 +15,7 @@ import {
 } from "./wa2_core.js";
 
 const STGEVT_IMAGE_COUNT = 120;
+const ITEM_SLOT_COUNT = 384;
 const STGEVT_BRANCH_BASE = 0x80140000;
 const LOCATIONS_TABLE_OFF = 0x152f0;
 const EXE_LOAD_ADDR = 0x80011124;
@@ -336,7 +337,102 @@ function classifyTriggerMode(h14, h16, reqEntry) {
   return "confirm";
 }
 
-export function resolveStageConnections({ exe, stg, stgToc, evt }) {
+function collectStageItems(
+  stageToc,
+  zones,
+  imgs,
+  imageInfo,
+  armGrants,
+  evt,
+  itemTables
+) {
+  const items = [];
+  if (stageToc === 0 || stageToc === 5) return items;
+  const itemRows = (itemTables && itemTables.items) || {};
+  const armRows = (itemTables && itemTables.arms) || {};
+  const seen = new Set();
+  for (const imgIdx of imgs) {
+    const info = imageInfo[imgIdx];
+    if (!info) continue;
+    const img = evt.subarray(
+      imgIdx * STGEVT_IMAGE_SIZE,
+      (imgIdx + 1) * STGEVT_IMAGE_SIZE
+    );
+    for (const z of zones) {
+      const roff = info.byOid.get(z.oid);
+      let flagB = -1;
+      let b11 = 0;
+      let item12 = 0xffff;
+      let h14 = 0;
+      let scriptOid = z.oid;
+      if (roff !== undefined && roff + 20 <= img.length) {
+        flagB = i16(img, roff + 2);
+        scriptOid = img[roff + 10];
+        b11 = img[roff + 11];
+        item12 = u16(img, roff + 12);
+        h14 = u16(img, roff + 14);
+      }
+      const grants = armGrants.get(`${imgIdx}:${scriptOid}`) || [];
+      if (grants.length) {
+        for (const gr of grants) {
+          const key = `${z.zoneIndex}|arm|${gr.arm_id}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const arm = armRows[String(gr.arm_id)] || {};
+          items.push({
+            reward_kind: "arm",
+            container_kind: "special_arm_chest",
+            zone_index: z.zoneIndex,
+            xyz: z.xyz.slice(),
+            object_id: z.oid,
+            event_image: imgIdx,
+            arm_id: gr.arm_id,
+            arm_name: arm.name || "",
+            arm_owner: arm.owner || "",
+            flag_b: flagB,
+          });
+        }
+      } else if (item12 < ITEM_SLOT_COUNT) {
+        const key = `${z.zoneIndex}|item|${item12}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const row = itemRows[String(item12)] || {};
+        const name = row.name || "";
+        let containerKind = "chest";
+        if (h14 & 0x0010 || b11 === 1) {
+          containerKind = "crate";
+        } else if (item12 === 46) {
+          containerKind = "duplicator_chest";
+        } else if (
+          row.category === "Consumable/Key" &&
+          (name.startsWith("Crest") || name === "High Crest")
+        ) {
+          containerKind = "crest_chest";
+        }
+        items.push({
+          reward_kind: "item",
+          container_kind: containerKind,
+          zone_index: z.zoneIndex,
+          xyz: z.xyz.slice(),
+          object_id: z.oid,
+          event_image: imgIdx,
+          item_id: item12,
+          item_name: name,
+          flag_b: flagB,
+        });
+      }
+    }
+  }
+  return items;
+}
+
+export function resolveStageConnections({
+  exe,
+  stg,
+  stgToc,
+  evt,
+  itemTables = null,
+}) {
   const locations = loadLocationsFromExe(exe);
   const imageCount = Math.min(
     STGEVT_IMAGE_COUNT,
@@ -353,6 +449,8 @@ export function resolveStageConnections({ exe, stg, stgToc, evt }) {
   addStageImg(5, 0);
 
   const scriptWarps = new Map();
+  const armGrants = new Map();
+  const seenArmPcs = new Set();
   const imageInfo = [];
   const imgIncomingAux = new Map();
   imgIncomingAux.set(0, new Set(["1,2", "1,3", "1,4"]));
@@ -421,6 +519,23 @@ export function resolveStageConnections({ exe, stg, stgToc, evt }) {
           const cmd = dec.pay.val;
           if ((cmd & 0x011000) === 0 && (cmd & 0xff) !== 0xff) {
             bgmTracks.add(cmd & 0xff);
+          }
+        } else if (dec.kind === "assign" && oid >= 0) {
+          for (const ast of dec.pay) {
+            if (ast.stag !== 0x28) continue;
+            const pcKey = `${oid}:${pc}`;
+            if (seenArmPcs.has(pcKey)) continue;
+            const armOp = evalConstExpr(ast.val);
+            const enVal = evalConstExpr(ast.arg);
+            if (armOp !== null && (enVal === null || enVal !== 0)) {
+              seenArmPcs.add(pcKey);
+              const key = `${imgIdx}:${oid}`;
+              if (!armGrants.has(key)) armGrants.set(key, []);
+              armGrants.get(key).push({
+                arm_operand: armOp,
+                arm_id: armOp + 8,
+              });
+            }
           }
         } else if (dec.kind === "native") {
           const { fnVa, args } = dec.pay;
@@ -563,6 +678,8 @@ export function resolveStageConnections({ exe, stg, stgToc, evt }) {
   const returnsToWm = new Map();
   const outgoingConns = new Map();
   const stageDefaults = new Map();
+  const stageItems = new Map();
+  const stageEncounterTables = new Map();
 
   const addOutIn = (src, dst) => {
     if (!outgoingTocs.has(src)) outgoingTocs.set(src, new Set());
@@ -600,7 +717,56 @@ export function resolveStageConnections({ exe, stg, stgToc, evt }) {
       });
     }
 
+    if (si !== 0 && si !== 5) {
+      const s16Off = off + (u32(stg, off + 16 * 4) - STAGE_RAM_BASE);
+      const s17Off = off + (u32(stg, off + 17 * 4) - STAGE_RAM_BASE);
+      const size = s17Off - s16Off;
+      if (size > 0 && size % 100 === 0 && s17Off <= stg.length) {
+        const tables = [];
+        for (let recordIndex = 0; recordIndex < size / 100; recordIndex++) {
+          const base = s16Off + recordIndex * 100;
+          const slots = [];
+          for (let slot = 0; slot < 6; slot++) {
+            const sb = base + slot * 16;
+            const ids = [];
+            for (let w = 0; w < 3; w++) {
+              const word = u32(stg, sb + w * 4);
+              ids.push(
+                word & 0x3ff,
+                (word >>> 10) & 0x3ff,
+                (word >>> 20) & 0x3ff
+              );
+            }
+            const last = u32(stg, sb + 12);
+            ids.push(last & 0x3ff, (last >>> 10) & 0x3ff);
+            const weight = (last >>> 20) & 0x3ff;
+            if (weight) slots.push({ weight, ids });
+          }
+          const meter = stg[base + 99];
+          tables.push({
+            record_index: recordIndex,
+            gate: i16(stg, base + 96),
+            byte_98: stg[base + 98],
+            meter,
+            chance_percent: (meter * 5) / 10,
+            slots,
+          });
+        }
+        stageEncounterTables.set(si, tables);
+      }
+    }
+
     const imgs = [...(stageToImages.get(si) || [])].sort((a, b) => a - b);
+    const items = collectStageItems(
+      si,
+      zones,
+      imgs,
+      imageInfo,
+      armGrants,
+      evt,
+      itemTables
+    );
+    if (items.length) stageItems.set(si, items);
     const conns = [];
     const seenConn = new Set();
 
@@ -716,6 +882,8 @@ export function resolveStageConnections({ exe, stg, stgToc, evt }) {
     returnsToWm,
     outgoingConns,
     stageDefaults,
+    stageItems,
+    stageEncounterTables,
   };
 }
 
@@ -792,6 +960,16 @@ export function attachResolvedStageMeta(worldmapEntries, stageEntries, resolved)
       ...new Set(sortedIn.map((t) => tocToModelId.get(t)).filter(Boolean)),
     ].sort();
     const defInfo = resolved.stageDefaults.get(tocs[0]);
+    const placedItems = [];
+    const encounterTables = [];
+    for (const t of tocs) {
+      for (const it of resolved.stageItems?.get(t) || []) {
+        placedItems.push({ stage_toc: t, ...it });
+      }
+      for (const rec of resolved.stageEncounterTables?.get(t) || []) {
+        encounterTables.push({ stage_toc: t, ...rec });
+      }
+    }
 
     return {
       area_name: areaNames[0] || "",
@@ -805,7 +983,8 @@ export function attachResolvedStageMeta(worldmapEntries, stageEntries, resolved)
         scripted_track_indices: [...scriptedTracks].sort((a, b) => a - b),
         bgm_tracks: [],
       },
-      items: [],
+      items: placedItems,
+      encounter_tables: encounterTables,
       connected_stage_tocs: {
         outgoing: sortedOut,
         incoming: sortedIn,

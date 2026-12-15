@@ -144,7 +144,9 @@ nearest zone whose object flags are `0` and that draws no prop or name.
 Shows the Wild Arms 2 models: both Filgaia world maps, 3D stages, characters
 and monsters, large / guardian models, and battle arenas. Characters, monsters,
 arenas, and large models include their BATL animation clips, with timeline
-playback and per-slot animation selection.
+playback and per-slot animation selection. 3D stages also show the placed
+chests, crates, crest/duplicator chests, ARM chests, and room encounter tables
+for that room.
 
 ### Left panel
 
@@ -152,8 +154,26 @@ playback and per-slot animation selection.
 | :--- | :--- |
 | Category tabs | `World Maps`, `3D Stages`, `Characters & Monsters`, `Large / Guardians`, `Battle Arenas`. |
 | Search box | Filters by model id, TOC index, label, stage area name, placed chest/ARM item name, monster id, or alias name. |
-| A list row | Loads that model and selects its first animation clip when present. Stages are labeled with their retail save-file area name (`<Area Name> (#XXXX)`) and list clickable `Connected Rooms` in the right panel. |
+| A list row | Loads that model and selects its first animation clip when present. Stages are labeled with their retail save-file area name (`<Area Name> (#XXXX)`) and list `Room Encounters`, `Room Items`, and clickable `Connected Rooms` in the right panel. |
 | `Prev` / `Next` | Steps through the filtered list. |
+
+Stage items come from the room's `STGEVT` object records. Colored markers sit at
+each placed item's Slot 3 zone coordinates: gold for chests, orange for crates,
+cyan for crest chests, green for duplicator chests, and pink for ARM chests.
+The right panel `Room Items` list names each reward and its zone; clicking a row
+focuses the camera on that marker. Turn `Item Markers` off under `Display` to
+hide the markers while keeping the list.
+
+`Room Encounters` reads the room's 100-byte Slot 16 record. For rooms with a
+non-negative gate it shows the base chance per encounter check (`meter / 2`
+percent) and each formation's share of encounter rolls, including a
+`no encounter` entry when an empty group id can roll. Slot weights are
+normalised over the room's six 16-byte slots and each slot's 11 group-id fields
+are uniform. Rooms with a negative gate (`-1`) or no weighted slots show `No
+random encounters`. When a room carries multiple records or its deduplicated
+mesh variants have different tables, each table is labeled with its TOC or
+record index. The world-map encounter table lives in the Map app; this panel
+uses the separate room Slot 16 export.
 
 ### Animation and model shortcuts
 
