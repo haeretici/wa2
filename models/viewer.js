@@ -3,16 +3,15 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createViewerControls, isTypingTarget } from "../js/viewer-controls.js";
 import { createDisplayManager } from "../js/viewer-display.js";
 import { createImportModal } from "../js/import-modal.js";
-import { extractWa2Models } from "../js/wa2_models.js";
+import { parseDiscToCache } from "../js/wa2_pipeline.js";
+import {
+  createCacheUpdateNotice,
+  runUpdateFromCachedDisc,
+} from "../js/cache-update.js";
 import {
   detectStaticFile,
   readSharedDisc,
-  readStoredManifest,
   readStoredModel,
-  readStoredModelKeys,
-  saveSharedDisc,
-  saveStoredModels,
-  saveStoredManifest,
 } from "../js/storage.js";
 
 const FPS = 30;
@@ -699,24 +698,6 @@ async function loadManifestAt(url) {
   return { data, base };
 }
 
-let fieldItemSpotsPromise = null;
-
-function loadFieldItemSpots() {
-  if (!fieldItemSpotsPromise) {
-    fieldItemSpotsPromise = fetch("../map/data/worldmap.json", {
-      cache: "no-store",
-    })
-      .then((resp) => (resp.ok ? resp.json() : null))
-      .then((data) =>
-        (data?.spots || [])
-          .filter((spot) => spot.kind === "item")
-          .map((spot) => ({ x: spot.x, y: spot.y, z: spot.z }))
-      )
-      .catch(() => []);
-  }
-  return fieldItemSpotsPromise;
-}
-
 async function activateManifest(data, base, sourceMode) {
   state.manifest = data;
   state.manifestBaseUrl = base;
@@ -747,60 +728,14 @@ async function activateManifest(data, base, sourceMode) {
 }
 
 async function handleDiscSource(file, { storeDisc = false, sourceName } = {}) {
-  const name = sourceName || file.name || "Wild Arms 2 disc image";
-  importModal.setProgress(
-    storeDisc
-      ? `Saving ${name} in IndexedDB…`
-      : `Rebuilding models from cached ${name}…`,
-    0.01
-  );
-  if (storeDisc) {
-    try {
-      await saveSharedDisc(file, name);
-    } catch (err) {
-      console.warn("Could not cache the disc image in IndexedDB.", err);
-    }
-  }
-
-  state.sessionModels.clear();
-  const fieldItemSpots = await loadFieldItemSpots();
-  const pending = [];
-  const flush = async () => {
-    if (!pending.length) return;
-    const batch = pending.splice(0);
-    try {
-      await saveStoredModels(batch, name);
-    } catch (err) {
-      console.warn("Could not cache extracted models in IndexedDB.", err);
-      for (const model of batch) {
-        state.sessionModels.set(model.id, model.bytes);
-      }
-    }
-  };
-
-  const manifest = await extractWa2Models(file, {
-    fieldItemSpots,
-    onProgress: (message, ratio) =>
-      importModal.setProgress(
-        message,
-        0.04 + Math.min(1, Math.max(0, ratio || 0)) * 0.90
-      ),
-    onModel: async (result) => {
-      pending.push(result);
-      if (pending.length >= 16) await flush();
-    },
+  const { manifest, sessionModels } = await parseDiscToCache(file, {
+    storeDisc,
+    sourceName,
+    onProgress: (message, ratio) => importModal.setProgress(message, ratio),
   });
-  await flush();
-
-  importModal.setProgress("Saving model manifest in IndexedDB…", 0.97);
-  try {
-    await saveStoredManifest(manifest, name);
-  } catch (err) {
-    console.warn("Could not cache the model manifest in IndexedDB.", err);
-  }
-
-  importModal.setProgress("Ready", 1);
+  state.sessionModels = sessionModels;
   importModal.hide();
+  await updateNotice.refresh();
   await activateManifest(manifest, "", "indexeddb");
 }
 
@@ -822,6 +757,10 @@ const importModal = createImportModal(
   { onFile: handleDiscFile }
 );
 
+const updateNotice = createCacheUpdateNotice({
+  onUpdate: () => runUpdateFromCachedDisc(importModal, handleDiscSource),
+});
+
 function setUploadPrompt() {
   els.hudTitle.textContent = "Load a Wild Arms 2 disc";
   els.hudStats.textContent =
@@ -834,6 +773,7 @@ async function init() {
   syncPlaybackUI();
   animate();
   try {
+    const storedCache = await updateNotice.refresh();
     const params = new URLSearchParams(window.location.search);
     const explicitUrl = params.get("data");
     if (explicitUrl) {
@@ -854,8 +794,8 @@ async function init() {
       }
     }
 
-    const storedManifest = await readStoredManifest();
-    const storedKeys = await readStoredModelKeys();
+    const storedManifest = storedCache?.manifest || null;
+    const storedKeys = storedCache?.modelKeys || null;
     if (
       storedManifest &&
       storedKeys &&
@@ -868,9 +808,9 @@ async function init() {
 
     const storedDisc = await readSharedDisc();
     if (storedDisc) {
-      els.hudTitle.textContent = "Preparing models…";
+      els.hudTitle.textContent = "Preparing assets…";
       els.hudStats.textContent =
-        "Rebuilding the Wild Arms 2 models from the disc image saved in this browser.";
+        "Rebuilding the world maps, stages, and models from the disc image saved in this browser.";
       importModal.show();
       const ok = await importModal.run(() =>
         handleDiscSource(storedDisc.bytes, { sourceName: storedDisc.name })

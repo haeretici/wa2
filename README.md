@@ -48,11 +48,11 @@ All apps look for their models in the same order:
    album read `assets/wa2/manifest.json` and the GLBs under
    `assets/wa2/models/`. If `assets/wa2/` is absent, the apps continue to the
    local browser sources below.
-2. **IndexedDB models** — extracted GLBs already cached in this browser (and,
-   for the models app and monster album, the manifest and every GLB) are loaded
-   from local storage.
+2. **IndexedDB cache** — the extracted GLBs and manifest already cached in
+   this browser are loaded from local storage.
 3. **IndexedDB disc image** — if a Wild Arms 2 `.bin` was saved by any app on
-   the same site, it is parsed in the browser to rebuild and cache the models.
+   the same site, it is parsed once in the browser to rebuild and cache the
+   world maps, stages, and battle models together.
 4. **Disc upload** — otherwise, the app opens a drop/upload dialog asking for
    a Wild Arms 2 disc image.
 
@@ -64,19 +64,19 @@ supported, from either Disc 1 or Disc 2 (both discs carry the same shared world
 map, stage, and battle archives).
 
 The disc image is stored in IndexedDB first, under the shared `wa2_shared`
-database (`models`, `manifests`, and `disc` stores), so other apps on the same
-site do not have to ask for it again. The parser then runs entirely in your
-browser:
+database (`models`, `manifests`, `disc`, and `meta` stores), so other apps on
+the same site do not have to ask for it again. Every app uses the same parser,
+which runs entirely in your browser and reads `EXE/WILDARM2.EXE`,
+`BTL/BATL.BIN`, `STG/STGMAP.BIN`, `STG/OUTMAP.BIN`, and `STG/STGEVT.BIN`. A
+single run builds both world maps (terrain, textures, town and landmark props,
+and field-search item markers), every stage room, and all BATL models with
+their textures and animations, then caches every GLB plus the manifest. Opening
+another app reuses that cache without parsing again.
 
-- The **map app** reads `EXE/WILDARM2.EXE`, `STG/STGMAP.BIN`,
-  `STG/OUTMAP.BIN`, and `STG/STGEVT.BIN`, builds both world-map GLBs
-  (terrain, textures, town and landmark props, and field-search item markers),
-  and caches them.
-- The **models app and monster album** read `EXE/WILDARM2.EXE`, `BTL/BATL.BIN`,
-  `STG/STGMAP.BIN`, `STG/OUTMAP.BIN`, and `STG/STGEVT.BIN`, rebuild the world
-  maps, stages, and BATL models with their textures and animations, and cache
-  the GLBs plus manifest. Extracting in either one makes the cached models
-  available to the other.
+The parser version is saved in IndexedDB with the manifest. When the app code
+uses a newer parser version than the cached data, an `Update` button appears in
+the bottom-right corner; clicking it reruns the parser from the saved disc
+image (or asks for a disc image when none is cached).
 
 Clearing this site's browser data removes the cached disc and models and brings
 the import dialog back.
