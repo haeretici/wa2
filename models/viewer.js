@@ -72,6 +72,8 @@ const els = {
   speedReadout: document.getElementById("speedReadout"),
   loopToggle: document.getElementById("loopToggle"),
   animList: document.getElementById("animList"),
+  connectionsSection: document.getElementById("connectionsSection"),
+  connectionsList: document.getElementById("connectionsList"),
   unlitToggle: document.getElementById("unlitToggle"),
   nearestToggle: document.getElementById("nearestToggle"),
   wireframeToggle: document.getElementById("wireframeToggle"),
@@ -304,6 +306,54 @@ function renderAnimList() {
   });
 }
 
+function renderConnectionsList() {
+  if (!els.connectionsSection || !els.connectionsList) return;
+  const meta = state.currentModelMeta;
+  const rc = meta && meta.room_connections;
+  els.connectionsList.innerHTML = "";
+  if (!rc || !state.manifest) {
+    els.connectionsSection.classList.add("hidden");
+    return;
+  }
+
+  const byId = new Map((state.manifest.models || []).map((m) => [m.id, m]));
+  const modeByDest = new Map();
+  for (const c of rc.outgoing_connections || []) {
+    for (const did of c.dest_model_ids || []) {
+      if (!modeByDest.has(did)) modeByDest.set(did, c.trigger_mode || "warp");
+    }
+  }
+
+  const outIds = (rc.connected_models && rc.connected_models.outgoing) || [];
+  const inIds = (rc.connected_models && rc.connected_models.incoming) || [];
+  const allIds = [...new Set([...outIds, ...inIds])].filter(
+    (id) => id !== meta.id && byId.has(id)
+  );
+  if (!allIds.length) {
+    els.connectionsSection.classList.add("hidden");
+    return;
+  }
+
+  els.connectionsSection.classList.remove("hidden");
+  for (const targetId of allIds) {
+    const targetMeta = byId.get(targetId);
+    const isOut = outIds.includes(targetId);
+    const isIn = inIds.includes(targetId);
+    const arrow = isOut && isIn ? "↔" : isOut ? "→" : "←";
+    const mode = modeByDest.get(targetId) || (isIn ? "in" : "warp");
+    const btn = document.createElement("button");
+    btn.className = "anim-btn";
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = `${arrow} ${targetMeta.label}`;
+    const modeSpan = document.createElement("span");
+    modeSpan.className = "mono";
+    modeSpan.textContent = mode;
+    btn.append(titleSpan, modeSpan);
+    btn.addEventListener("click", () => loadModel(targetMeta));
+    els.connectionsList.appendChild(btn);
+  }
+}
+
 function updateTimelineUI() {
   const hasClips = state.clips.length > 0 && state.activeClipIndex >= 0;
   els.playPauseBtn.disabled = !hasClips;
@@ -375,6 +425,7 @@ async function loadModel(meta) {
       renderAnimList();
       updateTimelineUI();
     }
+    renderConnectionsList();
 
     if (displayManager.display.keepCamera && state.cameraFramed) {
       keepCameraView(state.currentRoot);
@@ -397,6 +448,26 @@ async function loadModel(meta) {
     }
     if (meta.duplicate_tocs && meta.duplicate_tocs.length) {
       extraParts.push(`also #${meta.duplicate_tocs.join(", ")}`);
+    }
+    const rc = meta.room_connections;
+    if (rc) {
+      if (rc.event_images && rc.event_images.length) {
+        extraParts.push(`evt: #${rc.event_images.join(", #")}`);
+      }
+      const bgmTracks = (rc.soundtrack && rc.soundtrack.bgm_tracks) || [];
+      const bgmTocs = (rc.soundtrack && rc.soundtrack.bgm_tocs) || [];
+      if (bgmTracks.length) {
+        const stems = [...new Set(bgmTracks.map((t) => t.extracted_stem))];
+        extraParts.push(`BGM: ${stems.join(", ")}`);
+      } else if (bgmTocs.length) {
+        extraParts.push(`BGM TOC: #${bgmTocs.join(", #")}`);
+      }
+      if (rc.items && rc.items.length) {
+        const itemNames = rc.items
+          .map((it) => it.arm_name || it.item_name)
+          .filter(Boolean);
+        if (itemNames.length) extraParts.push(`items: ${itemNames.join(", ")}`);
+      }
     }
     const head = [];
     if (meta.toc_index != null && !meta.source) head.push(`TOC #${meta.toc_index}`);
@@ -431,9 +502,13 @@ function applyFilter() {
     return (
       m.id.toLowerCase().includes(q) ||
       m.label.toLowerCase().includes(q) ||
+      (m.area_name && m.area_name.toLowerCase().includes(q)) ||
       String(m.toc_index).includes(q) ||
       (m.monster_id != null && String(m.monster_id).includes(q)) ||
-      (m.alias_names || []).some((n) => n.toLowerCase().includes(q))
+      (m.alias_names || []).some((n) => n.toLowerCase().includes(q)) ||
+      (m.room_connections?.items || []).some((it) =>
+        (it.arm_name || it.item_name || "").toLowerCase().includes(q)
+      )
     );
   });
   renderModelList();
