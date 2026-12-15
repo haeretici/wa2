@@ -705,16 +705,28 @@ export function resolveStageConnections({
       pitfallOid,
     });
 
+    // Slot 2 stores 24-byte placement/hitbox records indexed by object id;
+    // bytes +6..+8 are the trigger AABB width/height/depth.
+    const s2Off = off + (u32(stg, off + 8) - STAGE_RAM_BASE);
+    const s2End = off + (u32(stg, off + 12) - STAGE_RAM_BASE);
+    const slot2Count = Math.max(0, Math.floor((s2End - s2Off) / 24));
     const s3Off = off + (u32(stg, off + 12) - STAGE_RAM_BASE);
     const s3End = off + (u32(stg, off + 16) - STAGE_RAM_BASE);
     const zones = [];
     for (let p = s3Off; p + 8 <= s3End && zones.length < 128; p += 8) {
       const zFlg = stg[p + 7];
       if (zFlg === 0xff) break;
+      const oid = stg[p + 6];
+      let hitboxSize = [0, 0, 0];
+      if (oid < slot2Count) {
+        const r2 = s2Off + oid * 24;
+        hitboxSize = [stg[r2 + 6], stg[r2 + 7], stg[r2 + 8]];
+      }
       zones.push({
         zoneIndex: zones.length,
         xyz: [i16(stg, p), i16(stg, p + 2), i16(stg, p + 4)],
-        oid: stg[p + 6],
+        oid,
+        hitboxSize,
       });
     }
 
@@ -795,6 +807,7 @@ export function resolveStageConnections({
               trigger_mode: mode,
               source_zone_index: z.zoneIndex,
               source_trigger_xyz: z.xyz,
+              hitbox_size_xyz: z.hitboxSize,
               source_object_id: z.oid,
               dest_kind: w.destKind,
               dest_stage_toc: w.destToc,
@@ -824,6 +837,7 @@ export function resolveStageConnections({
             trigger_mode: "pitfall",
             source_zone_index: null,
             source_trigger_xyz: null,
+            hitbox_size_xyz: null,
             source_object_id: pitfallOid,
             dest_kind: w.destKind,
             dest_stage_toc: w.destToc,
@@ -863,6 +877,7 @@ export function resolveStageConnections({
           trigger_mode: "script",
           source_zone_index: null,
           source_trigger_xyz: null,
+          hitbox_size_xyz: null,
           source_object_id: oid >= 0 ? oid : null,
           dest_kind: w.destKind,
           dest_stage_toc: w.destToc,
