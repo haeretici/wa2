@@ -18,7 +18,6 @@ import {
   openDisc,
   listIsoFiles,
   readIsoFile,
-  readIsoFileRange,
   uploadVramRect,
   getStagePointers,
   loadStageVram,
@@ -28,6 +27,10 @@ import {
   buildGlb,
 } from "./wa2_core.js";
 import { extractWorldmapModelsFromArchives } from "./wa2_worldmap.js";
+import {
+  attachResolvedStageMeta,
+  resolveStageConnections,
+} from "./wa2_stages.js";
 
 const SECTOR_BYTES = 2048;
 const BATL_TOC_OFFSET_IN_EXE = 0x164e0;
@@ -736,13 +739,15 @@ export async function extractWa2Models(file, options = {}) {
 
   const stg = await readIsoFile(disc, files.get("STG/STGMAP.BIN"));
   const outmap = await readIsoFile(disc, files.get("STG/OUTMAP.BIN"));
-  const evt = await readIsoFileRange(
-    disc,
-    files.get("STG/STGEVT.BIN"),
-    0,
-    STGEVT_IMAGE_SIZE
-  );
+  const evtFull = await readIsoFile(disc, files.get("STG/STGEVT.BIN"));
+  const evt = evtFull.subarray(0, STGEVT_IMAGE_SIZE);
   const batl = await readIsoFile(disc, files.get("BTL/BATL.BIN"));
+  const resolvedStages = resolveStageConnections({
+    exe,
+    stg,
+    stgToc,
+    evt: evtFull,
+  });
   await yieldToMain();
 
   const modelsMeta = [];
@@ -954,11 +959,24 @@ export async function extractWa2Models(file, options = {}) {
       modelId,
       0.01
     );
+    let stageAreaName = "";
+    if (resolvedStages) {
+      for (const im of resolvedStages.stageToImages.get(si) || []) {
+        const nm = resolvedStages.imageInfo[im]?.areaName || "";
+        if (nm) {
+          stageAreaName = nm;
+          break;
+        }
+      }
+    }
+    const stageLabel = stageAreaName
+      ? `${stageAreaName} (#${pad4(si)})`
+      : `Stage #${pad4(si)}`;
     const rec = {
       id: modelId,
       toc_index: si,
       category: "stage",
-      label: `Stage #${pad4(si)}`,
+      label: stageLabel,
       file: `models/${modelId}.glb`,
       size_bytes: glb.byteLength,
       parts: stats.parts,
@@ -968,6 +986,7 @@ export async function extractWa2Models(file, options = {}) {
       source_discs: ["wa2-1", "wa2-2"],
       duplicate_tocs: [],
     };
+    if (stageAreaName) rec.area_name = stageAreaName;
     seenStages.set(digest, rec);
     const result = {
       id: modelId,
@@ -986,6 +1005,12 @@ export async function extractWa2Models(file, options = {}) {
       await yieldToMain();
     }
   }
+
+  attachResolvedStageMeta(
+    worldmaps.map((r) => r.meta),
+    stageResults.map((r) => r.meta),
+    resolvedStages
+  );
 
   const orderedMeta = [
     ...worldmaps.map((r) => r.meta),

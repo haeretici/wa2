@@ -151,8 +151,8 @@ playback and per-slot animation selection.
 | Control | Behaviour |
 | :--- | :--- |
 | Category tabs | `World Maps`, `3D Stages`, `Characters & Monsters`, `Large / Guardians`, `Battle Arenas`. |
-| Search box | Filters by model id, TOC index, label, monster id, or alias name. |
-| A list row | Loads that model and selects its first animation clip when present. |
+| Search box | Filters by model id, TOC index, label, stage area name, placed chest/ARM item name, monster id, or alias name. |
+| A list row | Loads that model and selects its first animation clip when present. Stages are labeled with their retail save-file area name (`<Area Name> (#XXXX)`) and list clickable `Connected Rooms` in the right panel. |
 | `Prev` / `Next` | Steps through the filtered list. |
 
 ### Animation and model shortcuts

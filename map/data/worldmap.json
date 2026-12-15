@@ -18,7 +18,7 @@
   ],
   "counts": {
     "city": 69,
-    "item": 35,
+    "item": 38,
     "encounter": 86,
     "zone": 119
   },
@@ -2538,6 +2538,54 @@
       "description": "Ups STR/Single",
       "nearest": "Live Reflector",
       "distance": 843
+    },
+    {
+      "kind": "item",
+      "key": "item:75",
+      "name": "Tablet 1",
+      "zone": 75,
+      "x": 10992,
+      "y": 0,
+      "z": 10304,
+      "glb_x": 752,
+      "glb_z": 64,
+      "item_id": 368,
+      "category": "Consumable/Key",
+      "description": "Wreckage recovered from Varukisas",
+      "nearest": "Lost Garden",
+      "distance": 565
+    },
+    {
+      "kind": "item",
+      "key": "item:65",
+      "name": "Tablet 2",
+      "zone": 65,
+      "x": 9248,
+      "y": 0,
+      "z": 12528,
+      "glb_x": -992,
+      "glb_z": 2288,
+      "item_id": 369,
+      "category": "Consumable/Key",
+      "description": "Wreckage recovered from Varukisas",
+      "nearest": "Shining Garden",
+      "distance": 667
+    },
+    {
+      "kind": "item",
+      "key": "item:48",
+      "name": "Tablet 3",
+      "zone": 48,
+      "x": 7152,
+      "y": 0,
+      "z": 9712,
+      "glb_x": -3088,
+      "glb_z": -528,
+      "item_id": 370,
+      "category": "Consumable/Key",
+      "description": "Wreckage recovered from Varukisas",
+      "nearest": "Thunder Lion Cage",
+      "distance": 694
     },
     {
       "kind": "item",
