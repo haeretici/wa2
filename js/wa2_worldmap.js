@@ -1,16 +1,12 @@
 // Browser-side Wild Arms 2 world-map extractor (both Filgaia variants).
-// Shared by map and models so the bin upload fallback produces the
-// same two world-map GLBs in either app.
+// Called by the unified parser in wa2_models.js so every app caches the same
+// two world-map GLBs.
 
 import {
-  STGMAP_TOC_OFFSET_IN_EXE,
-  STGMAP_TOC_COUNT,
-  STGMAP_UNIT_SIZE,
   STAGE_RAM_BASE,
   STGEVT_IMAGE0_BASE,
   STGEVT_OBJECT_TABLE_OFF,
   STGEVT_LINK,
-  STGEVT_IMAGE_SIZE,
   OUTMAP_BLOCK_STRIDE,
   OUTMAP_BLOCK_UNITS,
   OUTMAP_WORLD_SPAN,
@@ -18,10 +14,6 @@ import {
   u16,
   i16,
   u32,
-  openDisc,
-  listIsoFiles,
-  readIsoFile,
-  readIsoFileRange,
   getStagePointers,
   loadStageVram,
   getBucket,
@@ -353,62 +345,4 @@ export async function extractWorldmapModelsFromArchives({
     );
   }
   return outcomes;
-}
-
-export async function extractWorldmapModels(file, options = {}) {
-  const onProgress = options.onProgress || (() => {});
-  const fieldItemSpots = options.fieldItemSpots || [];
-
-  onProgress("Opening disc image…", 0.01);
-  const disc = await openDisc(file);
-  const files = await listIsoFiles(disc);
-
-  const required = [
-    "EXE/WILDARM2.EXE",
-    "STG/STGMAP.BIN",
-    "STG/OUTMAP.BIN",
-    "STG/STGEVT.BIN",
-  ];
-  for (const path of required) {
-    if (!files.has(path)) {
-      throw new Error(`Disc image is missing ${path}.`);
-    }
-  }
-
-  onProgress("Reading disc archives…", 0.05);
-  const exe = await readIsoFile(disc, files.get("EXE/WILDARM2.EXE"));
-  if (exe.length < STGMAP_TOC_OFFSET_IN_EXE + STGMAP_TOC_COUNT * 2) {
-    throw new Error("WILDARM2.EXE is too small to hold the STGMAP TOC.");
-  }
-  const toc = [];
-  for (let i = 0; i < STGMAP_TOC_COUNT; i++) {
-    toc.push(u16(exe, STGMAP_TOC_OFFSET_IN_EXE + i * 2));
-  }
-  if (toc[0] !== 0 || toc[toc.length - 1] * STGMAP_UNIT_SIZE > files.get("STG/STGMAP.BIN").size) {
-    throw new Error("WILDARM2.EXE carries an invalid STGMAP TOC.");
-  }
-
-  const stgRange = (stageIndex) => ({
-    offset: toc[stageIndex] * STGMAP_UNIT_SIZE,
-    length: (toc[stageIndex + 1] - toc[stageIndex]) * STGMAP_UNIT_SIZE,
-  });
-  const stageRanges = [stgRange(0), stgRange(5)];
-  const [stage0, stage5] = await Promise.all(
-    stageRanges.map((range) =>
-      readIsoFileRange(disc, files.get("STG/STGMAP.BIN"), range.offset, range.length)
-    )
-  );
-  const [outmap, evt] = await Promise.all([
-    readIsoFile(disc, files.get("STG/OUTMAP.BIN")),
-    readIsoFileRange(disc, files.get("STG/STGEVT.BIN"), 0, STGEVT_IMAGE_SIZE),
-  ]);
-
-  return extractWorldmapModelsFromArchives({
-    stage0,
-    stage5,
-    outmap,
-    evt,
-    fieldItemSpots,
-    onProgress,
-  });
 }

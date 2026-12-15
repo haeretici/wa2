@@ -5,15 +5,17 @@
 //   models    — extracted GLBs keyed by model id
 //   manifests — extracted model manifests keyed by SHARED_KEY
 //   disc      — the latest uploaded Wild Arms 2 disc image, keyed by SHARED_KEY
+//   meta      — parser version of the cached extraction, keyed by SHARED_KEY
 //
 // Any app can read the stored disc image and extract its own assets without
 // asking the user to upload the .bin again.
 
 export const SHARED_DB_NAME = "wa2_shared";
-const SHARED_DB_VERSION = 2;
+const SHARED_DB_VERSION = 3;
 const MODEL_STORE = "models";
 const MANIFEST_STORE = "manifests";
 const DISC_STORE = "disc";
+const META_STORE = "meta";
 const SHARED_KEY = "wildarms2";
 
 function openSharedDb() {
@@ -33,6 +35,9 @@ function openSharedDb() {
       }
       if (!db.objectStoreNames.contains(DISC_STORE)) {
         db.createObjectStore(DISC_STORE);
+      }
+      if (!db.objectStoreNames.contains(META_STORE)) {
+        db.createObjectStore(META_STORE);
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -102,28 +107,6 @@ export async function readStoredModel(modelId) {
   }
 }
 
-export async function readStoredModelKeys() {
-  let db;
-  try {
-    db = await openSharedDb();
-  } catch (err) {
-    console.warn("IndexedDB unavailable; skipping cached maps.", err);
-    return null;
-  }
-  try {
-    const transaction = db.transaction(MODEL_STORE, "readonly");
-    const keys = await requestResult(
-      transaction.objectStore(MODEL_STORE).getAllKeys()
-    );
-    return new Set(keys.map(String));
-  } catch (err) {
-    console.warn("Could not list cached models in IndexedDB.", err);
-    return null;
-  } finally {
-    db.close();
-  }
-}
-
 export async function readStoredModels(modelIds) {
   let db;
   try {
@@ -185,25 +168,55 @@ export async function saveStoredModels(models, sourceName) {
   }
 }
 
-export async function readStoredManifest() {
+// Single read for the cached manifest, parser version, and model keys so apps
+// can validate the cache and decide whether an update notice is needed.
+export async function readStoredCache() {
   let db;
   try {
     db = await openSharedDb();
   } catch (err) {
-    console.warn("IndexedDB unavailable; skipping cached manifest.", err);
+    console.warn("IndexedDB unavailable; skipping cached data.", err);
     return null;
   }
   try {
-    const transaction = db.transaction(MANIFEST_STORE, "readonly");
-    const record = await requestResult(
-      transaction.objectStore(MANIFEST_STORE).get(SHARED_KEY)
+    const transaction = db.transaction(
+      [MODEL_STORE, MANIFEST_STORE, META_STORE],
+      "readonly"
     );
-    if (!record || !record.manifest || !Array.isArray(record.manifest.models)) {
-      return null;
+    const manifestRequest = transaction
+      .objectStore(MANIFEST_STORE)
+      .get(SHARED_KEY);
+    const metaRequest = transaction.objectStore(META_STORE).get(SHARED_KEY);
+    const keysRequest = transaction.objectStore(MODEL_STORE).getAllKeys();
+    const [manifestRecord, metaRecord, keys] = await Promise.all([
+      requestResult(manifestRequest),
+      requestResult(metaRequest),
+      requestResult(keysRequest),
+    ]);
+    const manifest =
+      manifestRecord &&
+      manifestRecord.manifest &&
+      Array.isArray(manifestRecord.manifest.models)
+        ? manifestRecord.manifest
+        : null;
+    let parserVersion = null;
+    if (metaRecord && typeof metaRecord.parserVersion === "number") {
+      parserVersion = metaRecord.parserVersion;
+    } else if (
+      manifestRecord &&
+      typeof manifestRecord.parserVersion === "number"
+    ) {
+      parserVersion = manifestRecord.parserVersion;
+    } else if (manifest && typeof manifest.parser_version === "number") {
+      parserVersion = manifest.parser_version;
     }
-    return record.manifest;
+    return {
+      manifest,
+      parserVersion,
+      modelKeys: new Set(keys.map(String)),
+    };
   } catch (err) {
-    console.warn("Could not read cached manifest from IndexedDB.", err);
+    console.warn("Could not read cached data from IndexedDB.", err);
     return null;
   } finally {
     db.close();
@@ -213,16 +226,31 @@ export async function readStoredManifest() {
 export async function saveStoredManifest(manifest, sourceName) {
   const db = await openSharedDb();
   try {
-    const transaction = db.transaction(MANIFEST_STORE, "readwrite");
+    const transaction = db.transaction(
+      [MANIFEST_STORE, META_STORE],
+      "readwrite"
+    );
+    const updatedAt = Date.now();
+    const parserVersion =
+      typeof manifest.parser_version === "number"
+        ? manifest.parser_version
+        : null;
     transaction.objectStore(MANIFEST_STORE).put(
       {
         id: SHARED_KEY,
         manifest,
+        parserVersion,
         sourceName: sourceName || "Disc image",
-        updatedAt: Date.now(),
+        updatedAt,
       },
       SHARED_KEY
     );
+    if (parserVersion !== null) {
+      transaction.objectStore(META_STORE).put(
+        { id: SHARED_KEY, parserVersion, updatedAt },
+        SHARED_KEY
+      );
+    }
     await transactionDone(transaction);
   } finally {
     db.close();

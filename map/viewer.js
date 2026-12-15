@@ -3,13 +3,15 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createViewerControls, isTypingTarget } from "../js/viewer-controls.js";
 import { createDisplayManager } from "../js/viewer-display.js";
 import { createImportModal } from "../js/import-modal.js";
-import { extractWorldmapModels } from "../js/wa2_worldmap.js";
+import { parseDiscToCache } from "../js/wa2_pipeline.js";
+import {
+  createCacheUpdateNotice,
+  runUpdateFromCachedDisc,
+} from "../js/cache-update.js";
 import {
   detectStaticAssets,
   readSharedDisc,
   readStoredModels,
-  saveSharedDisc,
-  saveStoredModels,
 } from "../js/storage.js";
 
 const FOCUS_DISTANCE = { city: 10, item: 10, encounter: 10 };
@@ -1232,50 +1234,28 @@ window.addEventListener("keydown", (event) => {
 });
 
 async function handleDiscSource(file, { storeDisc = false, sourceName } = {}) {
-  const name = sourceName || file.name || "Wild Arms 2 disc image";
-  importModal.setProgress(
-    storeDisc
-      ? `Saving ${name} in IndexedDB…`
-      : `Rebuilding maps from cached ${name}…`,
-    0.01
-  );
-
-  if (storeDisc) {
-    try {
-      await saveSharedDisc(file, name);
-    } catch (err) {
-      console.warn("Could not cache the disc image in IndexedDB.", err);
-    }
-  }
-
-  const itemSpots = state.data.spots.filter((spot) => spot.kind === "item");
-  const models = await extractWorldmapModels(file, {
-    fieldItemSpots: itemSpots,
-    onProgress: (message, ratio) =>
-      importModal.setProgress(
-        message,
-        0.04 + Math.min(1, Math.max(0, ratio || 0)) * 0.92
-      ),
+  const worldmaps = new Map();
+  const { sessionModels, sourceName: cachedName } = await parseDiscToCache(file, {
+    storeDisc,
+    sourceName,
+    onProgress: (message, ratio) => importModal.setProgress(message, ratio),
+    onModel: async (result) => {
+      if (result.meta.category === "worldmap") {
+        worldmaps.set(result.id, result.bytes);
+      }
+    },
   });
 
-  importModal.setProgress("Saving extracted maps in IndexedDB…", 0.97);
-  try {
-    await saveStoredModels(models, name);
-  } catch (err) {
-    console.warn("Could not cache extracted maps in IndexedDB.", err);
-  }
-
-  const byId = new Map(models.map((model) => [model.id, model]));
-  state.modelSources = state.data.models.map((model, index) => {
-    const extracted = byId.get(model.id) || models[index];
+  state.modelSources = state.data.models.map((model) => {
+    const extracted = worldmaps.get(model.id) || sessionModels.get(model.id);
     return {
       type: "buffer",
-      buffer: extracted.bytes,
-      sourceName: name,
+      buffer: extracted || null,
+      sourceName: cachedName,
     };
   });
-  importModal.setProgress("Ready", 1);
   importModal.hide();
+  await updateNotice.refresh();
   await loadModel(0, { initial: true });
 }
 
@@ -1297,6 +1277,10 @@ const importModal = createImportModal(
   { onFile: handleDiscFile }
 );
 
+const updateNotice = createCacheUpdateNotice({
+  onUpdate: () => runUpdateFromCachedDisc(importModal, handleDiscSource),
+});
+
 async function init() {
   displayManager.syncFromDOM(els);
   animate(performance.now());
@@ -1308,6 +1292,7 @@ async function init() {
     renderModelButtons();
     updateCounts();
     renderList();
+    await updateNotice.refresh();
 
     const staticUrls = await detectStaticAssets(state.data.models);
     if (staticUrls) {
@@ -1334,9 +1319,9 @@ async function init() {
 
     const storedDisc = await readSharedDisc();
     if (storedDisc) {
-      els.hudTitle.textContent = "Preparing world maps…";
+      els.hudTitle.textContent = "Preparing assets…";
       els.hudSub.textContent =
-        "Rebuilding both Filgaia maps from the disc image saved in this browser.";
+        "Rebuilding the world maps, stages, and models from the disc image saved in this browser.";
       importModal.show();
       const imported = await importModal.run(() =>
         handleDiscSource(storedDisc.bytes, {
