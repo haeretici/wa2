@@ -34,7 +34,7 @@ import {
 
 // Bump when browser extraction output changes so cached IndexedDB data can be
 // flagged as outdated and rebuilt from the saved disc image.
-export const PARSER_VERSION = 3;
+export const PARSER_VERSION = 4;
 
 const SECTOR_BYTES = 2048;
 const BATL_TOC_OFFSET_IN_EXE = 0x164e0;
