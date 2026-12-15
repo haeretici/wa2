@@ -19,10 +19,13 @@
   <div id="app">
     <aside class="sidebar left-panel">
       <header class="panel-header">
-        <nav class="app-switch" aria-label="Wild Arms 2 viewers">
-          <a href="../map/" data-app="map" class="active">Map</a>
-          <a href="../models/" data-app="models">Models</a>
-          <a href="../album/" data-app="album">Album</a>
+        <nav class="app-nav" data-current="map" aria-label="Wild Arms 2 viewers">
+          <div class="app-switch">
+            <a href="../map/" class="active">Map</a>
+            <a href="../stages/">Stages</a>
+            <a href="../models/">Models</a>
+            <a href="../album/">Album</a>
+          </div>
         </nav>
         <h1>Wild Arms 2</h1>
         <p class="subtitle">Filgaia World Map</p>
@@ -197,6 +200,7 @@
     </div>
   </div>
 
+  <script type="module" src="../js/app-nav.js"></script>
   <script type="module" src="viewer.js"></script>
 </body>
 </html>

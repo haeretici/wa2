@@ -19,10 +19,13 @@
   <div id="app">
     <aside class="sidebar left-panel album-sidebar">
       <header class="panel-header">
-        <nav class="app-switch" aria-label="Wild Arms 2 viewers">
-          <a href="../map/" data-app="map">Map</a>
-          <a href="../models/" data-app="models">Models</a>
-          <a href="../album/" data-app="album" class="active">Album</a>
+        <nav class="app-nav" data-current="album" aria-label="Wild Arms 2 viewers">
+          <div class="app-switch">
+            <a href="../map/">Map</a>
+            <a href="../stages/">Stages</a>
+            <a href="../models/">Models</a>
+            <a href="../album/" class="active">Album</a>
+          </div>
         </nav>
         <h1>Wild Arms 2 Monster Album</h1>
         <p class="subtitle">Retail battle records</p>
@@ -279,6 +282,7 @@
     </div>
   </div>
 
+  <script type="module" src="../js/app-nav.js"></script>
   <script type="module" src="viewer.js"></script>
 </body>
 </html>

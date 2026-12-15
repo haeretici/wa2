@@ -30,12 +30,13 @@ php -S 127.0.0.1:8080 -t .
 Then open `http://127.0.0.1:8080/`. The landing page links all apps:
 
 - **World Map** — `http://127.0.0.1:8080/map/`
+- **Stages** — `http://127.0.0.1:8080/stages/`
 - **Models** — `http://127.0.0.1:8080/models/`
 - **Monster Album** — `http://127.0.0.1:8080/album/`
 
 The viewers load Three.js from a CDN, so the browser needs internet access for
-the viewer modules. Use the `Map` / `Models` / `Album` switch in the left header
-to jump between the apps.
+the viewer modules. Use the tool dropdown in the left header (`js/app-nav.js`)
+to jump between the apps; add future pages to `APP_PAGES` there.
 
 ## Loading data
 
@@ -138,6 +139,42 @@ The coordinate probe reports raw world coordinates (`x` east, `z` north,
 `0..20480`). Values snap to `16` by default because every retail zone sits on
 that grid; turn `Grid 16` off to read the exact ray hit. `Free zone N` is the
 nearest zone whose object flags are `0` and that draws no prop or name.
+
+## Stages app (`stages/`)
+
+Explores one dungeon, town, or castle at a time. Rooms are grouped by their
+retail area name (`Withered Ruins`, `Spiral Tower`, ...); rooms without an area
+name (event-only rooms) are not listed. It needs only `assets/wa2/manifest.json`
+(or the cached manifest) plus `models/data/room_encounters.json`,
+`models/data/room_items.json`, and `stages/data/monster_index.json` (monster
+name to Monster Album id).
+
+| Area | Behaviour |
+| :--- | :--- |
+| Left list | Stages with room, item, and monster counts. The search box matches stage name, monster name, or item name; `With monsters` / `With items` filter the list. Opening a stage after searching for a monster lights that monster up. |
+| 3D view | Every room of the stage in one scene, snapped together by door coordinates (below). `Whole stage` / `Room + neighbours` / `Room only` (`1` / `2` / `3`), `Spread` pulls rooms apart, and `Labels`, `Outlines`, `Items`, `Doors` toggle overlays. Click a room or an item marker to select it. Outlines are green for rooms with random encounters. |
+| Room map | SVG graph of the rooms by BFS depth from a world-map exit. Solid edges are spatially aligned doorways, dashed edges are links only; nodes show `◆` item count, `⚔` fight rate, and `WM` for a world-map exit. |
+| Right panel | Stage stats, the selected room's connections, items, and encounters, and tabs: `Overview` (world-map access, connected areas, layout note), `Monsters` (click to light up their rooms; `↗` opens the Album), `Encounters` (rooms with the same table share a pool), `Items` (click to fly to the chest), `Rooms`. |
+
+### Room placement
+
+Every room mesh uses the same compass (`+X` east, `+Z` north, `+Y` down), and a
+door trigger in room A and the arrival point in room B name the same spot.
+`stages/layout.js` snaps room B to `pos[A] + triggerA - triggerB`:
+
+| Tier | Link | Used to place rooms |
+| ---: | :--- | :--- |
+| 1 | Both directions are single-destination zones and trigger and arrival agree within 512 units | yes |
+| 2 | One direction has trigger and arrival coordinates | yes |
+| 3 | The trigger zone leads to several rooms (elevators, warp pads) | no, graph edge only |
+| 4 | No trigger coordinates (pitfalls, scripted warps) | no, graph edge only |
+
+Rooms are placed best-first from the largest cluster of aligned rooms. Clusters
+no aligned doorway reaches sit on a shelf east of the stage, labeled `Unaligned
+rooms`. Cycles in the room graph can disagree by up to a few hundred units
+(`Withered Ruins` rooms `#0018`-`#0020` and `#0023`-`#0024`), so a few rooms may
+overlap; `Spread` separates them. Retail stores no per-room names, so rooms are
+labeled by TOC index (`#0012`).
 
 ## Models app (`models/`)
 
