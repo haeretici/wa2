@@ -62,6 +62,8 @@ const state = {
   loadToken: 0,
   cameraFramed: false,
   itemMarkerGroup: null,
+  connectionHitboxGroup: null,
+  connectionHitboxesByTarget: new Map(),
   selectedItemIndex: -1,
   roomEncounterData: null,
 };
@@ -211,8 +213,8 @@ function disposeStaleScene(root) {
   });
 }
 
-function itemWorldPosition(item) {
-  const [x, y, z] = item.xyz || [0, 0, 0];
+function stageWorldPosition(xyz) {
+  const [x, y, z] = xyz || [0, 0, 0];
   return new THREE.Vector3(
     x * STAGE_ROOT_SCALE,
     -y * STAGE_ROOT_SCALE,
@@ -220,11 +222,101 @@ function itemWorldPosition(item) {
   );
 }
 
+function itemWorldPosition(item) {
+  return stageWorldPosition(item.xyz);
+}
+
 function itemDisplayName(item) {
   if (item.arm_name) return item.arm_name;
   if (item.item_name) return item.item_name;
   if (item.item_id != null) return `Item #${item.item_id}`;
   return "Reward";
+}
+
+function disposeConnectionHitboxes() {
+  if (!state.connectionHitboxGroup) return;
+  scene.remove(state.connectionHitboxGroup);
+  state.connectionHitboxGroup.traverse((obj) => {
+    if (obj.geometry) obj.geometry.dispose();
+    const materials = Array.isArray(obj.material)
+      ? obj.material
+      : obj.material
+        ? [obj.material]
+        : [];
+    for (const mat of materials) mat.dispose();
+  });
+  state.connectionHitboxGroup = null;
+  state.connectionHitboxesByTarget = new Map();
+}
+
+// Slot 2 hitboxes use 255 as a full 256-unit tiled boundary wall.
+function hitboxExtent(value) {
+  return value === 255 ? 256 : value;
+}
+
+function makeHitboxBox(size) {
+  const [sx, sy, sz] = size;
+  const geometry = new THREE.BoxGeometry(
+    hitboxExtent(sx) * STAGE_ROOT_SCALE,
+    hitboxExtent(sy) * STAGE_ROOT_SCALE,
+    hitboxExtent(sz) * STAGE_ROOT_SCALE
+  );
+  const fill = new THREE.Mesh(
+    geometry,
+    new THREE.MeshBasicMaterial({
+      color: 0xffd166,
+      transparent: true,
+      opacity: 0.18,
+      depthTest: false,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    })
+  );
+  fill.renderOrder = 20;
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(geometry),
+    new THREE.LineBasicMaterial({
+      color: 0xffd166,
+      depthTest: false,
+      transparent: true,
+      opacity: 0.95,
+    })
+  );
+  edges.renderOrder = 21;
+  const box = new THREE.Group();
+  box.add(fill, edges);
+  return box;
+}
+
+function renderConnectionHitboxes(meta) {
+  disposeConnectionHitboxes();
+  const connections = (meta.room_connections && meta.room_connections.outgoing_connections) || [];
+  const group = new THREE.Group();
+  group.name = "room_connection_hitboxes";
+  for (const conn of connections) {
+    if (!conn.source_trigger_xyz || !conn.hitbox_size_xyz) continue;
+    for (const targetId of conn.dest_model_ids || []) {
+      if (targetId === meta.id) continue;
+      let targetGroup = state.connectionHitboxesByTarget.get(targetId);
+      if (!targetGroup) {
+        targetGroup = new THREE.Group();
+        targetGroup.visible = false;
+        state.connectionHitboxesByTarget.set(targetId, targetGroup);
+        group.add(targetGroup);
+      }
+      const box = makeHitboxBox(conn.hitbox_size_xyz);
+      box.position.copy(stageWorldPosition(conn.source_trigger_xyz));
+      targetGroup.add(box);
+    }
+  }
+  state.connectionHitboxGroup = group;
+  scene.add(group);
+}
+
+function highlightConnectionHitboxes(targetId) {
+  for (const [id, targetGroup] of state.connectionHitboxesByTarget) {
+    targetGroup.visible = id === targetId;
+  }
 }
 
 function disposeItemMarkers() {
@@ -479,6 +571,7 @@ function disposeCurrentModel() {
   }
   state.activeAction = null;
   state.clips = [];
+  disposeConnectionHitboxes();
   disposeItemMarkers();
 
   if (state.currentRoot) {
@@ -644,6 +737,12 @@ function renderConnectionsList() {
     modeSpan.className = "mono";
     modeSpan.textContent = mode;
     btn.append(titleSpan, modeSpan);
+    const highlight = () => highlightConnectionHitboxes(targetId);
+    const clearHighlight = () => highlightConnectionHitboxes(null);
+    btn.addEventListener("mouseenter", highlight);
+    btn.addEventListener("mouseleave", clearHighlight);
+    btn.addEventListener("focus", highlight);
+    btn.addEventListener("blur", clearHighlight);
     btn.addEventListener("click", () => loadModel(targetMeta));
     els.connectionsList.appendChild(btn);
   }
@@ -720,6 +819,7 @@ async function loadModel(meta) {
       renderAnimList();
       updateTimelineUI();
     }
+    renderConnectionHitboxes(meta);
     renderConnectionsList();
     renderEncountersList(meta);
     renderItemMarkers(meta);
