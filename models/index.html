@@ -88,6 +88,16 @@
         <div class="anim-list" id="animList"></div>
       </div>
 
+      <div class="inspector-section hidden" id="itemsSection">
+        <h2>Room Items</h2>
+        <div class="anim-list" id="itemsList"></div>
+      </div>
+
+      <div class="inspector-section hidden" id="encountersSection">
+        <h2>Room Encounters</h2>
+        <div class="encounter-list" id="encountersList"></div>
+      </div>
+
       <div class="inspector-section hidden" id="connectionsSection">
         <h2>Connected Rooms</h2>
         <div class="anim-list" id="connectionsList"></div>
@@ -115,6 +125,10 @@
           <label class="toggle-row">
             <input type="checkbox" id="gridToggle" checked />
             <span>Grid Floor</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="itemMarkersToggle" checked />
+            <span>Item Markers</span>
           </label>
           <label class="toggle-row">
             <input type="checkbox" id="autoRotateToggle" />

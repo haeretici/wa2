@@ -1,0 +1,1434 @@
+{
+  "source": {
+    "items": "projects/wa2/docs/data/items.csv",
+    "arms": "projects/wa2/docs/data/arms.csv"
+  },
+  "items": {
+    "0": {
+      "name": "Heal Berry",
+      "category": "Consumable/Key",
+      "description": "Restores 500 HP/Single"
+    },
+    "1": {
+      "name": "Big Berry",
+      "category": "Consumable/Key",
+      "description": "Restores 2000 HP/Single"
+    },
+    "2": {
+      "name": "Mega Berry",
+      "category": "Consumable/Key",
+      "description": "Restores all HP/Single"
+    },
+    "4": {
+      "name": "ReviveFruit",
+      "category": "Consumable/Key",
+      "description": "Revives a fallen character/Single"
+    },
+    "5": {
+      "name": "Full Revive",
+      "category": "Consumable/Key",
+      "description": "Revives character to full HP/Single"
+    },
+    "7": {
+      "name": "Antidote",
+      "category": "Consumable/Key",
+      "description": "Cures '[icon:01]' & '[icon:00]' Poisons/Single"
+    },
+    "8": {
+      "name": "Medicine",
+      "category": "Consumable/Key",
+      "description": "Cures '[icon:02] Disease'/Single"
+    },
+    "9": {
+      "name": "Violet Rose",
+      "category": "Consumable/Key",
+      "description": "Cures '[icon:04] Ability Block'/Single"
+    },
+    "10": {
+      "name": "Pixie Dust",
+      "category": "Consumable/Key",
+      "description": "Cures '[icon:10] Paralysis'/Single"
+    },
+    "11": {
+      "name": "Pinwheel",
+      "category": "Consumable/Key",
+      "description": "Cures '[icon:07] Confusion'/Single"
+    },
+    "12": {
+      "name": "Toy Hammer",
+      "category": "Consumable/Key",
+      "description": "Cures '[icon:03] Forgetfulness'/Single"
+    },
+    "14": {
+      "name": "Softener",
+      "category": "Consumable/Key",
+      "description": "Cures '[icon:12] Petrification'/Single"
+    },
+    "15": {
+      "name": "Peppy Acorn",
+      "category": "Consumable/Key",
+      "description": "Cures '[icon:05] Downhearted' state/Single"
+    },
+    "16": {
+      "name": "War Respite",
+      "category": "Consumable/Key",
+      "description": "Cures all abnormal states/Single"
+    },
+    "18": {
+      "name": "Ambrosia",
+      "category": "Consumable/Key",
+      "description": "Cures all & restores full HP/Single"
+    },
+    "19": {
+      "name": "Lucky Card",
+      "category": "Consumable/Key",
+      "description": "2X EXP and Gella earned in battle"
+    },
+    "20": {
+      "name": "Crest",
+      "category": "Consumable/Key",
+      "description": "Card for inscribing spells on"
+    },
+    "21": {
+      "name": "Crest E",
+      "category": "Consumable/Key",
+      "description": "Casts spell using half the FP"
+    },
+    "22": {
+      "name": "Crest S",
+      "category": "Consumable/Key",
+      "description": "Multiplies magic power by 1.5"
+    },
+    "24": {
+      "name": "Crest Cap",
+      "category": "Consumable/Key",
+      "description": "Fill with a spell at a Magic Guild"
+    },
+    "25": {
+      "name": "Crest Cap 1",
+      "category": "Consumable/Key",
+      "description": "Filled with a spell at a Magic Guild"
+    },
+    "26": {
+      "name": "Crest Cap 2",
+      "category": "Consumable/Key",
+      "description": "Filled with a spell at a Magic Guild"
+    },
+    "27": {
+      "name": "Crest Cap 3",
+      "category": "Consumable/Key",
+      "description": "Filled with a spell at a Magic Guild"
+    },
+    "28": {
+      "name": "Full Carrot",
+      "category": "Consumable/Key",
+      "description": "Boosts force gage to the MAX"
+    },
+    "29": {
+      "name": "Mini Carrot",
+      "category": "Consumable/Key",
+      "description": "Boosts force gage by 1 level"
+    },
+    "30": {
+      "name": "Bullet Load",
+      "category": "Consumable/Key",
+      "description": "Reloads an ARM with bullets"
+    },
+    "34": {
+      "name": "STR Apple",
+      "category": "Consumable/Key",
+      "description": "Ups STR/Single"
+    },
+    "35": {
+      "name": "VIT Apple",
+      "category": "Consumable/Key",
+      "description": "Ups VIT/Single"
+    },
+    "36": {
+      "name": "SOR Apple",
+      "category": "Consumable/Key",
+      "description": "Ups SOR/Single"
+    },
+    "37": {
+      "name": "RES Apple",
+      "category": "Consumable/Key",
+      "description": "Ups RES/Single"
+    },
+    "38": {
+      "name": "Mecha Boost",
+      "category": "Consumable/Key",
+      "description": "Ups attack power of Pol & Pot"
+    },
+    "39": {
+      "name": "Tiny Flower",
+      "category": "Consumable/Key",
+      "description": "A pure white pretty flower"
+    },
+    "41": {
+      "name": "AlbumCoupon",
+      "category": "Consumable/Key",
+      "description": "Coupon for the monster album"
+    },
+    "42": {
+      "name": "TeleportGem",
+      "category": "Consumable/Key",
+      "description": "For warping between towns"
+    },
+    "43": {
+      "name": "TeleportOrb",
+      "category": "Consumable/Key",
+      "description": "For warping between towns"
+    },
+    "45": {
+      "name": "Map Scope",
+      "category": "Consumable/Key",
+      "description": "Displays a map of the field outside"
+    },
+    "46": {
+      "name": "Duplicator",
+      "category": "Consumable/Key",
+      "description": "Key opens closed doors and chests"
+    },
+    "47": {
+      "name": "Gimel Coin",
+      "category": "Consumable/Key",
+      "description": "Adds 1 Continue chance"
+    },
+    "48": {
+      "name": "Stone",
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 1"
+    },
+    "49": {
+      "name": "Boomerang",
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 2"
+    },
+    "50": {
+      "name": "Chakram",
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 3"
+    },
+    "51": {
+      "name": "Bust",
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 4"
+    },
+    "52": {
+      "name": "Spoon",
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 5"
+    },
+    "53": {
+      "name": "Grenade",
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 6"
+    },
+    "54": {
+      "name": "Shuriken",
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 7"
+    },
+    "55": {
+      "name": "Viper Fang",
+      "category": "Consumable/Key",
+      "description": "Shooting item/Level 8"
+    },
+    "56": {
+      "name": "Earth Groan",
+      "category": "Consumable/Key",
+      "description": "Artifact/Element:Earth"
+    },
+    "57": {
+      "name": "Water Drip",
+      "category": "Consumable/Key",
+      "description": "Artifact/Element:Water"
+    },
+    "58": {
+      "name": "Fire Rage",
+      "category": "Consumable/Key",
+      "description": "Artifact/Element:Fire"
+    },
+    "59": {
+      "name": "Zephyr Claw",
+      "category": "Consumable/Key",
+      "description": "Artifact/Element:Wind"
+    },
+    "60": {
+      "name": "Snowflake",
+      "category": "Consumable/Key",
+      "description": "Artifact/Element:Ice"
+    },
+    "61": {
+      "name": "Thunderclap",
+      "category": "Consumable/Key",
+      "description": "Artifact/Element:Lightning"
+    },
+    "62": {
+      "name": "Light Flash",
+      "category": "Consumable/Key",
+      "description": "Artifact/Element:Light"
+    },
+    "63": {
+      "name": "Pitch Dark",
+      "category": "Consumable/Key",
+      "description": "Artifact/Element:Darkness"
+    },
+    "64": {
+      "name": "Moonstone",
+      "category": "Gear",
+      "description": "Nullifies '[icon:01]' & '[icon:00]' Poisons"
+    },
+    "65": {
+      "name": "Hazel Sprig",
+      "category": "Gear",
+      "description": "Nullifies '[icon:02] Disease'"
+    },
+    "66": {
+      "name": "Silver Harp",
+      "category": "Gear",
+      "description": "Nullifies '[icon:04] Ability Block'"
+    },
+    "67": {
+      "name": "Blue Anklet",
+      "category": "Gear",
+      "description": "Nullifies '[icon:10] Paralysis'"
+    },
+    "68": {
+      "name": "Clear Chime",
+      "category": "Gear",
+      "description": "Nullifies '[icon:07] Confusion'"
+    },
+    "69": {
+      "name": "Memo Pen",
+      "category": "Gear",
+      "description": "Nullifies '[icon:03] Forgetfulness'"
+    },
+    "71": {
+      "name": "Gaze Mirror",
+      "category": "Gear",
+      "description": "Nullifies '[icon:12] Petrification'"
+    },
+    "72": {
+      "name": "Heart Leaf",
+      "category": "Gear",
+      "description": "Nullifies '[icon:05] Downhearted' state"
+    },
+    "74": {
+      "name": "Full Libra",
+      "category": "Gear",
+      "description": "Nullifies all status abnormality"
+    },
+    "75": {
+      "name": "Earth Ring",
+      "category": "Gear",
+      "description": "Adds Earth to normal attacks"
+    },
+    "76": {
+      "name": "Water Ring",
+      "category": "Gear",
+      "description": "Adds Water to normal attacks"
+    },
+    "77": {
+      "name": "Fire Ring",
+      "category": "Gear",
+      "description": "Adds Fire to normal attacks"
+    },
+    "78": {
+      "name": "Wind Ring",
+      "category": "Gear",
+      "description": "Adds Wind to normal attacks"
+    },
+    "79": {
+      "name": "Thor Ring",
+      "category": "Gear",
+      "description": "Adds Lightning to normal attacks"
+    },
+    "80": {
+      "name": "Light Ring",
+      "category": "Gear",
+      "description": "Adds Light to normal attacks"
+    },
+    "81": {
+      "name": "Dark Ring",
+      "category": "Gear",
+      "description": "Adds Darkness to normal attacks"
+    },
+    "82": {
+      "name": "Ice Ring",
+      "category": "Gear",
+      "description": "Adds Ice to normal attacks"
+    },
+    "83": {
+      "name": "Talisman",
+      "category": "Gear",
+      "description": "Restores HP after each combat turn"
+    },
+    "84": {
+      "name": "Life Orb",
+      "category": "Gear",
+      "description": "Restores full HP at end of combat"
+    },
+    "85": {
+      "name": "Force Unit",
+      "category": "Gear",
+      "description": "Doubles force increase of the wearer"
+    },
+    "87": {
+      "name": "Power Boost",
+      "category": "Gear",
+      "description": "Increases the strength of the wearer"
+    },
+    "88": {
+      "name": "Mystic Word",
+      "category": "Gear",
+      "description": "Magical book that ups sorcery power"
+    },
+    "89": {
+      "name": "Secret Sign",
+      "category": "Gear",
+      "description": "Magical book that ups sorcery power"
+    },
+    "90": {
+      "name": "Holy Tablet",
+      "category": "Gear",
+      "description": "Magical book that ups sorcery power"
+    },
+    "91": {
+      "name": "Necromicon",
+      "category": "Gear",
+      "description": "Magical book that ups sorcery power"
+    },
+    "92": {
+      "name": "Mittens",
+      "category": "Gear",
+      "description": "Item that ups physical defense"
+    },
+    "93": {
+      "name": "Kid Gloves",
+      "category": "Gear",
+      "description": "Item that ups physical defense"
+    },
+    "94": {
+      "name": "Gauntlets",
+      "category": "Gear",
+      "description": "Item that ups physical defense"
+    },
+    "95": {
+      "name": "Reflex",
+      "category": "Gear",
+      "description": "Item that ups physical defense"
+    },
+    "96": {
+      "name": "Missanga",
+      "category": "Gear",
+      "description": "Increases luck by 1 level"
+    },
+    "97": {
+      "name": "Amulet",
+      "category": "Gear",
+      "description": "Increases luck by 2 levels"
+    },
+    "98": {
+      "name": "Teddy Bear",
+      "category": "Gear",
+      "description": "Stops luck from dropping at an inn"
+    },
+    "99": {
+      "name": "Coin Purse",
+      "category": "Gear",
+      "description": "2X Gella earned on a 1/3 probability"
+    },
+    "100": {
+      "name": "Scapegoat",
+      "category": "Gear",
+      "description": "Dies and revives fallen character"
+    },
+    "102": {
+      "name": "Holy Grail",
+      "category": "Gear",
+      "description": "Nullifies sudden death attacks"
+    },
+    "103": {
+      "name": "Weathervane",
+      "category": "Gear",
+      "description": "Prevents surprise or fighting alone"
+    },
+    "104": {
+      "name": "Elven Boots",
+      "category": "Gear",
+      "description": "Gains surprise on a 1/3 probability"
+    },
+    "105": {
+      "name": "Odd Sandals",
+      "category": "Gear",
+      "description": "Increases encounters when worn"
+    },
+    "106": {
+      "name": "Elven Cloak",
+      "category": "Gear",
+      "description": "Extends the cancel period when worn"
+    },
+    "111": {
+      "name": "SheriffStar",
+      "category": "Gear",
+      "description": "Symbol of the legendary hero"
+    },
+    "112": {
+      "name": "Longhorn",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "113": {
+      "name": "Rhino Shot",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "114": {
+      "name": "Riot Ram",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "115": {
+      "name": "Greyhound",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "116": {
+      "name": "Raid Blast",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "117": {
+      "name": "Dual Shot",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "118": {
+      "name": "SniperShark",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "119": {
+      "name": "D Bison",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "120": {
+      "name": "Sonic Burst",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "122": {
+      "name": "Obelisk Gun",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "126": {
+      "name": "Shootn Star",
+      "category": "Weapon",
+      "description": "Weapon for a Gun Warrior"
+    },
+    "128": {
+      "name": "Jean Jacket",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "129": {
+      "name": "Hard Jumper",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "130": {
+      "name": "Flak Jacket",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "131": {
+      "name": "Ti Jacket",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "132": {
+      "name": "Chain Mail",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "133": {
+      "name": "Full Metal",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "134": {
+      "name": "Bounty Gard",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "135": {
+      "name": "Trench Coat",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "136": {
+      "name": "Cloth Coat",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "138": {
+      "name": "Red Jacket",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "142": {
+      "name": "Nine Lives",
+      "category": "Body",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "144": {
+      "name": "Cowboy Hat",
+      "category": "Head",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "145": {
+      "name": "10-Gal Hat",
+      "category": "Head",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "146": {
+      "name": "Red Cap",
+      "category": "Head",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "147": {
+      "name": "Migrant Hat",
+      "category": "Head",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "148": {
+      "name": "Lone Wolf",
+      "category": "Head",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "149": {
+      "name": "Sunbird Hat",
+      "category": "Head",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "151": {
+      "name": "Texas No.",
+      "category": "Head",
+      "description": "Protective gear for a Gun Warrior"
+    },
+    "152": {
+      "name": "Mumbrella",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "153": {
+      "name": "Flumrella",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "154": {
+      "name": "PixyParasol",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "155": {
+      "name": "Sunshade",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "156": {
+      "name": "Gay Parasol",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "157": {
+      "name": "Elf Parasol",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "158": {
+      "name": "Geranium",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "159": {
+      "name": "Dumbrella",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "160": {
+      "name": "Bow Parasol",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "162": {
+      "name": "Pulbo Calbo",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "166": {
+      "name": "Black Queen",
+      "category": "Weapon",
+      "description": "Weapon for Crest Sorceress"
+    },
+    "168": {
+      "name": "Breeze Cape",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "169": {
+      "name": "Mage Robe",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "170": {
+      "name": "Mist Blazer",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "171": {
+      "name": "Purple Vest",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "172": {
+      "name": "Silky Robe",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "173": {
+      "name": "Shield Cape",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "174": {
+      "name": "Maygas Robe",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "175": {
+      "name": "Azure Vest",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "176": {
+      "name": "Shiny Cape",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "178": {
+      "name": "Blue Blazer",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "182": {
+      "name": "Bridal Gown",
+      "category": "Body",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "184": {
+      "name": "Hairband",
+      "category": "Head",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "185": {
+      "name": "Cute Ribbon",
+      "category": "Head",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "186": {
+      "name": "Barrette",
+      "category": "Head",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "187": {
+      "name": "Serenade",
+      "category": "Head",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "188": {
+      "name": "Blue Ribbon",
+      "category": "Head",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "189": {
+      "name": "Moon Pin",
+      "category": "Head",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "191": {
+      "name": "Tiara",
+      "category": "Head",
+      "description": "Protective gear for Crest Sorceress"
+    },
+    "192": {
+      "name": "Iron Fist",
+      "category": "Weapon",
+      "description": "Weapon for a Deserter"
+    },
+    "193": {
+      "name": "Hammer Fist",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "194": {
+      "name": "Punch Drunk",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "195": {
+      "name": "Knuckle Arm",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "196": {
+      "name": "Crisis Arm",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "197": {
+      "name": "Mirage Hand",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "198": {
+      "name": "Uppercut",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "199": {
+      "name": "100 Knuckle",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "200": {
+      "name": "Giant Fist",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "205": {
+      "name": "Omega Crush",
+      "category": "Weapon",
+      "description": "Weapon for Prisoner 666"
+    },
+    "208": {
+      "name": "Army Vest",
+      "category": "Body",
+      "description": "Protective gear for a Deserter"
+    },
+    "209": {
+      "name": "Ti Plate",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "210": {
+      "name": "Travel Vest",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "211": {
+      "name": "Camo Vest",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "212": {
+      "name": "Metal Plate",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "213": {
+      "name": "Ferdinand",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "214": {
+      "name": "Best Vest",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "215": {
+      "name": "Breastplate",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "216": {
+      "name": "Cromwell",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "221": {
+      "name": "Braver Vest",
+      "category": "Body",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "224": {
+      "name": "Bandanna",
+      "category": "Head",
+      "description": "Protective gear for a Deserter"
+    },
+    "225": {
+      "name": "Head Gear",
+      "category": "Head",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "226": {
+      "name": "Hard Gear",
+      "category": "Head",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "227": {
+      "name": "Plus Band",
+      "category": "Head",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "228": {
+      "name": "Hyper Gear",
+      "category": "Head",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "230": {
+      "name": "Dead Heat",
+      "category": "Head",
+      "description": "Protective gear for Prisoner 666"
+    },
+    "232": {
+      "name": "Magic Staff",
+      "category": "Weapon",
+      "description": "Weapon for a Zoa Priest"
+    },
+    "233": {
+      "name": "Dream Wand",
+      "category": "Weapon",
+      "description": "Weapon for a Zoa Priest"
+    },
+    "234": {
+      "name": "Rune Staff",
+      "category": "Weapon",
+      "description": "Weapon for a Zoa Priest"
+    },
+    "235": {
+      "name": "Magic Wand",
+      "category": "Weapon",
+      "description": "Weapon for a Zoa Priest"
+    },
+    "236": {
+      "name": "Crest Wand",
+      "category": "Weapon",
+      "description": "Weapon for a Zoa Priest"
+    },
+    "237": {
+      "name": "Holy Staff",
+      "category": "Weapon",
+      "description": "Weapon for a Zoa Priest"
+    },
+    "239": {
+      "name": "Fate Staff",
+      "category": "Weapon",
+      "description": "Weapon for a Zoa Priest"
+    },
+    "243": {
+      "name": "Dist Dims",
+      "category": "Weapon",
+      "description": "Weapon for a Zoa Priest"
+    },
+    "244": {
+      "name": "Chic Poncho",
+      "category": "Body",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "245": {
+      "name": "Sand Poncho",
+      "category": "Body",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "246": {
+      "name": "Cute Bolero",
+      "category": "Body",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "247": {
+      "name": "Sun Poncho",
+      "category": "Body",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "248": {
+      "name": "Blue Wind",
+      "category": "Body",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "249": {
+      "name": "Safe Bolero",
+      "category": "Body",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "251": {
+      "name": "Shellwind",
+      "category": "Body",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "255": {
+      "name": "Labyrinthos",
+      "category": "Body",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "256": {
+      "name": "White Plume",
+      "category": "Head",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "257": {
+      "name": "Eagle Quill",
+      "category": "Head",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "258": {
+      "name": "Lucky Comb",
+      "category": "Head",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "259": {
+      "name": "Mir Feather",
+      "category": "Head",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "261": {
+      "name": "Nisaba Wing",
+      "category": "Head",
+      "description": "Protective gear for a Zoa Priest"
+    },
+    "262": {
+      "name": "Baserade",
+      "category": "Weapon",
+      "description": "Weapon for a Bounty Hunter"
+    },
+    "263": {
+      "name": "Main Gauche",
+      "category": "Weapon",
+      "description": "Weapon for a Bounty Hunter"
+    },
+    "264": {
+      "name": "Bright Edge",
+      "category": "Weapon",
+      "description": "Weapon for a Bounty Hunter"
+    },
+    "265": {
+      "name": "Quick Knife",
+      "category": "Weapon",
+      "description": "Weapon for a Bounty Hunter"
+    },
+    "270": {
+      "name": "Violator",
+      "category": "Weapon",
+      "description": "Weapon for a Bounty Hunter"
+    },
+    "271": {
+      "name": "Breast Mail",
+      "category": "Body",
+      "description": "Protective gear for a Bounty Hunter"
+    },
+    "272": {
+      "name": "Lamellar",
+      "category": "Body",
+      "description": "Protective gear for a Bounty Hunter"
+    },
+    "273": {
+      "name": "White Chest",
+      "category": "Body",
+      "description": "Protective gear for a Bounty Hunter"
+    },
+    "274": {
+      "name": "Cuirass",
+      "category": "Body",
+      "description": "Protective gear for a Bounty Hunter"
+    },
+    "279": {
+      "name": "Coiste Bua",
+      "category": "Body",
+      "description": "Protective gear for a Bounty Hunter"
+    },
+    "280": {
+      "name": "Circlet",
+      "category": "Head",
+      "description": "Protective gear for a Bounty Hunter"
+    },
+    "281": {
+      "name": "Silver Circ",
+      "category": "Head",
+      "description": "Protective gear for a Bounty Hunter"
+    },
+    "283": {
+      "name": "Shamir",
+      "category": "Head",
+      "description": "Protective gear for a Bounty Hunter"
+    },
+    "284": {
+      "name": "Hob & Nob",
+      "category": "Weapon",
+      "description": "Weapon for a Crimson Noble"
+    },
+    "285": {
+      "name": "Hob & Nob",
+      "category": "Weapon",
+      "description": "Weapon for a Crimson Noble"
+    },
+    "286": {
+      "name": "Hob & Nob",
+      "category": "Weapon",
+      "description": "Weapon for a Crimson Noble"
+    },
+    "287": {
+      "name": "Hob & Nob",
+      "category": "Weapon",
+      "description": "Weapon for a Crimson Noble"
+    },
+    "288": {
+      "name": "Black Cape",
+      "category": "Body",
+      "description": "Protective gear for a Crimson Noble"
+    },
+    "289": {
+      "name": "Ebony Shade",
+      "category": "Body",
+      "description": "Protective gear for a Crimson Noble"
+    },
+    "290": {
+      "name": "Bloody Cape",
+      "category": "Body",
+      "description": "Protective gear for a Crimson Noble"
+    },
+    "292": {
+      "name": "Goggles",
+      "category": "Head",
+      "description": "Protective gear for a Crimson Noble"
+    },
+    "293": {
+      "name": "Mad Goggles",
+      "category": "Head",
+      "description": "Protective gear for a Crimson Noble"
+    },
+    "295": {
+      "name": "Argetlahm",
+      "category": "Weapon",
+      "description": "Weapon for a Sword Saint"
+    },
+    "296": {
+      "name": "Ankh Cross",
+      "category": "Body",
+      "description": "Protective gear for a Sword Saint"
+    },
+    "297": {
+      "name": "SilverTiara",
+      "category": "Head",
+      "description": "Protective gear for a Sword Saint"
+    },
+    "300": {
+      "name": "Data Tablet",
+      "category": "Consumable/Key",
+      "description": "Three broken tablets"
+    },
+    "309": {
+      "name": "High Crest",
+      "category": "Consumable/Key",
+      "description": "John Day's magic book"
+    },
+    "334": {
+      "name": "Grudiev",
+      "category": "Medium",
+      "description": "Medium [Earth]/Defencer"
+    },
+    "335": {
+      "name": "Schturdark",
+      "category": "Medium",
+      "description": "Medium [Water]/Analyze"
+    },
+    "336": {
+      "name": "Moor Gault",
+      "category": "Medium",
+      "description": "Medium [Fire]/Smash Hit"
+    },
+    "337": {
+      "name": "Fengalon",
+      "category": "Medium",
+      "description": "Medium [Wind]/Pickpocket"
+    },
+    "338": {
+      "name": "Noua Shax",
+      "category": "Medium",
+      "description": "Medium [Lightning]/Aiming"
+    },
+    "339": {
+      "name": "Stare Roe",
+      "category": "Medium",
+      "description": "Medium [Light]/Shoot Item"
+    },
+    "340": {
+      "name": "Leitea Salk",
+      "category": "Medium",
+      "description": "Medium [Darkness]/Counterattack"
+    },
+    "341": {
+      "name": "Aru Sulato",
+      "category": "Medium",
+      "description": "Medium [Snow]/Power Charge"
+    },
+    "342": {
+      "name": "Rigdobrite",
+      "category": "Medium",
+      "description": "Medium [Star]/Artifact"
+    },
+    "343": {
+      "name": "Ge Ramtos",
+      "category": "Medium",
+      "description": "Medium [Death]/Hide in Shadows"
+    },
+    "344": {
+      "name": "Odoryuk",
+      "category": "Medium",
+      "description": "Medium [Life]/Dig Out"
+    },
+    "345": {
+      "name": "Dan Dairam",
+      "category": "Medium",
+      "description": "Medium [Spacetime]/Move Canceller"
+    },
+    "346": {
+      "name": "Raftina",
+      "category": "Medium",
+      "description": "Medium [Love]/Invincible"
+    },
+    "347": {
+      "name": "Justine",
+      "category": "Medium",
+      "description": "Medium [Courage]/Branch Zap"
+    },
+    "348": {
+      "name": "Zephyr",
+      "category": "Medium",
+      "description": "Medium [Hope]/Force Charge"
+    },
+    "349": {
+      "name": "Chapapanga",
+      "category": "Medium",
+      "description": "Medium [Luck]/Randomizer"
+    },
+    "353": {
+      "name": "Jail Card",
+      "category": "Consumable/Key",
+      "description": "Jail cell key"
+    },
+    "354": {
+      "name": "Empathite",
+      "category": "Consumable/Key",
+      "description": "Stone that emits an odd light"
+    },
+    "355": {
+      "name": "Germatron",
+      "category": "Consumable/Key",
+      "description": "Energy crystal"
+    },
+    "356": {
+      "name": "Aguelite",
+      "category": "Consumable/Key",
+      "description": "Energy crystal"
+    },
+    "357": {
+      "name": "Boss Symbol",
+      "category": "Consumable/Key",
+      "description": "This is the proof of the Boss!"
+    },
+    "358": {
+      "name": "Adult Mag",
+      "category": "Consumable/Key",
+      "description": "Don't look, kids!"
+    },
+    "359": {
+      "name": "Recorder",
+      "category": "Consumable/Key",
+      "description": "Voice recorder"
+    },
+    "361": {
+      "name": "Secret Key",
+      "category": "Consumable/Key",
+      "description": "Key stolen from Golpa"
+    },
+    "362": {
+      "name": "Moon Piece",
+      "category": "Consumable/Key",
+      "description": "Piece in the shape of the moon"
+    },
+    "363": {
+      "name": "Star Piece",
+      "category": "Consumable/Key",
+      "description": "Piece in the shape of a star"
+    },
+    "364": {
+      "name": "Cloud Piece",
+      "category": "Consumable/Key",
+      "description": "Piece in the shape of a cloud"
+    },
+    "365": {
+      "name": "Sun Piece",
+      "category": "Consumable/Key",
+      "description": "Piece in the shape of the sun"
+    },
+    "366": {
+      "name": "Letter",
+      "category": "Consumable/Key",
+      "description": "Letter from the King of Meria Boule"
+    },
+    "367": {
+      "name": "Eat My Dust",
+      "category": "Consumable/Key",
+      "description": "Special explosive shell"
+    },
+    "368": {
+      "name": "Tablet 1",
+      "category": "Consumable/Key",
+      "description": "Wreckage recovered from Varukisas"
+    },
+    "369": {
+      "name": "Tablet 2",
+      "category": "Consumable/Key",
+      "description": "Wreckage recovered from Varukisas"
+    },
+    "370": {
+      "name": "Tablet 3",
+      "category": "Consumable/Key",
+      "description": "Wreckage recovered from Varukisas"
+    },
+    "371": {
+      "name": "Bridge Key",
+      "category": "Consumable/Key",
+      "description": "Key to the Gate Bridge"
+    },
+    "372": {
+      "name": "Stone Drago",
+      "category": "Consumable/Key",
+      "description": "Statue in the shape of a dragon"
+    },
+    "373": {
+      "name": "Stone God",
+      "category": "Consumable/Key",
+      "description": "Statue in the shape of a goddess"
+    },
+    "374": {
+      "name": "Stone Lion",
+      "category": "Consumable/Key",
+      "description": "Statue in the shape of a lion"
+    },
+    "375": {
+      "name": "Conductor",
+      "category": "Consumable/Key",
+      "description": "Purple crystal globe"
+    },
+    "376": {
+      "name": "Equipment",
+      "category": "Consumable/Key",
+      "description": "Confiscated equipment"
+    },
+    "377": {
+      "name": "MultiBlast",
+      "category": "Consumable/Key",
+      "description": "Bayonet cartridge"
+    },
+    "378": {
+      "name": "BoltAction",
+      "category": "Consumable/Key",
+      "description": "Bayonet cartridge"
+    },
+    "379": {
+      "name": "DeadOrAlive",
+      "category": "Consumable/Key",
+      "description": "Bayonet cartridge"
+    },
+    "380": {
+      "name": "ShockSlide",
+      "category": "Consumable/Key",
+      "description": "Bayonet cartridge"
+    },
+    "381": {
+      "name": "FantomFang",
+      "category": "Consumable/Key",
+      "description": "Bayonet cartridge"
+    },
+    "382": {
+      "name": "Blast 'Em",
+      "category": "Consumable/Key",
+      "description": "Bayonet cartridge"
+    },
+    "383": {
+      "name": "RisingNova",
+      "category": "Consumable/Key",
+      "description": "Bayonet cartridge"
+    }
+  },
+  "arms": {
+    "0": {
+      "name": "ShotWeapon",
+      "owner": "Ashley"
+    },
+    "1": {
+      "name": "MultiBlast",
+      "owner": "Ashley"
+    },
+    "2": {
+      "name": "BoltAction",
+      "owner": "Ashley"
+    },
+    "3": {
+      "name": "DeadOrAlive",
+      "owner": "Ashley"
+    },
+    "4": {
+      "name": "ShockSlide",
+      "owner": "Ashley"
+    },
+    "5": {
+      "name": "FantomFang",
+      "owner": "Ashley"
+    },
+    "6": {
+      "name": "Blast 'Em",
+      "owner": "Ashley"
+    },
+    "7": {
+      "name": "RisingNova",
+      "owner": "Ashley"
+    },
+    "8": {
+      "name": "Bazooka",
+      "owner": "Brad"
+    },
+    "9": {
+      "name": "Pineapple",
+      "owner": "Brad"
+    },
+    "10": {
+      "name": "AM Cluster",
+      "owner": "Brad"
+    },
+    "11": {
+      "name": "Lawnmower",
+      "owner": "Brad"
+    },
+    "12": {
+      "name": "Mini Scud",
+      "owner": "Brad"
+    },
+    "13": {
+      "name": "Sky Eye",
+      "owner": "Brad"
+    },
+    "14": {
+      "name": "Rail Gun",
+      "owner": "Brad"
+    },
+    "15": {
+      "name": "EZ Missile",
+      "owner": "Brad"
+    }
+  }
+}
