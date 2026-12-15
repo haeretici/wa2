@@ -521,20 +521,21 @@ export function resolveStageConnections({
             bgmTracks.add(cmd & 0xff);
           }
         } else if (dec.kind === "assign" && oid >= 0) {
-          for (const ast of dec.pay) {
-            if (ast.stag !== 0x28) continue;
+          const ast = dec.pay;
+          if (ast && ast.stag === 0x28) {
             const pcKey = `${oid}:${pc}`;
-            if (seenArmPcs.has(pcKey)) continue;
-            const armOp = evalConstExpr(ast.val);
-            const enVal = evalConstExpr(ast.arg);
-            if (armOp !== null && (enVal === null || enVal !== 0)) {
-              seenArmPcs.add(pcKey);
-              const key = `${imgIdx}:${oid}`;
-              if (!armGrants.has(key)) armGrants.set(key, []);
-              armGrants.get(key).push({
-                arm_operand: armOp,
-                arm_id: armOp + 8,
-              });
+            if (!seenArmPcs.has(pcKey)) {
+              const armOp = evalConstExpr(ast.val);
+              const enVal = evalConstExpr(ast.arg);
+              if (armOp !== null && (enVal === null || enVal !== 0)) {
+                seenArmPcs.add(pcKey);
+                const key = `${imgIdx}:${oid}`;
+                if (!armGrants.has(key)) armGrants.set(key, []);
+                armGrants.get(key).push({
+                  arm_operand: armOp,
+                  arm_id: armOp + 8,
+                });
+              }
             }
           }
         } else if (dec.kind === "native") {
