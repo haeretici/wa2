@@ -1,0 +1,227 @@
+/* Patches page: patch selection, disc drop zone, and download results.
+   Shared theme and drop-zone styles live in ../css/viewer.css. */
+
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+}
+
+.patches-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+.patches-header {
+  margin-bottom: 22px;
+}
+
+.patches-header .app-nav {
+  max-width: 300px;
+}
+
+.patches-header h1 {
+  margin: 16px 0 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.patches-header p {
+  margin: 8px 0 0;
+  max-width: 680px;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.patches-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.panel-note {
+  margin: 6px 0 14px;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.patch-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patch-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.patch-option:hover {
+  background: var(--bg-hover);
+  border-color: rgba(106, 166, 255, 0.55);
+}
+
+.patch-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.patch-option input {
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.patch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.patch-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.patch-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(106, 166, 255, 0.35);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.patch-desc {
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.patch-meta {
+  color: #7f89a0;
+  font-size: 10px;
+}
+
+#patchDropZone {
+  min-height: 190px;
+}
+
+.patch-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.results-empty {
+  margin: 0;
+  padding: 12px 0 2px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.patch-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-card);
+}
+
+.result-info {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.result-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.result-meta {
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.result-ok {
+  color: var(--encounter);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.result-actions .action-btn {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  text-decoration: none;
+}
+
+.results-panel,
+.notes-panel {
+  margin-top: 18px;
+}
+
+.patch-notes {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.patch-notes li + li {
+  margin-top: 5px;
+}
+
+@media (max-width: 780px) {
+  .patches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patches-shell {
+    padding: 20px 14px 40px;
+  }
+}

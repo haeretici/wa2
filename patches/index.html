@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Arms 2 — Patches</title>
+  <link rel="stylesheet" href="../css/viewer.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="patches-body">
+  <main class="patches-shell">
+    <header class="patches-header">
+      <nav class="app-nav" data-current="patches" aria-label="Wild Arms 2 viewers"></nav>
+      <h1>Wild Arms 2 Patches</h1>
+      <p>Apply a translation patch to your own Wild Arms 2 disc images in the browser. Nothing is uploaded.</p>
+    </header>
+
+    <div class="patches-grid">
+      <section class="panel" aria-labelledby="patchChoiceTitle">
+        <h2 id="patchChoiceTitle">1. Choose a patch</h2>
+        <p class="panel-note">Language patches are alternatives. Pick one; it is applied to each disc image you drop.</p>
+
+        <div class="patch-options" role="radiogroup" aria-labelledby="patchChoiceTitle">
+          <label class="patch-option">
+            <input type="radio" name="patch" value="translation-pt-v1" checked />
+            <span class="patch-copy">
+              <span class="patch-title">
+                Portuguese translation
+                <span class="patch-tag mono">pt/v1.0a</span>
+              </span>
+              <span class="patch-desc">Full Portuguese translation of events, menus, battle text, EXE strings, and fonts.</span>
+              <span class="patch-meta mono">20,498 edits · 6 files · Disc 1 &amp; 2</span>
+            </span>
+          </label>
+
+          <label class="patch-option">
+            <input type="radio" name="patch" value="translation-en-v2" />
+            <span class="patch-copy">
+              <span class="patch-title">
+                English text corrections
+                <span class="patch-tag mono">en/v2.0a</span>
+              </span>
+              <span class="patch-desc">Smaller English revision fixing mistranslations, contradictions, and proofreading errors.</span>
+              <span class="patch-meta mono">45 edits · STG/STGEVT.BIN · Disc 1 &amp; 2</span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="discDropTitle">
+        <h2 id="discDropTitle">2. Drop disc images</h2>
+        <p class="panel-note">Drop Disc 1 and Disc 2 together, or drop one and then the other. Each patched image downloads when ready.</p>
+
+        <div class="drop-zone" id="patchDropZone" tabindex="0" role="button" aria-label="Drop or choose Wild Arms 2 disc images">
+          <div class="drop-icon" aria-hidden="true">⇩</div>
+          <div class="drop-title">Drop Wild Arms 2 .bin or .iso here</div>
+          <div class="drop-sub">or click to choose files · raw MODE2/2352 .bin or 2048 .iso · Disc 1 or Disc 2</div>
+        </div>
+        <input type="file" id="patchFileInput" class="hidden" accept=".bin,.iso,.img,application/octet-stream" multiple />
+
+        <div class="import-status hidden" id="patchStatus">
+          <div class="import-status-row">
+            <span id="patchStatusText">Reading disc…</span>
+            <span class="mono" id="patchProgressText">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-bar" id="patchProgressBar"></div></div>
+        </div>
+        <p class="import-error hidden" id="patchError"></p>
+      </section>
+    </div>
+
+    <section class="panel results-panel" aria-labelledby="patchResultsTitle">
+      <h2 id="patchResultsTitle">Patched images</h2>
+      <p class="panel-note">Use the downloaded image in your emulator or burning tool. Raw .bin images also get a matching .cue download.</p>
+      <div class="patch-results" id="patchResults">
+        <p class="results-empty" id="patchResultsEmpty">Patched downloads will appear here.</p>
+      </div>
+    </section>
+
+    <section class="panel notes-panel">
+      <h2>How it works</h2>
+      <ul class="patch-notes">
+        <li>Use pristine Wild Arms 2 (USA) Disc 1 and/or Disc 2 images. Every original byte is verified before the patched copy is built, so a wrong region or already-patched image is rejected.</li>
+        <li>Patches are same-size edits. Raw MODE2/2352 images also get regenerated EDC/ECC for the modified sectors; cooked 2048 .iso images need no sector checksums.</li>
+        <li>Nothing is uploaded or stored. Patching runs locally in this browser and the patched file is created as a download.</li>
+        <li>The .cue sheet is not part of the image; keep your original cue or use the generated .cue download with the patched .bin.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="../js/app-nav.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

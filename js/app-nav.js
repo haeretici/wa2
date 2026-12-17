@@ -27,6 +27,12 @@ export const APP_PAGES = [
     short: "Battle stats, elements & AI",
     href: "../album/",
   },
+  {
+    id: "patches",
+    label: "Patches",
+    short: "Apply translation patches to discs",
+    href: "../patches/",
+  },
 ];
 
 export function initAppNav(rootSelector = ".app-nav") {

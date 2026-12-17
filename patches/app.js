@@ -1,0 +1,297 @@
+// Patches page UI: patch radio selection, drag/drop or file picker input,
+// sequential patching, and automatic patched-image downloads.
+
+import { parsePatchManifest, patchDiscImage, makeCueText } from "./patch-core.js";
+
+const PATCHES = {
+  "translation-pt-v1": {
+    id: "translation-pt-v1",
+    label: "Portuguese translation pt/v1.0a",
+    tag: "pt-v1.0a",
+    volume: "WILDARMS2",
+    file: "translation-pt-v1/patches.txt",
+  },
+  "translation-en-v2": {
+    id: "translation-en-v2",
+    label: "English text corrections en/v2.0a",
+    tag: "en-v2.0a",
+    volume: "WILDARMS2",
+    file: "translation-en-v2/patches.txt",
+  },
+};
+
+const els = {
+  dropZone: document.getElementById("patchDropZone"),
+  fileInput: document.getElementById("patchFileInput"),
+  status: document.getElementById("patchStatus"),
+  statusText: document.getElementById("patchStatusText"),
+  progressText: document.getElementById("patchProgressText"),
+  progressBar: document.getElementById("patchProgressBar"),
+  error: document.getElementById("patchError"),
+  results: document.getElementById("patchResults"),
+  resultsEmpty: document.getElementById("patchResultsEmpty"),
+};
+
+const manifestCache = new Map();
+const activeUrls = new Set();
+let busy = false;
+
+function selectedPatch() {
+  const input = document.querySelector('input[name="patch"]:checked');
+  return PATCHES[input ? input.value : "translation-pt-v1"];
+}
+
+function setProgress(message, ratio = 0) {
+  els.status.classList.remove("hidden");
+  els.statusText.textContent = message;
+  const pct = Math.round(Math.min(1, Math.max(0, ratio)) * 100);
+  els.progressText.textContent = `${pct}%`;
+  els.progressBar.style.width = `${pct}%`;
+}
+
+function clearError() {
+  els.error.textContent = "";
+  els.error.classList.add("hidden");
+}
+
+function setError(message) {
+  els.error.textContent = message;
+  els.error.classList.remove("hidden");
+}
+
+function setBusy(on) {
+  busy = on;
+  els.dropZone.classList.toggle("busy", on);
+  els.fileInput.disabled = on;
+  document.querySelectorAll('input[name="patch"]').forEach((input) => {
+    input.disabled = on;
+  });
+}
+
+function loadManifest(patch) {
+  if (manifestCache.has(patch.id)) return manifestCache.get(patch.id);
+  const promise = (async () => {
+    const url = new URL(patch.file, import.meta.url).href;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Could not load ${patch.file}: HTTP ${response.status}`);
+    }
+    return parsePatchManifest(await response.text());
+  })();
+  manifestCache.set(patch.id, promise);
+  promise.catch(() => manifestCache.delete(patch.id));
+  return promise;
+}
+
+function outputName(originalName, patch) {
+  const dot = originalName.lastIndexOf(".");
+  const base = dot > 0 ? originalName.slice(0, dot) : originalName;
+  const ext = dot > 0 ? originalName.slice(dot).toLowerCase() : ".bin";
+  return `${base} [${patch.tag}]${ext}`;
+}
+
+function formatBytes(bytes) {
+  if (bytes >= 1024 * 1024 * 1024) {
+    return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+  }
+  if (bytes >= 1024 * 1024) {
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+  if (bytes >= 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${bytes} B`;
+}
+
+function triggerDownload(url, name) {
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = name;
+  anchor.style.display = "none";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+}
+
+function makeBlobUrl(blob) {
+  const url = URL.createObjectURL(blob);
+  activeUrls.add(url);
+  return url;
+}
+
+function addResult({ file, patch, output, result }) {
+  els.resultsEmpty.classList.add("hidden");
+  const blobUrl = makeBlobUrl(result.blob);
+
+  const row = document.createElement("div");
+  row.className = "patch-result";
+
+  const info = document.createElement("div");
+  info.className = "result-info";
+  const name = document.createElement("div");
+  name.className = "result-name";
+  name.textContent = output;
+  const meta = document.createElement("div");
+  meta.className = "result-meta";
+  const ecc = result.raw
+    ? `EDC/ECC rebuilt for ${result.touched} sectors`
+    : "no sector EDC/ECC needed";
+  meta.textContent =
+    `${file.name} → ${output} · ${patch.label} · ` +
+    `${result.edits.toLocaleString("en-US")} edits verified · ` +
+    `${result.layout} · ${ecc} · ${formatBytes(result.blob.size)}`;
+  const status = document.createElement("div");
+  status.className = "result-meta result-ok";
+  status.textContent = "Patch applied successfully. Download started.";
+  info.append(name, meta, status);
+
+  const actions = document.createElement("div");
+  actions.className = "result-actions";
+
+  const mainLink = document.createElement("a");
+  mainLink.className = "action-btn";
+  mainLink.href = blobUrl;
+  mainLink.download = output;
+  mainLink.textContent = `Download ${output.slice(output.lastIndexOf("."))}`;
+  actions.appendChild(mainLink);
+
+  if (result.raw) {
+    const cueName = output.replace(/\.[^.]+$/, ".cue");
+    const cueUrl = makeBlobUrl(
+      new Blob([makeCueText(output)], { type: "application/x-cue" })
+    );
+    const cueLink = document.createElement("a");
+    cueLink.className = "action-btn";
+    cueLink.href = cueUrl;
+    cueLink.download = cueName;
+    cueLink.textContent = "Download .cue";
+    actions.appendChild(cueLink);
+  }
+
+  row.append(info, actions);
+  els.results.appendChild(row);
+  triggerDownload(blobUrl, output);
+}
+
+async function patchOneFile(file, patch, manifest) {
+  setProgress(`Patching ${file.name}…`, 0.01);
+  const result = await patchDiscImage({
+    file,
+    manifest,
+    expectedVolume: patch.volume,
+    onProgress: (message, ratio) => {
+      setProgress(`${file.name}: ${message}`, ratio);
+    },
+  });
+  addResult({ file, patch, output: outputName(file.name, patch), result });
+}
+
+async function processFiles(fileList) {
+  if (busy) return;
+  const files = Array.from(fileList || []).filter((file) => file && file.size > 0);
+  const images = files.filter((file) => !/\.cue$/i.test(file.name));
+  if (!images.length) {
+    clearError();
+    setError(
+      files.some((file) => /\.cue$/i.test(file.name))
+        ? "Drop the .bin or .iso disc image, not just the .cue sheet. The image is patched; the .cue is not changed."
+        : "No disc image selected."
+    );
+    return;
+  }
+
+  setBusy(true);
+  clearError();
+  const patch = selectedPatch();
+  let successes = 0;
+  let lastError = "";
+
+  try {
+    setProgress(`Loading ${patch.label}…`, 0.01);
+    const manifest = await loadManifest(patch);
+    for (let i = 0; i < images.length; i++) {
+      const file = images[i];
+      try {
+        await patchOneFile(file, patch, manifest);
+        successes++;
+      } catch (err) {
+        console.error(err);
+        lastError = `${file.name}: ${err && err.message ? err.message : String(err)}`;
+        setError(lastError);
+      }
+      if (i < images.length - 1) {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+      }
+    }
+    if (successes > 0 || !lastError) {
+      setProgress(
+        successes === 1
+          ? "Patched image ready. Download started."
+          : `${successes} patched images ready. Downloads started.`,
+        1
+      );
+    }
+  } catch (err) {
+    console.error(err);
+    lastError = err && err.message ? err.message : String(err);
+    setError(lastError);
+  } finally {
+    setBusy(false);
+    els.fileInput.value = "";
+  }
+}
+
+const zone = els.dropZone;
+const isFileDrag = (event) =>
+  Array.from(event.dataTransfer?.types || []).includes("Files");
+const clearDrag = () => zone.classList.remove("dragover");
+
+zone.addEventListener("click", () => {
+  if (!busy) els.fileInput.click();
+});
+zone.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  if (busy) return;
+  event.preventDefault();
+  els.fileInput.click();
+});
+zone.addEventListener("dragenter", (event) => {
+  if (!isFileDrag(event)) return;
+  event.preventDefault();
+  zone.classList.add("dragover");
+});
+zone.addEventListener("dragover", (event) => {
+  if (!isFileDrag(event)) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = "copy";
+});
+zone.addEventListener("dragleave", (event) => {
+  const related = event.relatedTarget;
+  if (related && zone.contains(related)) return;
+  clearDrag();
+});
+zone.addEventListener("drop", (event) => {
+  event.preventDefault();
+  clearDrag();
+  const files = Array.from(event.dataTransfer?.files || []).filter(
+    (file) => file.size > 0
+  );
+  if (files.length) void processFiles(files);
+});
+els.fileInput.addEventListener("change", () => {
+  const files = Array.from(els.fileInput.files || []).filter(
+    (file) => file.size > 0
+  );
+  if (files.length) void processFiles(files);
+});
+document.addEventListener("dragover", (event) => {
+  if (isFileDrag(event)) event.preventDefault();
+});
+document.addEventListener("drop", (event) => {
+  if (event.target === zone || zone.contains(event.target)) return;
+  event.preventDefault();
+});
+document.addEventListener("dragend", clearDrag);
+window.addEventListener("blur", clearDrag);
+window.addEventListener("beforeunload", () => {
+  for (const url of activeUrls) URL.revokeObjectURL(url);
+  activeUrls.clear();
+});
