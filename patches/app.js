@@ -6,8 +6,8 @@ import { parsePatchManifest, patchDiscImage, makeCueText } from "./patch-core.js
 const PATCHES = {
   "translation-pt-v1": {
     id: "translation-pt-v1",
-    label: "Portuguese translation pt/v1.0a",
-    tag: "pt-v1.0a",
+    label: "Portuguese translation pt/1.1",
+    tag: "pt-1.1",
     volume: "WILDARMS2",
     file: "translation-pt-v1/patches.txt",
   },
