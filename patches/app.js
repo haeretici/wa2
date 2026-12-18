@@ -1,7 +1,12 @@
-// Patches page UI: patch radio selection, drag/drop or file picker input,
-// sequential patching, and automatic patched-image downloads.
+// Patches page UI: language radio + optional patch checkboxes, drag/drop or
+// file picker input, combined manifest patching, and automatic downloads.
 
-import { parsePatchManifest, patchDiscImage, makeCueText } from "./patch-core.js";
+import {
+  parsePatchManifest,
+  combinePatchManifests,
+  patchDiscImage,
+  makeCueText,
+} from "./patch-core.js";
 
 const PATCHES = {
   "translation-pt-v1": {
@@ -17,6 +22,13 @@ const PATCHES = {
     tag: "en-2.1",
     volume: "WILDARMS2",
     file: "translation-en-v2.1/patches.txt",
+  },
+  "up-hp-retro": {
+    id: "up-hp-retro",
+    label: "Up HP retrospective",
+    tag: "up-hp",
+    volume: "WILDARMS2",
+    file: "up-hp-retro/patches.txt",
   },
 };
 
@@ -36,9 +48,22 @@ const manifestCache = new Map();
 const activeUrls = new Set();
 let busy = false;
 
-function selectedPatch() {
-  const input = document.querySelector('input[name="patch"]:checked');
-  return PATCHES[input ? input.value : "translation-pt-v1"];
+function selectedPatches() {
+  const patches = [];
+  const language = document.querySelector('input[name="patch"]:checked');
+  if (language && language.value !== "none") {
+    const patch = PATCHES[language.value];
+    if (patch) patches.push(patch);
+  }
+  document.querySelectorAll('input[name="addon"]:checked').forEach((input) => {
+    const patch = PATCHES[input.value];
+    if (patch) patches.push(patch);
+  });
+  return patches;
+}
+
+function patchSummary(patches) {
+  return patches.map((patch) => patch.label).join(" + ");
 }
 
 function setProgress(message, ratio = 0) {
@@ -63,9 +88,11 @@ function setBusy(on) {
   busy = on;
   els.dropZone.classList.toggle("busy", on);
   els.fileInput.disabled = on;
-  document.querySelectorAll('input[name="patch"]').forEach((input) => {
-    input.disabled = on;
-  });
+  document
+    .querySelectorAll('input[name="patch"], input[name="addon"]')
+    .forEach((input) => {
+      input.disabled = on;
+    });
 }
 
 function loadManifest(patch) {
@@ -83,11 +110,12 @@ function loadManifest(patch) {
   return promise;
 }
 
-function outputName(originalName, patch) {
+function outputName(originalName, patches) {
   const dot = originalName.lastIndexOf(".");
   const base = dot > 0 ? originalName.slice(0, dot) : originalName;
   const ext = dot > 0 ? originalName.slice(dot).toLowerCase() : ".bin";
-  return `${base} [${patch.tag}]${ext}`;
+  const tag = patches.map((patch) => patch.tag).join("+");
+  return `${base} [${tag}]${ext}`;
 }
 
 function formatBytes(bytes) {
@@ -117,7 +145,7 @@ function makeBlobUrl(blob) {
   return url;
 }
 
-function addResult({ file, patch, output, result }) {
+function addResult({ file, patches, output, result }) {
   els.resultsEmpty.classList.add("hidden");
   const blobUrl = makeBlobUrl(result.blob);
 
@@ -135,7 +163,7 @@ function addResult({ file, patch, output, result }) {
     ? `EDC/ECC rebuilt for ${result.touched} sectors`
     : "no sector EDC/ECC needed";
   meta.textContent =
-    `${file.name} → ${output} · ${patch.label} · ` +
+    `${file.name} → ${output} · ${patchSummary(patches)} · ` +
     `${result.edits.toLocaleString("en-US")} edits verified · ` +
     `${result.layout} · ${ecc} · ${formatBytes(result.blob.size)}`;
   const status = document.createElement("div");
@@ -171,17 +199,22 @@ function addResult({ file, patch, output, result }) {
   triggerDownload(blobUrl, output);
 }
 
-async function patchOneFile(file, patch, manifest) {
+async function patchOneFile(file, patches, manifest) {
   setProgress(`Patching ${file.name}…`, 0.01);
   const result = await patchDiscImage({
     file,
     manifest,
-    expectedVolume: patch.volume,
+    expectedVolume: patches[0].volume,
     onProgress: (message, ratio) => {
       setProgress(`${file.name}: ${message}`, ratio);
     },
   });
-  addResult({ file, patch, output: outputName(file.name, patch), result });
+  addResult({
+    file,
+    patches,
+    output: outputName(file.name, patches),
+    result,
+  });
 }
 
 async function processFiles(fileList) {
@@ -198,19 +231,29 @@ async function processFiles(fileList) {
     return;
   }
 
+  const patches = selectedPatches();
+  if (!patches.length) {
+    clearError();
+    setError("Select at least one patch: a language patch or the Up HP patch.");
+    return;
+  }
+
   setBusy(true);
   clearError();
-  const patch = selectedPatch();
   let successes = 0;
   let lastError = "";
 
   try {
-    setProgress(`Loading ${patch.label}…`, 0.01);
-    const manifest = await loadManifest(patch);
+    setProgress(`Loading ${patchSummary(patches)}…`, 0.01);
+    const manifests = await Promise.all(patches.map(loadManifest));
+    const manifest =
+      manifests.length === 1
+        ? manifests[0]
+        : combinePatchManifests(manifests);
     for (let i = 0; i < images.length; i++) {
       const file = images[i];
       try {
-        await patchOneFile(file, patch, manifest);
+        await patchOneFile(file, patches, manifest);
         successes++;
       } catch (err) {
         console.error(err);

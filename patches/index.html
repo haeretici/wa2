@@ -12,38 +12,66 @@
     <header class="patches-header">
       <nav class="app-nav" data-current="patches" aria-label="Wild Arms 2 viewers"></nav>
       <h1>Wild Arms 2 Patches</h1>
-      <p>Apply a translation patch to your own Wild Arms 2 disc images in the browser. Nothing is uploaded.</p>
+      <p>Choose a translation patch and/or the Up HP patch, drop your own Wild Arms 2 disc images, and download the patched copies in the browser. Nothing is uploaded.</p>
     </header>
 
     <div class="patches-grid">
       <section class="panel" aria-labelledby="patchChoiceTitle">
-        <h2 id="patchChoiceTitle">1. Choose a patch</h2>
-        <p class="panel-note">Language patches are alternatives. Pick one; it is applied to each disc image you drop.</p>
+        <h2 id="patchChoiceTitle">1. Choose patches</h2>
+        <p class="panel-note">Language patches are alternatives. Pick one or None, then optionally enable Up HP; the selected patches are applied together to each disc image you drop.</p>
 
-        <div class="patch-options" role="radiogroup" aria-labelledby="patchChoiceTitle">
-          <label class="patch-option">
-            <input type="radio" name="patch" value="translation-pt-v1" checked />
-            <span class="patch-copy">
-              <span class="patch-title">
-                Portuguese translation
-                <span class="patch-tag mono">pt/1.3</span>
+        <div class="patch-group">
+          <h3 class="patch-group-title" id="patchLanguageTitle">Language</h3>
+          <div class="patch-options" role="radiogroup" aria-labelledby="patchLanguageTitle">
+            <label class="patch-option">
+              <input type="radio" name="patch" value="none" checked />
+              <span class="patch-copy">
+                <span class="patch-title">None</span>
+                <span class="patch-desc">No language patch. Apply only the optional patch selected below.</span>
               </span>
-              <span class="patch-desc">Full Portuguese translation of events, menus, battle text, EXE strings, and fonts.</span>
-              <span class="patch-meta mono">22,429 edits · 7 files · Disc 1 &amp; 2</span>
-            </span>
-          </label>
+            </label>
 
-          <label class="patch-option">
-            <input type="radio" name="patch" value="translation-en-v2.1" />
-            <span class="patch-copy">
-              <span class="patch-title">
-                English text corrections
-                <span class="patch-tag mono">en/2.1</span>
+            <label class="patch-option">
+              <input type="radio" name="patch" value="translation-pt-v1" />
+              <span class="patch-copy">
+                <span class="patch-title">
+                  Portuguese translation
+                  <span class="patch-tag mono">pt/1.3</span>
+                </span>
+                <span class="patch-desc">Full Portuguese translation of events, menus, battle text, EXE strings, and fonts.</span>
+                <span class="patch-meta mono">22,429 edits · 7 files · Disc 1 &amp; 2</span>
               </span>
-              <span class="patch-desc">Event-dialogue English corrections fixing mistranslations, contradictions, and proofreading errors.</span>
-              <span class="patch-meta mono">643 edits · STG/STGEVT.BIN · Disc 1 &amp; 2</span>
-            </span>
-          </label>
+            </label>
+
+            <label class="patch-option">
+              <input type="radio" name="patch" value="translation-en-v2.1" />
+              <span class="patch-copy">
+                <span class="patch-title">
+                  English text corrections
+                  <span class="patch-tag mono">en/2.1</span>
+                </span>
+                <span class="patch-desc">Event-dialogue English corrections fixing mistranslations, contradictions, and proofreading errors.</span>
+                <span class="patch-meta mono">643 edits · STG/STGEVT.BIN · Disc 1 &amp; 2</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="patch-group">
+          <h3 class="patch-group-title" id="patchOptionalTitle">Optional patch</h3>
+          <div class="patch-options" role="group" aria-labelledby="patchOptionalTitle">
+            <label class="patch-option">
+              <input type="checkbox" name="addon" value="up-hp-retro" />
+              <span class="patch-copy">
+                <span class="patch-title">
+                  Up HP retrospective
+                  <span class="patch-tag mono">up-hp</span>
+                </span>
+                <span class="patch-desc">Applies Up HP to the character's whole base HP at level-up, tuned near the unpatched level 99 max (9.57% per rank).</span>
+                <span class="patch-meta mono">1 edit · EXE/WILDARM2.EXE · Disc 1 &amp; 2</span>
+              </span>
+            </label>
+          </div>
         </div>
       </section>
 

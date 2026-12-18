@@ -101,6 +101,42 @@ export function parsePatchManifest(text) {
   return { edits: editCount, files: Array.from(byFile.values()) };
 }
 
+export function combinePatchManifests(manifests) {
+  const byFile = new Map();
+  let editCount = 0;
+  for (const manifest of manifests) {
+    for (const group of manifest.files) {
+      let merged = byFile.get(group.key);
+      if (!merged) {
+        merged = { key: group.key, path: group.path, edits: [] };
+        byFile.set(group.key, merged);
+      }
+      for (const edit of group.edits) {
+        merged.edits.push(edit);
+        editCount++;
+      }
+    }
+  }
+  if (!editCount) throw new Error("patches.txt: no patch entries");
+
+  // Keep all edits for a shared file in one group and reject overlapping
+  // ranges so two selected patches cannot silently overwrite each other.
+  for (const group of byFile.values()) {
+    const ranges = group.edits.slice().sort((a, b) => a.offset - b.offset);
+    for (let i = 1; i < ranges.length; i++) {
+      const previous = ranges[i - 1];
+      const current = ranges[i];
+      if (current.offset < previous.offset + previous.new.length) {
+        throw new Error(
+          `Selected patches overlap in ${group.path} at 0x${current.offset.toString(16)}.`
+        );
+      }
+    }
+  }
+
+  return { edits: editCount, files: Array.from(byFile.values()) };
+}
+
 function ascii(bytes, offset, length) {
   let out = "";
   for (let i = 0; i < length; i++) {
