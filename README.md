@@ -266,7 +266,7 @@ are distributed.
 
 | Area | Behaviour |
 | :--- | :--- |
-| Patch choice | Radio options for **Portuguese translation (`pt/1.2`)** and **English text corrections (`en/v2.0a`)**. The two language patches edit the same files, so only one can be selected. |
+| Patch choice | Radio options for **Portuguese translation (`pt/1.3`)** and **English text corrections (`en/2.1`)**. Both patch `STG/STGEVT.BIN`, so only one can be selected. |
 | Drop zone | Drop one or both discs at once, or drop them one after another. Click to use a file picker. Accepts raw `MODE2/2352` `.bin`/`.img` images and cooked 2048 `.iso` images from Disc 1 or Disc 2. |
 | Apply and download | Every original byte in the patch is verified against the dropped image before patching. On success the patched image downloads automatically and stays available in **Patched images**. Raw `.bin` downloads also include a matching `.cue` button. |
 | EDC/ECC | Raw `MODE2/2352` sectors touched by the patch get regenerated EDC/ECC (`patches/psx_edc.js`). Cooked 2048 `.iso` edits are plain byte edits and need no checksum rewrite. |

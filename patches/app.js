@@ -6,17 +6,17 @@ import { parsePatchManifest, patchDiscImage, makeCueText } from "./patch-core.js
 const PATCHES = {
   "translation-pt-v1": {
     id: "translation-pt-v1",
-    label: "Portuguese translation pt/1.2",
-    tag: "pt-1.2",
+    label: "Portuguese translation pt/1.3",
+    tag: "pt-1.3",
     volume: "WILDARMS2",
     file: "translation-pt-v1/patches.txt",
   },
-  "translation-en-v2": {
-    id: "translation-en-v2",
-    label: "English text corrections en/v2.0a",
-    tag: "en-v2.0a",
+  "translation-en-v2.1": {
+    id: "translation-en-v2.1",
+    label: "English text corrections en/2.1",
+    tag: "en-2.1",
     volume: "WILDARMS2",
-    file: "translation-en-v2/patches.txt",
+    file: "translation-en-v2.1/patches.txt",
   },
 };
 
