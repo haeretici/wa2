@@ -30,7 +30,7 @@ export const APP_PAGES = [
   {
     id: "patches",
     label: "Patches",
-    short: "Apply translation patches to discs",
+    short: "Apply translation & Up HP patches to discs",
     href: "../patches/",
   },
 ];
