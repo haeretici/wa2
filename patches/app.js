@@ -11,15 +11,15 @@ import {
 const PATCHES = {
   "translation-pt-v1": {
     id: "translation-pt-v1",
-    label: "Portuguese translation pt/1.3",
-    tag: "pt-1.3",
+    label: "Portuguese translation pt/1.4",
+    tag: "pt-1.4",
     volume: "WILDARMS2",
     file: "translation-pt-v1/patches.txt",
   },
   "translation-en-v2.1": {
     id: "translation-en-v2.1",
-    label: "English text corrections en/2.1",
-    tag: "en-2.1",
+    label: "English text corrections en/2.1.1",
+    tag: "en-2.1.1",
     volume: "WILDARMS2",
     file: "translation-en-v2.1/patches.txt",
   },
