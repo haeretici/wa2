@@ -1202,21 +1202,45 @@ function renderElementReactions(monster) {
     const prev = decodeElementMask(rule.prev_mask);
     const curr = decodeElementMask(rule.curr_mask);
     const stat = rule.stat || "—";
-    const pctValue = rule.pct ?? 0;
+    const pctValue = Number(rule.pct ?? 0);
     const pctLabel = rule.pct != null ? formatPct(rule.pct) : "—";
     const prevNames = prev.names.length ? prev.names.join(", ") : "none";
     const currNames = curr.names.length ? curr.names.join(", ") : "none";
-    const explanation =
-      `After a matching elemental hit history, rule ${rule.rule ?? "—"} adds ` +
-      `base_${stat} * ${pctValue} / 100 to the ${stat} delta.` +
-      (prev.value === 0 ? " prev_mask 0 matches the current element only." : "");
+    const neverMatches = curr.value === 0;
+    const zeroPct = pctValue === 0;
+    const inert = neverMatches || zeroPct;
+    let explanation;
+    if (neverMatches) {
+      const pctText = zeroPct
+        ? ` pct is also ${pctLabel}, so a hypothetical match would still add base_${stat} * 0 / 100 = 0 to the ${stat} delta.`
+        : ` A match would add base_${stat} * ${pctValue} / 100 to the ${stat} delta, but no element can match.`;
+      explanation =
+        `Inert rule: curr_mask is 0x00 (no element bit), so no elemental hit history can match it and it adds nothing to the ${stat} delta.` +
+        pctText +
+        (prev.value === 0 ? " prev_mask 0 is irrelevant while curr_mask is 0." : "");
+    } else if (zeroPct) {
+      const matchText = prev.value === 0
+        ? `a current ${currNames} hit`
+        : `a previous ${prevNames} hit followed by ${currNames}`;
+      explanation =
+        `Inert rule: it can match ${matchText}, but pct is ${pctLabel}, so it adds ` +
+        `base_${stat} * 0 / 100 = 0 to the ${stat} delta.`;
+    } else {
+      const matchText = prev.value === 0
+        ? `prev_mask 0 matches the current element only (${currNames})`
+        : `requires a previous ${prevNames} hit followed by ${currNames}`;
+      explanation =
+        `After a matching elemental hit history, rule ${rule.rule ?? "—"} adds ` +
+        `base_${stat} * ${pctValue} / 100 to the ${stat} delta; ${matchText}.`;
+    }
     const rawTitle = Array.isArray(rule.raw)
       ? ` · raw [${rule.raw.join(", ")}]`
       : "";
     return `
-      <div class="reaction-entry" title="${escapeHtml(`record rule ${rule.rule ?? "—"}${rawTitle}`)}">
+      <div class="reaction-entry${inert ? " reaction-inert-entry" : ""}" title="${escapeHtml(`record rule ${rule.rule ?? "—"}${rawTitle}`)}">
         <div class="reaction-head">
           <span class="reaction-rule mono">Rule ${escapeHtml(String(rule.rule ?? "—"))}</span>
+          ${inert ? `<span class="reaction-inert-badge">Inert</span>` : ""}
           <span class="reaction-mask">prev <span class="mono">${escapeHtml(prev.hex)}</span> · ${escapeHtml(prevNames)}</span>
           <span class="reaction-mask">curr <span class="mono">${escapeHtml(curr.hex)}</span> · ${escapeHtml(currNames)}</span>
           <span class="reaction-stat">${escapeHtml(stat)} <strong>${escapeHtml(pctLabel)}</strong></span>
