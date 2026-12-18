@@ -243,7 +243,7 @@
             <article class="card wide-card" id="elementReactionsCard">
               <h3>Elemental reactions</h3>
               <div class="reaction-list" id="elementReactions"></div>
-              <p class="record-hint">Rules are record bytes +296..+307. After a matching elemental hit history, a rule adds <code>base_stat * pct / 100</code> to the chosen stat delta; <code>prev_mask == 0</code> matches the current element only.</p>
+              <p class="record-hint">Rules are record bytes +296..+307. After a matching elemental hit history, a rule adds <code>base_stat * pct / 100</code> to the chosen stat delta; <code>prev_mask == 0</code> matches the current element only when <code>curr_mask</code> is non-zero. Rules with <code>curr_mask == 0</code> never match any element, and <code>pct == 0</code> adds 0; those are marked <strong>Inert</strong>.</p>
             </article>
 
             <article class="card wide-card">

@@ -1011,6 +1011,21 @@
   gap: 4px;
 }
 
+.reaction-entry.reaction-inert-entry {
+  border-style: dashed;
+}
+
+.reaction-inert-badge {
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  border-radius: 999px;
+  padding: 0 5px;
+  color: var(--gold);
+  font-size: 9px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .reaction-head {
   display: flex;
   flex-wrap: wrap;
