@@ -206,6 +206,8 @@
                 </div>
               </div>
               <p class="record-hint" id="identityHint"></p>
+              <div class="pack-info hidden" id="identityPack"></div>
+              <p class="record-hint" id="identityCounterHint"><code>Counter %</code> is monster record byte <code>+269</code>, rolled as <code>rand() % 100 &lt; value</code>. Counters only apply to eligible attacks (skill flags low nibble <code>4</code> and action scope <code>&lt; 2</code>); no chained counters.</p>
             </article>
 
             <article class="card">
@@ -238,16 +240,28 @@
               <p class="record-hint">Masks are bytes at record +42..+46. The album row copies the same five bytes.</p>
             </article>
 
+            <article class="card wide-card" id="elementReactionsCard">
+              <h3>Elemental reactions</h3>
+              <div class="reaction-list" id="elementReactions"></div>
+              <p class="record-hint">Rules are record bytes +296..+307. After a matching elemental hit history, a rule adds <code>base_stat * pct / 100</code> to the chosen stat delta; <code>prev_mask == 0</code> matches the current element only.</p>
+            </article>
+
             <article class="card wide-card">
               <h3>Skills</h3>
               <div class="skill-slots" id="skillSlots"></div>
-              <p class="record-hint">Skill ids index the EXE skill table. <code>65535</code> is an empty slot. Damage is shown for a target with DEF 0 (physical) or MGR 0 (magic), before elemental affinity. The AI table below uses the same eight slots.</p>
+              <p class="record-hint">Skill ids index the EXE skill table. <code>65535</code> is an empty slot. Damage is shown for a neutral target at DEF/MGR 0 before elemental affinity and Defend; physical/magic variance is <code>1.00x-1.10x+1</code> (heals skip variance). Defend halves <code>s1</code> before defense; <code>Up M Defend</code> does not reduce monster special magic (<code>skill_flags &amp; 3 == 2</code>). The AI table below uses the same eight slots.</p>
             </article>
 
             <article class="card wide-card">
               <h3>AI rows</h3>
-              <p class="record-hint">Rows run top to bottom. The first matching condition that commits an action wins. Each slot shows <code>probability %</code> and <code>target mode</code> (<code>probability index &lt;&lt; 5 | target mode</code>).</p>
+              <p class="record-hint">Rows run top to bottom. Each matching row rolls its slots in order and stops at the first success, so a matching row can fail all slot rolls and fall through to later matching rows; only a committing action wins. Each slot shows raw <code>probability %</code>, effective <code>%</code> after earlier slot rolls, and <code>target mode</code> (<code>probability index &lt;&lt; 5 | target mode</code>). A matching row's <code>commit %</code> is the chance it queues an action; <code>no action %</code> is the chance all its slot rolls fail. The fallback row runs when all 8 rows fail.</p>
               <div class="ai-table" id="aiTable"></div>
+            </article>
+
+            <article class="card wide-card hidden" id="redPowerCard">
+              <h3>Red Power / Skil Drain</h3>
+              <div class="red-power-list" id="redPowerList"></div>
+              <p class="record-hint">Skil Drain eligibility is skill flag <code>0x10</code> (<code>skill.flags &amp; 0x10</code>). Marivel's hit chance by LCK <code>0..4</code> is <code>20%, 25%, 33%, 50%, 100%</code> from hit_fn 17; target EVA, LCK, and MGR are ignored.</p>
             </article>
           </div>
         </section>

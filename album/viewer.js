@@ -21,10 +21,16 @@ const MONSTER_DATA_URL = "data/monsters.json";
 const STAT_NAMES = ["STR", "VIT", "SOR", "RES", "ATP", "DFP", "MGR", "EVA", "LCK"];
 const PROB_VALUES = [0, 5, 10, 25, 50, 70, 90, 100];
 const TARGET_MODES = {
-  0: "random",
-  1: "lowest HP",
-  2: "random (2)",
-  5: "ally",
+  0: "random alive party member",
+  1: "lowest current HP",
+  2: "random alive party member (mode 2 shares the mode 0 handler)",
+  3: "random alive party member (mode 3 shares the mode 0 handler)",
+  4: "random alive party member (mode 4 shares the mode 0 handler)",
+  5: "another alive ally",
+};
+const CONDITION_NOTES = {
+  8: "Condition 0x08 depends on encounter type 2 and battle flag 37: encounter type 2 suppresses it unless battle flag 37 is set; 0x08 and 0x09 can both be false.",
+  17: "Condition 0x11 checks positive status flags (0x02EFF000) and positive stat buff deltas; an Up Param. flush also triggers it.",
 };
 const ELEMENT_ROWS = [
   { key: "element_attack_mask", label: "Attack" },
@@ -84,13 +90,17 @@ const els = {
   identityCounter: document.getElementById("identityCounter"),
   identityToc: document.getElementById("identityToc"),
   identityHint: document.getElementById("identityHint"),
+  identityPack: document.getElementById("identityPack"),
   statGrid: document.getElementById("statGrid"),
   rewardDropItem: document.getElementById("rewardDropItem"),
   rewardDropRate: document.getElementById("rewardDropRate"),
   rewardStealItem: document.getElementById("rewardStealItem"),
   elementTable: document.getElementById("elementTable"),
+  elementReactions: document.getElementById("elementReactions"),
   skillSlots: document.getElementById("skillSlots"),
   aiTable: document.getElementById("aiTable"),
+  redPowerCard: document.getElementById("redPowerCard"),
+  redPowerList: document.getElementById("redPowerList"),
   viewport: document.getElementById("viewport"),
   canvas: document.getElementById("glCanvas"),
   hudTitle: document.getElementById("hudTitle"),
@@ -662,15 +672,18 @@ function renderRecord(monster) {
 
   renderSkills(monster);
   renderAI(monster);
+  renderRedPower(monster);
+  renderElementReactions(monster);
+  renderPackIndicator(monster);
 }
 
 function skillById(monster) {
   return new Map((monster.skills || []).map((skill) => [skill.slot, skill]));
 }
 
-function describeDamage(skill) {
+function describeDamageRange(skill) {
   const damage = skill.action?.damage;
-  if (!damage) return { label: "—", title: "" };
+  if (!damage) return null;
   const kind = damage.kind;
   const fmt = formatNumber;
   if (kind === "physical" || kind === "magic") {
@@ -700,10 +713,160 @@ function describeDamage(skill) {
       title: damage.note || "",
     };
   }
-  if (kind === "none" || kind === "support" || kind === "dispel") {
-    return { label: "No damage", title: damage.note || kind };
+  return null;
+}
+
+function formatLevelRange(row) {
+  const min = row.min == null ? null : Number(row.min);
+  const max = row.max == null ? null : Number(row.max);
+  if (min == null && max != null) return `<= ${max}`;
+  if (max == null && min != null) return `>= +${min}`;
+  if (min != null && max != null) {
+    const minLabel = min > 0 ? `+${min}` : `${min}`;
+    const maxLabel = max > 0 ? `+${max}` : `${max}`;
+    return `${minLabel}..${maxLabel}`;
   }
-  return { label: "No damage formula", title: damage.note || kind || "" };
+  return "any";
+}
+
+function hitIndexLabel(value, signed) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return String(value);
+  return number > 0 && signed ? `+${number}` : String(number);
+}
+
+function renderHitTableCells(table, startIndex, signed) {
+  if (!Array.isArray(table)) return "";
+  return table.map((pct, index) => {
+    const label = Number(startIndex) + index;
+    return `
+      <span class="hit-cell">
+        <span class="mono">${escapeHtml(hitIndexLabel(label, signed))}</span> → ${escapeHtml(formatPct(pct))}
+      </span>`;
+  }).join("");
+}
+
+function renderHitDetail(action, monsterLevel) {
+  const spec = action.hit_rate_spec;
+  const handler = spec?.handler ?? action.hit_formula_id;
+  const label = action.hit_rate ||
+    (action.hit_rate_pct != null ? formatPct(action.hit_rate_pct) : "");
+  if (!spec) {
+    return label ? `<div class="skill-hit-detail">Hit: ${escapeHtml(label)}</div>` : "";
+  }
+  if (spec.kind === "flat") return "";
+  if (spec.kind === "level_diff") {
+    const rows = Array.isArray(spec.rows) ? spec.rows : [];
+    const cells = rows.map((row) => `
+      <span class="hit-cell">
+        <span class="mono">${escapeHtml(formatLevelRange(row))}</span> → ${escapeHtml(formatPct(row.pct))}
+      </span>`).join("");
+    if (Number(action.hit_formula_id) === 9 || Number(spec.handler) === 9) {
+      return `
+        <div class="hit-block hit-level9">
+          <div class="hit-block-title">Slowdown / Speed Down hit table (formula 9): attacker level − target level</div>
+          <div class="hit-grid">${cells}</div>
+          <div class="hit-note">Monster level ${escapeHtml(String(monsterLevel))} (attacker level). LCK and Lucky Word do not affect this table.</div>
+        </div>`;
+    }
+    return `
+      <div class="hit-block">
+        <div class="hit-block-title">Level-difference hit table (formula ${escapeHtml(String(handler))}): attacker level − target level</div>
+        <div class="hit-grid">${cells}</div>
+      </div>`;
+  }
+  if (spec.kind === "lck_diff" || spec.kind === "special") {
+    const table = Array.isArray(spec.table) ? spec.table : [];
+    const minIndex = Number.isFinite(Number(spec.min_index)) ? Number(spec.min_index) : -4;
+    const cells = renderHitTableCells(table, minIndex, spec.kind === "lck_diff");
+    const title = spec.kind === "lck_diff"
+      ? `LCK difference hit table (formula ${escapeHtml(String(handler))}): index ${escapeHtml(spec.index || "target LCK - attacker LCK + 4")}`
+      : `Special hit formula ${escapeHtml(String(handler))}`;
+    const parts = [`<div class="hit-block-title">${title}</div>`];
+    if (spec.kind === "special" && spec.formula) {
+      parts.push(`<div class="hit-note">${escapeHtml(spec.formula)}</div>`);
+    }
+    if (cells) parts.push(`<div class="hit-grid">${cells}</div>`);
+    if (spec.kind === "special" && spec.index) {
+      parts.push(`<div class="hit-note">Index: ${escapeHtml(spec.index)}</div>`);
+    }
+    if (spec.kind === "special" && spec.exception) {
+      const ids = Array.isArray(spec.exception.monster_ids)
+        ? spec.exception.monster_ids.join(", ")
+        : "";
+      parts.push(`<div class="hit-note">Exception: ${escapeHtml(formatPct(spec.exception.pct))} for target monster ids ${escapeHtml(ids)}.</div>`);
+    }
+    return `<div class="hit-block">${parts.join("")}</div>`;
+  }
+  if (spec.kind === "lck_self") {
+    const table = Array.isArray(spec.table) ? spec.table : [];
+    const minIndex = Number.isFinite(Number(spec.min_index)) ? Number(spec.min_index) : 0;
+    const cells = renderHitTableCells(table, minIndex, false);
+    return `
+      <div class="hit-block">
+        <div class="hit-block-title">Attacker LCK hit table (formula ${escapeHtml(String(handler))}): index ${escapeHtml(spec.index || "attacker LCK")}</div>
+        <div class="hit-grid">${cells}</div>
+      </div>`;
+  }
+  if (spec.kind === "arm") {
+    const detail = [spec.formula, spec.note].filter(Boolean).join(" · ");
+    return detail
+      ? `<div class="skill-hit-detail">Hit formula ${escapeHtml(String(handler))}: ${escapeHtml(detail)}</div>`
+      : "";
+  }
+  if (spec.kind === "eva") {
+    const formula = spec.formula ||
+      (spec.mode ? String(spec.mode).replace(/_/g, " ") : label);
+    return formula
+      ? `<div class="skill-hit-detail">Hit formula ${escapeHtml(String(handler))}: ${escapeHtml(formula)}</div>`
+      : "";
+  }
+  const detail = [spec.formula, spec.note].filter(Boolean).join(" · ");
+  if (detail) {
+    return `<div class="skill-hit-detail">Hit formula ${escapeHtml(String(handler))}: ${escapeHtml(detail)}</div>`;
+  }
+  return label ? `<div class="skill-hit-detail">Hit: ${escapeHtml(label)}</div>` : "";
+}
+
+function statusCategoryInfo(category) {
+  if (category === "ailment") return { cls: "ailment", label: "Ailment" };
+  if (category === "action_flag") return { cls: "action-flag", label: "Action flag" };
+  if (category === "status_flag") return { cls: "status-flag", label: "Status flag" };
+  if (!category) return { cls: "status-other", label: "Status" };
+  return { cls: "status-other", label: String(category) };
+}
+
+function renderStatusBadges(action) {
+  const statuses = Array.isArray(action.statuses) ? action.statuses : [];
+  if (!statuses.length) return "";
+  const badges = statuses.map((status) => {
+    const info = statusCategoryInfo(status.category);
+    const chance = formatPct(status.chance_pct ?? action.status_chance_pct ?? 0);
+    const titleParts = [
+      `${status.name || "Status"}${status.bit ? ` (${status.bit})` : ""}`,
+      info.label,
+      `${chance} per bit`,
+    ];
+    if (status.ps_resist_skill) titleParts.push(`PS resist: ${status.ps_resist_skill}`);
+    if (status.affected_by_ps_rank != null) {
+      titleParts.push(`Affected by PS rank: ${status.affected_by_ps_rank ? "yes" : "no"}`);
+    }
+    if (status.note) titleParts.push(status.note);
+    return `
+      <span class="status-badge ${info.cls}" title="${escapeHtml(titleParts.join(" · "))}">
+        <span class="status-name">${escapeHtml(status.name || "Status")}</span>
+        <span class="status-chance">${escapeHtml(chance)}</span>
+        <span class="status-cat">${escapeHtml(info.label)}</span>
+      </span>`;
+  }).join("");
+  const notes = statuses.filter((status) => status.note).map((status) => `
+    <div class="status-note"><span class="mono">${escapeHtml(status.bit || "")}</span> ${escapeHtml(status.name || "")}: ${escapeHtml(status.note)}</div>
+  `).join("");
+  return `
+    <div class="skill-statuses">
+      <div class="skill-status-badges">${badges}</div>
+      ${notes ? `<div class="skill-status-notes">${notes}</div>` : ""}
+    </div>`;
 }
 
 function renderSkills(monster) {
@@ -722,46 +885,92 @@ function renderSkills(monster) {
       continue;
     }
     const action = skill.action || {};
-    const damage = describeDamage(skill);
+    const effect = action.effect || {};
+    const formulaUnlifted = action.formula_supported === false || effect.supported === false;
+    const range = formulaUnlifted ? null : describeDamageRange(skill);
     const tags = [];
     if (skill.skill_class) tags.push(`<span class="skill-tag">${escapeHtml(skill.skill_class)}</span>`);
     const elements = action.elements || [];
     if (elements.length) {
       tags.push(`<span class="skill-tag">${escapeHtml(elements.join(", "))}</span>`);
     }
-    if (action.hit_rate) {
-      tags.push(`<span class="skill-tag">${escapeHtml(action.hit_rate)}</span>`);
+    const hitLabel = action.hit_rate ||
+      (action.hit_rate_pct != null ? formatPct(action.hit_rate_pct) : "");
+    if (hitLabel) {
+      tags.push(`<span class="skill-tag skill-hit" title="Hit formula ${escapeHtml(String(action.hit_formula_id ?? "—"))}">Hit: ${escapeHtml(hitLabel)}</span>`);
+    }
+    if (action.scope) {
+      tags.push(`<span class="skill-tag skill-scope" title="Scope id ${escapeHtml(String(action.scope_id ?? "—"))}">Scope: ${escapeHtml(action.scope)}</span>`);
     }
     const titleParts = [];
     if (action.summary) titleParts.push(action.summary);
-    if (damage.title) titleParts.push(damage.title);
-    if (action.statuses && action.statuses.length) {
-      titleParts.push(
-        `Statuses: ${action.statuses.map((s) => `${s.name} ${s.chance_pct}%`).join(", ")}`
-      );
-    }
+    if (effect.summary) titleParts.push(effect.summary);
+    if (effect.notes) titleParts.push(effect.notes);
+    if (range?.title) titleParts.push(range.title);
+    if (skill.skill_flags) titleParts.push(`Flags ${skill.skill_flags}`);
     const description = skill.description
       ? `<div class="skill-desc">${escapeHtml(skill.description)}</div>`
       : "";
+    let primaryHtml = "";
+    let effectHtml = "";
+    if (formulaUnlifted) {
+      const slotText = effect.slot || action.formula_id || "—";
+      const note = effect.notes || action.damage?.note || effect.summary ||
+        "Behavior is not inferred.";
+      primaryHtml = `
+        <div class="skill-unlifted">
+          <span class="skill-unlifted-tag">Formula slot unlifted</span>
+          <span class="mono">${escapeHtml(String(slotText))}</span>
+        </div>`;
+      effectHtml = `<div class="skill-effect-note">${escapeHtml(note)}</div>`;
+    } else if (range) {
+      primaryHtml = `<span class="skill-damage" title="${escapeHtml(range.title)}">${escapeHtml(range.label)}</span>`;
+    } else {
+      const summary = effect.summary || action.damage?.note || action.summary || "No effect description.";
+      const summaryTitle = [
+        action.formula_id ? `Formula ${action.formula_id}` : "",
+        action.formula || "",
+      ].filter(Boolean).join(" · ");
+      primaryHtml = `<div class="skill-effect"${summaryTitle ? ` title="${escapeHtml(summaryTitle)}"` : ""}>${escapeHtml(summary)}</div>`;
+      const note = effect.notes || action.damage?.note || "";
+      if (note && note !== summary) {
+        effectHtml = `<div class="skill-effect-note">${escapeHtml(note)}</div>`;
+      }
+    }
+    const hitDetailHtml = renderHitDetail(action, monster.level);
+    const statusHtml = renderStatusBadges(action);
     html += `
       <div class="skill-card" title="${escapeHtml(titleParts.join(" · "))}">
         <div class="skill-head">
           <span class="slot-label">Slot ${slot}</span>
           <span class="skill-name">${escapeHtml(skill.name)}</span>
-          <span class="skill-id mono">#${skill.id}</span>
+          <span class="skill-id mono">#${escapeHtml(String(skill.id))}</span>
         </div>
         <div class="skill-meta">
-          <span class="skill-damage" title="${escapeHtml(damage.title)}">${escapeHtml(damage.label)}</span>
+          ${range ? primaryHtml : ""}
           ${tags.join("")}
         </div>
+        ${range ? "" : primaryHtml}
+        ${effectHtml}
+        ${hitDetailHtml}
+        ${statusHtml}
         ${description}
       </div>`;
   }
   els.skillSlots.innerHTML = html;
 }
 
+function formatTargeting(entry, targetMode) {
+  if (!entry) return TARGET_MODES[targetMode] || `mode ${targetMode}`;
+  return entry.targeting ||
+    entry.target_mode_label ||
+    TARGET_MODES[targetMode] ||
+    `mode ${targetMode}`;
+}
+
 function renderAI(monster) {
-  const rows = monster.ai?.rows || [];
+  const ai = monster.ai || {};
+  const rows = ai.rows || [];
   const rowsByNumber = new Map(rows.map((row) => [row.row, row]));
   const skills = [];
   for (const slot of monster.skill_slots || []) skills[slot.slot] = slot;
@@ -799,32 +1008,222 @@ function renderAI(monster) {
       const probabilityIndex = (byte >> 5) & 7;
       const chance = entry?.chance_pct ?? PROB_VALUES[probabilityIndex];
       const targetMode = entry?.target_mode ?? (byte & 31);
-      const targetLabel = TARGET_MODES[targetMode] || `mode ${targetMode}`;
+      const targetLabel = formatTargeting(entry, targetMode);
+      const targetModeLabel = entry?.target_mode_label ||
+        TARGET_MODES[targetMode] ||
+        `mode ${targetMode}`;
+      const effectiveChance = entry?.effective_chance_pct;
       const titleParts = [];
+      if (entry?.target_mode_label) titleParts.push(entry.target_mode_label);
       if (entry?.targeting) titleParts.push(entry.targeting);
-      if (entry?.effective_chance_pct != null) {
-        titleParts.push(`effective ${formatPct(entry.effective_chance_pct)} after row fallthrough`);
+      if (effectiveChance != null) {
+        titleParts.push(`effective ${formatPct(effectiveChance)} after earlier slot rolls`);
       }
       slotsHtml += `
         <div class="ai-slot" title="${escapeHtml(titleParts.join(" · "))}">
           <span class="ai-skill">S${slot}: ${escapeHtml(skillName)}</span>
           <div class="ai-tags">
-            <span class="ai-prob">${escapeHtml(formatPct(chance))}</span>
-            <span class="ai-target">${escapeHtml(targetLabel)}</span>
+            <span class="ai-prob" title="raw slot chance">${escapeHtml(formatPct(chance))}</span>
+            ${effectiveChance != null ? `<span class="ai-eff" title="effective chance after earlier slot rolls">eff ${escapeHtml(formatPct(effectiveChance))}</span>` : ""}
           </div>
+          <div class="ai-targeting" title="target mode ${escapeHtml(String(targetMode))} · ${escapeHtml(targetModeLabel)}">${escapeHtml(targetLabel)} <span class="mono ai-mode">tm ${escapeHtml(String(targetMode))}</span></div>
         </div>`;
     }
 
+    const actions = Array.isArray(row.actions) ? row.actions : [];
+    const multiSlotActions = actions.filter(
+      (action) => Array.isArray(action.slots) && action.slots.length > 1
+    );
+    let aggregatedHtml = "";
+    if (multiSlotActions.length) {
+      const items = multiSlotActions.map((action) => {
+        const slotLabel = action.slots.map((slot) => `S${slot}`).join(" + ");
+        const targetText = Array.isArray(action.targeting) && action.targeting.length
+          ? action.targeting.join(" / ")
+          : (Array.isArray(action.target_modes)
+            ? action.target_modes.map((mode) => TARGET_MODES[mode] || `mode ${mode}`).join(" / ")
+            : "");
+        const actionName = action.skill ||
+          (action.skill_id != null ? `Skill ${action.skill_id}` : "—");
+        return `
+          <span class="ai-aggregate-item" title="${escapeHtml(targetText)}">
+            <span class="ai-agg-name">${escapeHtml(actionName)}</span>
+            <span class="ai-agg-chance mono">${escapeHtml(formatPct(action.effective_chance_pct))}</span>
+            <span class="ai-agg-slots mono">slots ${escapeHtml(slotLabel)}</span>
+          </span>`;
+      }).join("");
+      aggregatedHtml = `
+        <div class="ai-aggregated">
+          <span class="ai-agg-label">Aggregated effective chance:</span>
+          ${items}
+        </div>`;
+    }
+
+    const condNote = CONDITION_NOTES[Number(row.condition_id)];
+    const condNoteHtml = condNote
+      ? `<div class="ai-cond-note">${escapeHtml(condNote)}</div>`
+      : "";
     html += `
       <div class="${rowClass}">
         <div class="ai-row-head">
           <span class="row-index">Row ${rowNumber}</span>
           <span class="ai-condition"><span class="cond-id mono">${escapeHtml(condHex)}</span>${escapeHtml(row.condition || "")}</span>
+          <span class="ai-row-chances">
+            <span class="ai-commit" title="chance this row queues an action">Commit ${escapeHtml(formatPct(row.commit_chance_pct))}</span>
+            <span class="ai-noaction" title="chance all slot rolls fail">No action ${escapeHtml(formatPct(row.no_action_chance_pct))}</span>
+          </span>
         </div>
         <div class="ai-slots">${slotsHtml}</div>
+        ${aggregatedHtml}
+        ${condNoteHtml}
       </div>`;
   }
+
+  const fallback = ai.fallback || null;
+  if (fallback) {
+    const skillId = fallback.skill_id;
+    const hasSkill = skillId != null && Number(skillId) !== 65535 && Boolean(fallback.skill);
+    const fallbackSkill = hasSkill
+      ? fallback.skill
+      : (skillId != null && Number(skillId) !== 65535
+        ? `Skill ${skillId}`
+        : "— empty slot —");
+    const fallbackSlot = fallback.slot ?? 0;
+    const targetMode = fallback.target_mode ?? 0;
+    const fallbackTarget = fallback.targeting ||
+      TARGET_MODES[targetMode] ||
+      `mode ${targetMode}`;
+    const fallbackNote = skillId == null || Number(skillId) === 65535
+      ? `Skill slot ${fallbackSlot} is empty on this record.`
+      : "";
+    html += `
+      <div class="ai-row ai-fallback">
+        <div class="ai-row-head">
+          <span class="row-index">Fallback</span>
+          <span class="ai-condition"><span class="cond-id mono">${escapeHtml(fallback.trigger || "all 8 rows failed")}</span>slot ${escapeHtml(String(fallbackSlot))}, target mode ${escapeHtml(String(targetMode))}</span>
+        </div>
+        <div class="ai-fallback-line">
+          <span class="ai-fallback-skill">Slot ${escapeHtml(String(fallbackSlot))}: ${escapeHtml(fallbackSkill)}${hasSkill ? ` <span class="mono">#${escapeHtml(String(skillId))}</span>` : ""}</span>
+          <span class="ai-target">${escapeHtml(fallbackTarget)}</span>
+          <span class="ai-target mono">target mode ${escapeHtml(String(targetMode))}</span>
+        </div>
+        ${fallbackNote ? `<div class="ai-cond-note">${escapeHtml(fallbackNote)}</div>` : ""}
+      </div>`;
+  }
+
   els.aiTable.innerHTML = html;
+}
+
+function packRoleLabel(slot) {
+  const value = Number(slot);
+  if (value === 34) return "parent record (slot 34)";
+  if (value === 35) return "part record (slot 35)";
+  if (value === 36) return "part record (slot 36)";
+  return `slot ${slot}`;
+}
+
+function renderPackIndicator(monster) {
+  if (!els.identityPack) return;
+  const group = state.monsters
+    .filter((entry) =>
+      entry.toc_index === monster.toc_index &&
+      [34, 35, 36].includes(Number(entry.slot))
+    )
+    .sort((a, b) =>
+      Number(a.slot) - Number(b.slot) || a.monster_id - b.monster_id
+    );
+  if (group.length < 2) {
+    els.identityPack.innerHTML = "";
+    els.identityPack.classList.add("hidden");
+    return;
+  }
+  const siblings = group.filter((entry) => entry.monster_id !== monster.monster_id);
+  const siblingButtons = siblings.map((entry) => `
+    <button type="button" class="pack-btn" data-pack-monster="${escapeHtml(String(entry.monster_id))}">
+      ${escapeHtml(entry.name)} (#${escapeHtml(String(entry.monster_id))}) · ${escapeHtml(packRoleLabel(entry.slot))}
+    </button>
+  `).join("");
+  els.identityPack.innerHTML = `
+    <div class="pack-title">Multipart pack · TOC index ${escapeHtml(String(monster.toc_index))}</div>
+    <div class="pack-role">Current: ${escapeHtml(packRoleLabel(monster.slot))} · monster #${escapeHtml(String(monster.monster_id))}</div>
+    ${siblingButtons ? `<div class="pack-siblings">${siblingButtons}</div>` : ""}
+  `;
+  els.identityPack.classList.remove("hidden");
+}
+
+function renderRedPower(monster) {
+  const entries = Array.isArray(monster.red_power) ? monster.red_power : [];
+  if (!entries.length) {
+    els.redPowerList.innerHTML = "";
+    els.redPowerCard.classList.add("hidden");
+    return;
+  }
+  els.redPowerCard.classList.remove("hidden");
+  els.redPowerList.innerHTML = entries.map((entry) => {
+    const name = entry.name || (entry.skill_id != null ? `Skill ${entry.skill_id}` : "Red Power");
+    const skillId = entry.skill_id != null ? String(entry.skill_id) : "—";
+    const slot = entry.slot != null ? String(entry.slot) : "—";
+    const description = entry.description || "No description.";
+    return `
+      <div class="red-power-entry">
+        <div class="red-power-head">
+          <span class="red-power-name">${escapeHtml(name)}</span>
+          <span class="red-power-meta mono">skill #${escapeHtml(skillId)}</span>
+          <span class="red-power-meta mono">slot ${escapeHtml(slot)}</span>
+        </div>
+        <div class="red-power-desc">${escapeHtml(description)}</div>
+      </div>`;
+  }).join("");
+}
+
+function decodeElementMask(mask) {
+  let value = 0;
+  if (typeof mask === "number") {
+    value = mask & 0xff;
+  } else {
+    const parsed = Number.parseInt(String(mask ?? "0"), 16);
+    value = Number.isFinite(parsed) ? parsed & 0xff : 0;
+  }
+  const hex = `0x${value.toString(16).padStart(2, "0")}`;
+  const names = ELEMENTS
+    .filter((element) => (value & element.bit) !== 0)
+    .map((element) => element.name);
+  return { value, hex, names };
+}
+
+function renderElementReactions(monster) {
+  const rules = Array.isArray(monster.element_reactions) ? monster.element_reactions : [];
+  if (!rules.length) {
+    els.elementReactions.innerHTML =
+      `<div class="reaction-empty">No reactive elemental rules on this record (bytes +296..+307 are all zero).</div>`;
+    return;
+  }
+  els.elementReactions.innerHTML = rules.map((rule) => {
+    const prev = decodeElementMask(rule.prev_mask);
+    const curr = decodeElementMask(rule.curr_mask);
+    const stat = rule.stat || "—";
+    const pctValue = rule.pct ?? 0;
+    const pctLabel = rule.pct != null ? formatPct(rule.pct) : "—";
+    const prevNames = prev.names.length ? prev.names.join(", ") : "none";
+    const currNames = curr.names.length ? curr.names.join(", ") : "none";
+    const explanation =
+      `After a matching elemental hit history, rule ${rule.rule ?? "—"} adds ` +
+      `base_${stat} * ${pctValue} / 100 to the ${stat} delta.` +
+      (prev.value === 0 ? " prev_mask 0 matches the current element only." : "");
+    const rawTitle = Array.isArray(rule.raw)
+      ? ` · raw [${rule.raw.join(", ")}]`
+      : "";
+    return `
+      <div class="reaction-entry" title="${escapeHtml(`record rule ${rule.rule ?? "—"}${rawTitle}`)}">
+        <div class="reaction-head">
+          <span class="reaction-rule mono">Rule ${escapeHtml(String(rule.rule ?? "—"))}</span>
+          <span class="reaction-mask">prev <span class="mono">${escapeHtml(prev.hex)}</span> · ${escapeHtml(prevNames)}</span>
+          <span class="reaction-mask">curr <span class="mono">${escapeHtml(curr.hex)}</span> · ${escapeHtml(currNames)}</span>
+          <span class="reaction-stat">${escapeHtml(stat)} <strong>${escapeHtml(pctLabel)}</strong></span>
+        </div>
+        <div class="reaction-desc">${escapeHtml(explanation)}</div>
+      </div>`;
+  }).join("");
 }
 
 function renderToolbar(monster) {
@@ -1016,6 +1415,11 @@ els.monsterList.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-monster]");
   if (!button) return;
   selectMonster(Number(button.dataset.monster));
+});
+els.identityPack.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-pack-monster]");
+  if (!button) return;
+  selectMonster(Number(button.dataset.packMonster));
 });
 
 window.addEventListener("keydown", (e) => {
