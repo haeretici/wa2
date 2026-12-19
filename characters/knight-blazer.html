@@ -20,7 +20,7 @@
         <div class="kb-side-card">
           <span class="section-label">Form</span>
           <p><strong>Knight Blazer</strong> — class <span class="mono">KnightBlazer</span> (class id 10).</p>
-          <p class="kb-side-muted">Access is Ashley's Gun Warrior Force ability (Lv 4) and requires 100.0 FP to use.</p>
+          <p class="kb-side-muted">Access is Ashley's Gun Warrior Force ability (Lv 4) and requires 100 FP to use.</p>
         </div>
 
         <div class="kb-side-card">
@@ -168,12 +168,12 @@
             <article class="card wide-card">
               <h3>Knight Blazer form notes</h3>
               <ul class="kb-notes">
-                <li><strong>Access:</strong> level 4 Gun Warrior Force ability (skill 135), 100.0 FP spent to transform. The form replaces Ashley's normal skill list with Hot Fencer, Banisher, Gun Blaze, Last Burst and Mad Lucied.</li>
+                <li><strong>Access:</strong> level 4 Gun Warrior Force ability (skill 135), 100 FP spent to transform. The form replaces Ashley's normal skill list with Hot Fencer, Banisher, Gun Blaze, Last Burst and Mad Lucied.</li>
                 <li><strong>Form stats:</strong> modelled as Ashley's equipped stats plus <code>floor(base × 0.80)</code> for STR, VIT, SOR, RES, ATP, DFP, MGR and EVA (the form-switch path is outside the lifted battle code; adjust the editable bonus table if you need a different target value).</li>
-                <li><strong>Hot Fencer / Mad Lucied:</strong> Hot Fencer is physical formula <code>0x1E</code>, power 4 (s1 40), 4.0 FP required; skills 126/128 are animation variants. Mad Lucied (skill 80) is the Werewolf Den upgrade: power 6 (s1 60), 4.0 FP required.</li>
-                <li><strong>Gun Blaze:</strong> physical formula <code>0x1E</code>, power 8 (s1 80), Fire element, 25.0 FP required, flat 100% hit check.</li>
-                <li><strong>Banisher:</strong> formula <code>0x65</code> magic damage (SOR vs MGR), power 20 (s1 200), all targets, 50.0 FP required, no variance (subtype 1); skills 127/130 are animation variants.</li>
-                <li><strong>Last Burst:</strong> formula <code>0x66</code> magic damage (SOR vs MGR), power 30 (s1 300), 99.0 FP required, no variance; sets user HP to 1, zeroes FP and sets battle flag 68, and reverts Ashley to normal form. Its description says Single but the action row scope is all targets (AoE).</li>
+                <li><strong>Hot Fencer / Mad Lucied:</strong> Hot Fencer is physical formula <code>0x1E</code>, power 4 (s1 40), 4 FP required; skills 126/128 are animation variants. Mad Lucied (skill 80) is the Werewolf Den upgrade: power 6 (s1 60), 4 FP required.</li>
+                <li><strong>Gun Blaze:</strong> physical formula <code>0x1E</code>, power 8 (s1 80), Fire element, 25 FP required, flat 100% hit check.</li>
+                <li><strong>Banisher:</strong> formula <code>0x65</code> magic damage (SOR vs MGR), power 20 (s1 200), all targets, 50 FP required, no variance (subtype 1); skills 127/130 are animation variants.</li>
+                <li><strong>Last Burst:</strong> formula <code>0x66</code> magic damage (SOR vs MGR), power 30 (s1 300), 99 FP required, no variance; sets user HP to 1, zeroes FP and sets battle flag 68, and reverts Ashley to normal form. Its description says Single but the action row scope is all targets (AoE).</li>
                 <li><strong>FP:</strong> skill cards show the FP required to use each skill (ordinary skills check the threshold but do not spend FP). Force abilities spend 25/50/75/100 FP by Force level.</li>
               </ul>
             </article>

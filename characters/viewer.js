@@ -229,7 +229,8 @@ function formatSigned(value) {
 }
 
 function formatFp(tenths) {
-  return (toInt(tenths, 0) / 10).toFixed(1);
+  const value = toInt(tenths, 0);
+  return value % 10 === 0 ? String(value / 10) : (value / 10).toFixed(1);
 }
 
 function itemOptionLabel(item) {
@@ -1226,10 +1227,10 @@ function scopeLabel(scopeId) {
   return {
     0: "single ally (target mode)",
     1: "single opposing target",
-    2: "all in target group",
-    3: "all targets (AoE)",
+    2: "target group (same monster type)",
+    3: "target group (same monster type)",
     4: "all allies (incl. self)",
-    5: "all targets (AoE)",
+    5: "all enemies",
     6: "self",
     7: "all allies except self",
     14: "all actors",

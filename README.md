@@ -291,8 +291,10 @@ Every skill card shows the engine class, elements, scope, current hit chance,
 formula slot, computed damage/heal range, substituted formula lines and any
 retail quirk. Physical/magic variance (`1.00×–1.10×+1`) applies only to action
 subtype 0; heals skip variance; Defend halves s1 before defense for subtype 0.
-Formula slots that are not lifted are marked and never inferred. Every skill
-card also shows the **FP required** from the skill record (`+4`, tenths of FP):
+Formula slots that are not lifted are marked and never inferred. Target tags
+keep the retail split: **Group** hits every monster of the same type in the
+selected enemy group, while **All** hits every enemy group. Every skill card
+also shows the **FP required** from the skill record (`+4`, tenths of FP):
 ordinary skills require that threshold but do not spend it; Force abilities
 show their Force-level cost (25/50/75/100 FP, spent). Lilka's Crest E flag
 halves the required FP shown on her Crest Sorcery cards, while Crest S adds
@@ -336,7 +338,7 @@ on either page updates the same build.
 | Profile & equipment | Select any saved Ashley profile, edit level and the five equip slots, and edit per-stat bonuses; changes save into the shared profile. |
 | Stats & caps | Shows base, item Δ, equipped, the Knight Blazer form bonus (`floor(base × 80 / 100)` to STR, VIT, SOR, RES, ATP, DFP, MGR and EVA; HP and LCK unchanged), editable bonus, and capped final value. |
 | Target & affinity | Shared monster picker/filter with auto-filled DFP, MGR, monster id and per-element affinity, manual overrides and target Defend. Target EVA/level are not used because all form skills use flat 100% hit checks. |
-| Form skills | Compact damage table plus full formula cards for Hot Fencer (`126`/`128`, formula `0x1E`, power 4, 4.0 FP), Mad Lucied (`80`, `0x1E`, power 6, 4.0 FP), Gun Blaze (`129`, `0x1E`, Fire, power 8, 25.0 FP), Banisher (`127`/`130`, formula `0x65`, power 20, all targets, 50.0 FP, subtype 1) and Last Burst (`131`, formula `0x66`, power 30, 99.0 FP, sets user HP to 1 and FP to 0). Each card shows the required FP threshold, hit, range and formula lines against the current target. |
+| Form skills | Compact damage table plus full formula cards for Hot Fencer (`126`/`128`, formula `0x1E`, power 4, 4 FP), Mad Lucied (`80`, `0x1E`, power 6, 4 FP), Gun Blaze (`129`, `0x1E`, Fire, power 8, 25 FP), Banisher (`127`/`130`, formula `0x65`, power 20, all targets, 50 FP, subtype 1) and Last Burst (`131`, formula `0x66`, power 30, 99 FP, sets user HP to 1 and FP to 0). Each card shows the required FP threshold, hit, range and formula lines against the current target. |
 
 ## Patches app (`patches/`)
 
