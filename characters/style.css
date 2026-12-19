@@ -418,6 +418,18 @@ input:focus {
   color: var(--text-main);
 }
 
+.kb-only {
+  display: none;
+}
+
+#app.kb-active .kb-only {
+  display: inline;
+}
+
+#app.kb-active .normal-only {
+  display: none;
+}
+
 .profile-row {
   display: flex;
   align-items: flex-end;
@@ -490,6 +502,64 @@ input:focus {
 
 .saved-status.error {
   color: var(--danger);
+}
+
+/* Knight Blazer transformation toggle */
+.transform-row {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-field);
+  padding: 9px;
+}
+
+#app.kb-active .transform-row {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.transform-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.transform-state {
+  margin: 3px 0 0;
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.transform-btn {
+  background: var(--bg-card);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.transform-btn:hover {
+  background: var(--bg-hover);
+}
+
+#app.kb-active .transform-btn {
+  background: var(--accent);
+  color: var(--bg-root);
+}
+
+#app.kb-active .transform-btn:hover {
+  background: var(--accent-strong, #8bbcff);
+}
+
+.transform-row .record-hint {
+  margin-top: 7px;
 }
 
 /* Equipment */
@@ -706,28 +776,6 @@ input:focus {
   color: var(--gold);
 }
 
-.kb-link-row {
-  margin-top: 10px;
-}
-
-.kb-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 9px;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.kb-link:hover {
-  background: var(--bg-hover);
-}
-
 .skill-tag.fp-tag {
   border-color: rgba(255, 209, 102, 0.55);
   color: var(--gold);
@@ -738,71 +786,8 @@ input:focus {
   color: var(--encounter);
 }
 
-/* Knight Blazer page */
-.kb-side-content {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.kb-side-card {
-  background: var(--bg-field);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 9px;
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--text-dim);
-}
-
-.kb-side-card p {
-  margin: 4px 0 0;
-}
-
-.kb-side-card strong {
-  color: var(--text-main);
-}
-
-.kb-side-muted {
-  color: var(--text-dim);
-  font-size: 10px;
-}
-
-.kb-side-content .kb-link {
-  align-self: flex-start;
-}
-
-.kb-edit-link {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.kb-target-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.kb-equip-summary {
-  margin-top: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.kb-damage-table {
-  margin-bottom: 12px;
-}
-
-.kb-damage-table td:first-child {
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.kb-notes {
+/* Knight Blazer form notes */
+.form-notes {
   margin: 0;
   padding-left: 18px;
   color: var(--text-dim);
@@ -810,19 +795,12 @@ input:focus {
   line-height: 1.6;
 }
 
-.kb-notes li {
+.form-notes li {
   margin-bottom: 5px;
 }
 
-.kb-notes strong {
+.form-notes strong {
   color: var(--text-main);
-}
-
-.kb-variant-note {
-  margin-top: 4px;
-  color: var(--text-dim);
-  font-size: 10px;
-  line-height: 1.45;
 }
 
 /* Stats */
@@ -1204,6 +1182,13 @@ input:focus {
   color: var(--text-muted);
   font-size: 10px;
   line-height: 1.4;
+  padding-left: 45px;
+}
+
+.skill-note {
+  color: var(--text-dim);
+  font-size: 10px;
+  line-height: 1.45;
   padding-left: 45px;
 }
 

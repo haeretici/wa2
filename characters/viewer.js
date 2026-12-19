@@ -47,6 +47,7 @@ import {
 } from "./rules.js";
 
 const FPS = 30;
+const KNIGHT_BLAZER_MODEL_TOC = 334;
 const STATIC_MANIFEST = "../assets/wa2/manifest.json";
 const DATA_URL = "data/characters.json";
 const MONSTER_DATA_URL = "../album/data/monsters.json";
@@ -90,6 +91,7 @@ const state = {
   selectedByChar: {},
   target: { ...DEFAULT_TARGET, monsterAffinity: { ...DEFAULT_TARGET.monsterAffinity } },
   baseAttackCharges: 0,
+  knightBlazer: false,
   filtered: [],
   modelByToc: new Map(),
   manifest: null,
@@ -129,13 +131,19 @@ const els = {
   profileSaved: document.getElementById("profileSaved"),
   identityName: document.getElementById("identityName"),
   identityId: document.getElementById("identityId"),
+  identityClassLabel: document.getElementById("identityClassLabel"),
   identityClass: document.getElementById("identityClass"),
+  identityWeaponLabel: document.getElementById("identityWeaponLabel"),
   identityWeapon: document.getElementById("identityWeapon"),
+  identityPoolLabel: document.getElementById("identityPoolLabel"),
   identityPool: document.getElementById("identityPool"),
   identityToc: document.getElementById("identityToc"),
   identityHp: document.getElementById("identityHp"),
   identityHint: document.getElementById("identityHint"),
-  knightBlazerLinkRow: document.getElementById("knightBlazerLinkRow"),
+  knightBlazerToggleRow: document.getElementById("knightBlazerToggleRow"),
+  knightBlazerToggle: document.getElementById("knightBlazerToggle"),
+  knightBlazerState: document.getElementById("knightBlazerState"),
+  knightBlazerHint: document.getElementById("knightBlazerHint"),
   equipGrid: document.getElementById("equipGrid"),
   equipTraits: document.getElementById("equipTraits"),
   armSection: document.getElementById("armSection"),
@@ -160,10 +168,13 @@ const els = {
   targetGella: document.getElementById("targetGella"),
   targetAffinity: document.getElementById("targetAffinity"),
   targetDefend: document.getElementById("targetDefend"),
+  baseAttackCard: document.getElementById("baseAttackCard"),
   baseAttackCharges: document.getElementById("baseAttackCharges"),
   baseAttackResult: document.getElementById("baseAttackResult"),
   profileComparison: document.getElementById("profileComparison"),
+  skillsTitle: document.getElementById("skillsTitle"),
   skillList: document.getElementById("skillList"),
+  knightBlazerNotesCard: document.getElementById("knightBlazerNotesCard"),
   forceList: document.getElementById("forceList"),
   personalSkillsList: document.getElementById("personalSkillsList"),
   statusReference: document.getElementById("statusReference"),
@@ -358,6 +369,45 @@ function currentProfile() {
   return state.profiles.get(state.currentProfileId) || null;
 }
 
+function knightBlazerRecord() {
+  return state.data?.knight_blazer || null;
+}
+
+function isKnightBlazerFor(charId) {
+  return charId === 0 && Boolean(state.knightBlazer) && Boolean(knightBlazerRecord()?.skills?.length);
+}
+
+function isKnightBlazerActive() {
+  return isKnightBlazerFor(state.selectedCharId);
+}
+
+function activeSkillsFor(char) {
+  if (char && isKnightBlazerFor(char.id)) return knightBlazerRecord().skills || [];
+  return char?.skills || [];
+}
+
+function knightBlazerAccessText(char) {
+  const kb = knightBlazerRecord();
+  if (!kb) return "";
+  const access = char?.force_skills?.find((skill) => skill.id === kb.access_force_skill_id) || null;
+  const name = access?.name || "Access";
+  const level = access?.force_level ?? "—";
+  return `${name} (Force Lv ${level}, ${formatFp(kb.access_fp_tenths)} FP spent)`;
+}
+
+function modelTocForCharacter(char) {
+  if (char && isKnightBlazerFor(char.id)) {
+    return toInt(knightBlazerRecord()?.model_toc_index, KNIGHT_BLAZER_MODEL_TOC);
+  }
+  return char?.toc_index ?? null;
+}
+
+function characterHudTitle(char) {
+  return isKnightBlazerFor(char.id)
+    ? `${char.name} — Knight Blazer (#${char.id})`
+    : `${char.name} (#${char.id})`;
+}
+
 function profilesForChar(charId) {
   return [...state.profiles.values()]
     .filter((p) => p.charId === charId)
@@ -372,7 +422,7 @@ function getStats() {
   const char = currentCharacter();
   const profile = currentProfile();
   if (!char || !profile) return null;
-  return computeStats(char, profile, state.itemsById);
+  return computeStats(char, profile, state.itemsById, { knightBlazer: isKnightBlazerActive() });
 }
 
 function scheduleProfileSave() {
@@ -404,6 +454,7 @@ function scheduleMetaSave() {
       selectedByChar: state.selectedByChar,
       target: state.target,
       baseAttackCharges: state.baseAttackCharges,
+      knightBlazer: state.knightBlazer,
     });
   }, 120);
 }
@@ -653,18 +704,19 @@ function showNoModel(character) {
   els.animList.innerHTML = "";
   updateTimelineUI();
   els.loadingBanner.classList.add("hidden");
-  els.hudTitle.textContent = `${character.name} (#${character.id})`;
-  els.hudStats.textContent = `No matching character model for TOC #${character.toc_index}.`;
+  els.hudTitle.textContent = characterHudTitle(character);
+  els.hudStats.textContent = `No matching character model for TOC #${modelTocForCharacter(character)}.`;
 }
 
 async function loadModelForCharacter(character) {
   if (!character) return;
   if (!state.manifest) {
-    els.hudTitle.textContent = `${character.name} (#${character.id})`;
+    els.hudTitle.textContent = characterHudTitle(character);
     els.hudStats.textContent = "Waiting for the model source…";
     return;
   }
-  const meta = state.modelByToc.get(character.toc_index) || null;
+  const modelToc = modelTocForCharacter(character);
+  const meta = state.modelByToc.get(modelToc) || null;
   if (!meta) {
     showNoModel(character);
     return;
@@ -720,7 +772,7 @@ async function loadModelForCharacter(character) {
       state.cameraFramed = true;
     }
 
-    els.hudTitle.textContent = `${character.name} (#${character.id})`;
+    els.hudTitle.textContent = characterHudTitle(character);
     const kb = ((meta.size_bytes || 0) / 1024).toFixed(1);
     const extraParts = [`model ${meta.label}`];
     if (meta.alias_names && meta.alias_names.length) {
@@ -809,15 +861,22 @@ function renderCharacterList() {
   if (!state.data) return;
   const query = "";
   state.filtered = state.characters;
-  els.characterList.innerHTML = state.characters.map((c) => `
+  els.characterList.innerHTML = state.characters.map((c) => {
+    const transformed = isKnightBlazerFor(c.id);
+    const kb = knightBlazerRecord();
+    const meta = transformed
+      ? `${kb?.name || "Knight Blazer"} · ${kb?.skills?.length || 0} form skills`
+      : `${c.class_name} · ${c.skills.length} skills · ${c.force_skills?.length || 0} Force`;
+    return `
     <button type="button" class="character-item${c.id === state.selectedCharId ? " active" : ""}" data-character="${c.id}">
       <div class="row">
         <span class="name">${escapeHtml(c.name)}</span>
         <span class="mono">#${c.id}</span>
       </div>
-      <div class="meta">${escapeHtml(c.class_name)} · ${c.skills.length} skills · ${c.force_skills?.length || 0} Force</div>
+      <div class="meta">${escapeHtml(meta)}</div>
     </button>
-  `).join("");
+  `;
+  }).join("");
   els.characterCount.textContent = `${state.characters.length} playable characters · ${state.profiles.size} saved profiles`;
   els.storageNote.textContent = isMemoryOnly()
     ? "IndexedDB unavailable; profiles are kept in memory only."
@@ -844,34 +903,83 @@ function renderToolbarAndIdentity() {
   const profile = currentProfile();
   const stats = getStats();
   if (!char || !profile || !stats) return;
-  els.characterTitle.textContent = char.name;
-  els.characterSubtitle.textContent =
-    `${char.class_name} · ${char.weapon_category} · Lv ${profile.level} · ${char.skills.length} skills`;
-  els.toolbarMeta.textContent = `${char.skills.length} skills · ${profilesForChar(char.id).length} profiles`;
+  const transformed = isKnightBlazerFor(char.id);
+  const kb = knightBlazerRecord();
+  const skills = activeSkillsFor(char);
+  const profileCount = profilesForChar(char.id).length;
+  document.getElementById("app")?.classList.toggle("kb-active", transformed);
 
+  els.characterTitle.textContent = transformed ? `${char.name} — Knight Blazer` : char.name;
+  els.characterSubtitle.textContent = transformed
+    ? `${kb.name} · Lv ${profile.level} · ${skills.length} form skills`
+    : `${char.class_name} · ${char.weapon_category} · Lv ${profile.level} · ${skills.length} skills`;
+  els.toolbarMeta.textContent = transformed
+    ? `${skills.length} form skills · ${profileCount} profiles`
+    : `${skills.length} skills · ${profileCount} profiles`;
+
+  const modelToc = modelTocForCharacter(char);
   els.identityName.textContent = char.name;
   els.identityId.textContent = String(char.id);
-  els.identityClass.textContent = char.class_name;
-  els.identityWeapon.textContent = char.weapon_category;
-  els.identityPool.textContent = `${char.skill_pool.start}..${char.skill_pool.start + char.skill_pool.count - 1} (${char.skill_pool.count} × stride ${char.skill_pool.stride})`;
-  els.identityToc.textContent = String(char.toc_index);
-  els.identityHp.textContent = `${formatNumber(stats.maxHp)} HP (no Up HP)`;
-  const model = state.modelByToc.get(char.toc_index) || null;
+  els.identityToc.textContent = modelToc == null ? "" : String(modelToc);
+  if (transformed) {
+    els.identityClassLabel.textContent = "Class";
+    els.identityClass.textContent = `${kb.class_name} (class ${kb.class_id})`;
+    els.identityWeaponLabel.textContent = "Form access";
+    els.identityWeapon.textContent = knightBlazerAccessText(char);
+    els.identityPoolLabel.textContent = "Form skills";
+    els.identityPool.textContent = kb.skills.map((skill) => skill.name || `Skill ${skill.id}`).join(", ");
+    els.identityHp.textContent = `${formatNumber(stats.maxHp)} HP (unchanged)`;
+  } else {
+    els.identityClassLabel.textContent = "Class";
+    els.identityClass.textContent = char.class_name;
+    els.identityWeaponLabel.textContent = "Weapon category";
+    els.identityWeapon.textContent = char.weapon_category;
+    els.identityPoolLabel.textContent = "Skill pool";
+    els.identityPool.textContent = `${char.skill_pool.start}..${char.skill_pool.start + char.skill_pool.count - 1} (${char.skill_pool.count} × stride ${char.skill_pool.stride})`;
+    els.identityHp.textContent = `${formatNumber(stats.maxHp)} HP (no Up HP)`;
+  }
+  const model = state.modelByToc.get(modelToc) || null;
   const modelText = model
     ? `Model ${model.id} (${model.label}).`
     : state.manifest
-      ? `No matching character model for TOC index ${char.toc_index}.`
+      ? `No matching character model for TOC index ${modelToc}.`
       : "Model source not loaded yet.";
-  els.identityHint.textContent =
-    `Skill pool range ${char.skill_pool.start}..${char.skill_pool.start + char.skill_pool.count - 1}, stride ${char.skill_pool.stride}. ` +
-    `Base LCK defaults to 2 (level-up luck shifts are random; use the LCK bonus to inspect other tiers). ${modelText}`;
-  if (els.knightBlazerLinkRow) {
-    els.knightBlazerLinkRow.classList.toggle("hidden", char.id !== 0);
+  if (transformed) {
+    els.identityHint.textContent =
+      `Knight Blazer form adds floor(base × ${kb.base_stat_bonus_pct} / 100) to ${kb.bonus_stats.join(", ")}; HP and LCK are unchanged. ` +
+      `Form access is ${knightBlazerAccessText(char)}; Last Burst reverts him to normal form. ${modelText}`;
+  } else {
+    els.identityHint.textContent =
+      `Skill pool range ${char.skill_pool.start}..${char.skill_pool.start + char.skill_pool.count - 1}, stride ${char.skill_pool.stride}. ` +
+      `Base LCK defaults to 2 (level-up luck shifts are random; use the LCK bonus to inspect other tiers). ${modelText}`;
   }
+
+  if (els.knightBlazerToggleRow) {
+    const isAshley = char.id === 0;
+    const hasForm = Boolean(kb?.skills?.length);
+    els.knightBlazerToggleRow.classList.toggle("hidden", !isAshley || !hasForm);
+    if (hasForm) {
+      if (els.knightBlazerToggle) {
+        els.knightBlazerToggle.setAttribute("aria-pressed", transformed ? "true" : "false");
+        els.knightBlazerToggle.textContent = transformed ? "Revert to Ashley" : "Transform into Knight Blazer";
+      }
+      if (els.knightBlazerState) {
+        els.knightBlazerState.textContent = transformed ? "Knight Blazer form active" : `${char.class_name} (normal form)`;
+      }
+      if (els.knightBlazerHint) {
+        els.knightBlazerHint.textContent = transformed
+          ? `Knight Blazer form active: floor(base × ${kb.base_stat_bonus_pct} / 100) added to ${kb.bonus_stats.join(", ")} (HP and LCK unchanged), the skill list is replaced by ${kb.skills.length} form skills, and the model switches to character_0334. Last Burst reverts Ashley to normal form.`
+          : `Form access: ${knightBlazerAccessText(char)}. Transforming switches this profile view to Knight Blazer: +${kb.base_stat_bonus_pct}% of level base stats, the form skill list and the character_0334 model.`;
+      }
+    }
+  }
+  if (els.skillsTitle) els.skillsTitle.textContent = transformed ? "Knight Blazer skills" : "Character skills";
+  if (els.baseAttackCard) els.baseAttackCard.classList.toggle("hidden", transformed);
+  if (els.knightBlazerNotesCard) els.knightBlazerNotesCard.classList.toggle("hidden", !transformed);
 }
 
 function statsForProfile(char, profile) {
-  return computeStats(char, profile, state.itemsById);
+  return computeStats(char, profile, state.itemsById, { knightBlazer: isKnightBlazerFor(char.id) });
 }
 
 function renderEquipment(char, profile, stats) {
@@ -1001,6 +1109,8 @@ function renderArmSection(char, profile) {
 }
 
 function renderStatsTable(char, profile, stats) {
+  const transformed = Boolean(stats.knightBlazer) && isKnightBlazerFor(char.id);
+  const bonusPct = knightBlazerRecord()?.base_stat_bonus_pct ?? 80;
   const rows = STAT_NAMES.map((stat) => {
     const cap = FINAL_CAPS[stat];
     const equipCap = EQUIP_CAPS[stat];
@@ -1008,6 +1118,10 @@ function renderStatsTable(char, profile, stats) {
     const deltaClass = delta > 0 ? "delta-pos" : delta < 0 ? "delta-neg" : "";
     const finalRaw = stats.rawFinal[stat];
     const final = stats.final[stat];
+    const formBonus = stats.formBonus?.[stat] ?? 0;
+    const formCell = transformed
+      ? `<td class="mono form-bonus${formBonus > 0 ? " delta-pos" : ""}" data-form-bonus="${stat}" title="floor(level base ${stats.base[stat]} × ${bonusPct} / 100)">${stat === "LCK" ? "—" : formatSigned(formBonus)}</td>`
+      : "";
     const capNote = stats.capped[stat]
       ? `<span class="cap-detail" data-capnote="${stat}">capped from ${formatNumber(finalRaw)}</span>`
       : `<span class="cap-detail" data-capnote="${stat}"></span>`;
@@ -1018,6 +1132,7 @@ function renderStatsTable(char, profile, stats) {
         <td class="base-val mono">${formatNumber(stats.base[stat])}</td>
         <td class="mono ${deltaClass}">${formatSigned(delta)}</td>
         <td class="equip-val mono" data-equip="${stat}" title="base + item delta = ${stats.base[stat]} + ${delta}; clamped to 0..${equipCap}">${formatNumber(stats.equipped[stat])}</td>
+        ${formCell}
         <td><input type="number" step="1" data-bonus-stat="${stat}" value="${stats.bonus[stat]}" aria-label="${stat} custom bonus" /></td>
         <td><span class="final-val${stats.capped[stat] ? " capped" : ""}" data-final="${stat}">${formatNumber(final)}</span>${capNote}</td>
       </tr>`;
@@ -1030,6 +1145,7 @@ function renderStatsTable(char, profile, stats) {
           <th>Base (level)</th>
           <th>Item Δ</th>
           <th>Equipped</th>
+          ${transformed ? `<th>Knight Blazer +${bonusPct}% base</th>` : ""}
           <th>Bonus (editable)</th>
           <th>Final (capped)</th>
         </tr>
@@ -1135,7 +1251,7 @@ function renderBaseAttack() {
   if (!els.baseAttackResult) return;
   const char = currentCharacter();
   const profile = currentProfile();
-  if (!char || !profile) {
+  if (!char || !profile || isKnightBlazerFor(char.id)) {
     els.baseAttackResult.innerHTML = "";
     return;
   }
@@ -1451,6 +1567,9 @@ function renderSkillCard(skill, char, profile, stats, target, data, { force = fa
     tags.push(`<span class="skill-tag hit current-hit" title="Hit formula ${hit.handler} · ${escapeHtml(action.hit_rate || "")}">${escapeHtml(hitLabel)}</span>`);
   }
   if (action.formula_id) tags.push(`<span class="skill-tag mono">Formula ${escapeHtml(action.formula_id)}</span>`);
+  if (Array.isArray(skill.skill_ids) && skill.skill_ids.length > 1) {
+    tags.push(`<span class="skill-tag mono">Skills ${escapeHtml(skill.skill_ids.join("/"))}</span>`);
+  }
 
   let primaryHtml = "";
   const primary = result.primary || { kind: "none" };
@@ -1493,6 +1612,10 @@ function renderSkillCard(skill, char, profile, stats, target, data, { force = fa
   const description = skill.description
     ? `<div class="skill-desc">${escapeHtml(skill.description)}</div>`
     : "";
+  const extraNoteText = [skill.variant_note, skill.note].filter(Boolean).join(" ");
+  const extraNoteHtml = extraNoteText
+    ? `<div class="skill-note">${escapeHtml(extraNoteText)}</div>`
+    : "";
   const metaLine = `<div class="skill-meta">${tags.join("")}</div>`;
 
   return `
@@ -1509,12 +1632,13 @@ function renderSkillCard(skill, char, profile, stats, target, data, { force = fa
       ${hitDetail.html}
       ${statusHtml}
       ${description}
+      ${extraNoteHtml}
     </div>`;
 }
 
 function renderSkills(char, profile, stats) {
   const target = state.target;
-  els.skillList.innerHTML = char.skills
+  els.skillList.innerHTML = activeSkillsFor(char)
     .map((skill) => renderSkillCard(skill, char, profile, stats, target, state.data))
     .join("");
 }
@@ -1581,30 +1705,33 @@ function renderProfileComparison(char) {
       </tr>`;
   }).join("");
 
+  const transformed = isKnightBlazerFor(char.id);
   const profileStats = profiles.map((profile) => statsForProfile(char, profile));
   const skillRows = [];
   const charge = clamp(toInt(state.baseAttackCharges, 0), 0, 255);
-  const baseTexts = profiles.map((profile, idx) => {
-    const baseSkill = baseAttackSkillForProfile(charge, profile);
-    return comparisonCellText(
-      computeSkill(baseSkill, char, profile, profileStats[idx], state.target, state.data, { charge })
-    );
-  });
-  if (baseTexts.some(Boolean)) {
-    const baseSkill = createBaseAttackSkill(charge);
-    const baseCells = baseTexts.map((text, idx) => {
-      const profile = profiles[idx];
-      return text
-        ? `<td class="${profile.id === state.currentProfileId ? "current-col" : ""}"><span class="range-val">${escapeHtml(text.main)}</span>${text.sub ? `<span class="sub-val">${escapeHtml(text.sub)}</span>` : ""}</td>`
-        : `<td class="${profile.id === state.currentProfileId ? "current-col" : ""}"><span class="sub-val">—</span></td>`;
+  if (!transformed) {
+    const baseTexts = profiles.map((profile, idx) => {
+      const baseSkill = baseAttackSkillForProfile(charge, profile);
+      return comparisonCellText(
+        computeSkill(baseSkill, char, profile, profileStats[idx], state.target, state.data, { charge })
+      );
     });
-    skillRows.push(`
-      <tr>
-        <td class="skill-col">${escapeHtml(baseSkill.name)} <span class="mono">#${baseSkill.id}</span>${charge > 0 ? ` <span class="sub-val">charge ×${charge}</span>` : ""}</td>
-        ${baseCells.join("")}
-      </tr>`);
+    if (baseTexts.some(Boolean)) {
+      const baseSkill = createBaseAttackSkill(charge);
+      const baseCells = baseTexts.map((text, idx) => {
+        const profile = profiles[idx];
+        return text
+          ? `<td class="${profile.id === state.currentProfileId ? "current-col" : ""}"><span class="range-val">${escapeHtml(text.main)}</span>${text.sub ? `<span class="sub-val">${escapeHtml(text.sub)}</span>` : ""}</td>`
+          : `<td class="${profile.id === state.currentProfileId ? "current-col" : ""}"><span class="sub-val">—</span></td>`;
+      });
+      skillRows.push(`
+        <tr>
+          <td class="skill-col">${escapeHtml(baseSkill.name)} <span class="mono">#${baseSkill.id}</span>${charge > 0 ? ` <span class="sub-val">charge ×${charge}</span>` : ""}</td>
+          ${baseCells.join("")}
+        </tr>`);
+    }
   }
-  for (const skill of char.skills) {
+  for (const skill of activeSkillsFor(char)) {
     const texts = profiles.map((profile, idx) =>
       comparisonCellText(computeSkill(skill, char, profile, profileStats[idx], state.target, state.data))
     );
@@ -1615,9 +1742,12 @@ function renderProfileComparison(char) {
         ? `<td class="${profile.id === state.currentProfileId ? "current-col" : ""}"><span class="range-val">${escapeHtml(text.main)}</span>${text.sub ? `<span class="sub-val">${escapeHtml(text.sub)}</span>` : ""}</td>`
         : `<td class="${profile.id === state.currentProfileId ? "current-col" : ""}"><span class="sub-val">—</span></td>`;
     });
+    const idLabel = Array.isArray(skill.skill_ids) && skill.skill_ids.length > 1
+      ? skill.skill_ids.join("/")
+      : String(skill.id);
     skillRows.push(`
       <tr>
-        <td class="skill-col">${escapeHtml(skill.name || `Skill ${skill.id}`)} <span class="mono">#${skill.id}</span><span class="sub-val">Requires ${escapeHtml(formatFp(skill.fp_cost_tenths))} FP</span></td>
+        <td class="skill-col">${escapeHtml(skill.name || `Skill ${skill.id}`)} <span class="mono">#${escapeHtml(idLabel)}</span><span class="sub-val">Requires ${escapeHtml(formatFp(skill.fp_cost_tenths))} FP</span></td>
         ${cells.join("")}
       </tr>`);
   }
@@ -1745,6 +1875,16 @@ function ensureProfileForCharacter(charId, { create = true } = {}) {
   return null;
 }
 
+function loadCurrentCharacterModel() {
+  const char = currentCharacter();
+  if (!char) return;
+  loadModelForCharacter(char).catch((err) => {
+    console.error(err);
+    els.hudTitle.textContent = `Error loading ${char.name}`;
+    els.hudStats.textContent = err.message;
+  });
+}
+
 function selectCharacter(charId, { updateHash = true } = {}) {
   const char = state.charById.get(charId);
   if (!char) return;
@@ -1761,13 +1901,7 @@ function selectCharacter(charId, { updateHash = true } = {}) {
   }
   scheduleMetaSave();
   renderAll();
-  if (changed) {
-    loadModelForCharacter(char).catch((err) => {
-      console.error(err);
-      els.hudTitle.textContent = `Error loading ${char.name}`;
-      els.hudStats.textContent = err.message;
-    });
-  }
+  if (changed) loadCurrentCharacterModel();
 }
 
 function stepCharacter(delta) {
@@ -1783,6 +1917,21 @@ els.characterList.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-character]");
   if (!button) return;
   selectCharacter(Number(button.dataset.character));
+});
+
+els.knightBlazerToggle?.addEventListener("click", () => {
+  const char = currentCharacter();
+  if (!char || char.id !== 0 || !knightBlazerRecord()?.skills?.length) return;
+  state.knightBlazer = !state.knightBlazer;
+  scheduleMetaSave();
+  renderAll();
+  loadCurrentCharacterModel();
+  setSavedStatus(
+    state.knightBlazer
+      ? "Knight Blazer form active for this profile view."
+      : "Reverted to Ashley's normal form.",
+    "saved"
+  );
 });
 
 els.profileSelect.addEventListener("change", () => {
@@ -2207,6 +2356,7 @@ async function loadWorkspace() {
   const stored = await loadMeta("workspace", null);
   state.target = normalizeTarget(stored?.target);
   state.baseAttackCharges = clamp(toInt(stored?.baseAttackCharges, 0), 0, 255);
+  state.knightBlazer = Boolean(stored?.knightBlazer);
   if (state.target.selectedMonsterId != null) {
     const monster = state.monsterById.get(state.target.selectedMonsterId);
     if (monster) {

@@ -26820,6 +26820,7 @@
     "class_id": 10,
     "class_name": "KnightBlazer",
     "source_character_id": 0,
+    "model_toc_index": 334,
     "access_force_skill_id": 135,
     "access_fp_tenths": 1000,
     "base_stat_bonus_pct": 80,

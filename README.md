@@ -34,7 +34,6 @@ Then open `http://127.0.0.1:8080/`. The landing page links all apps:
 - **Models** — `http://127.0.0.1:8080/models/`
 - **Monster Album** — `http://127.0.0.1:8080/album/`
 - **Character Guide** — `http://127.0.0.1:8080/characters/`
-- **Knight Blazer** — `http://127.0.0.1:8080/characters/knight-blazer.html`
 - **Patches** — `http://127.0.0.1:8080/patches/`
 
 The viewers load Three.js from a CDN, so the browser needs internet access for
@@ -277,13 +276,13 @@ Monster Album.
 | Area | Behaviour |
 | :--- | :--- |
 | Character list | Selects a character; `←` / `→` step through the roster. |
-| Profile | Saves multiple named builds per character in IndexedDB (`wa2_characters`): `New`, `Copy`, `Delete`, level 1–99, equipment, ARM upgrades, Personal Skill ranks and stat bonuses. |
-| Identity | Class, weapon category, skill pool range/stride, model TOC, base HP and default base LCK. |
+| Profile | Saves multiple named builds per character in IndexedDB (`wa2_characters`): `New`, `Copy`, `Delete`, level 1–99, equipment, ARM upgrades, Personal Skill ranks and stat bonuses. Ashley's profile also has a **Transform into Knight Blazer / Revert to Ashley** toggle (saved in workspace state) that switches the displayed profile view to the transformed form without touching profile data. |
+| Identity | Class, weapon category, skill pool range/stride, model TOC, base HP and default base LCK. In Knight Blazer form: form class, Force ability access (`Access`, Force Lv 4, 100 FP spent), form skill list, model TOC 334 and unchanged HP. |
 | Equipment & build | Five equip slots filtered by the item table's equip-character mask and category bit. Gear traits show status wards, elemental halving and special effects. ARM characters choose Power/Hit/Bullet levels 1–10 per ARM (with All Lv 1 / All Lv 10). `Up P Attack` / `Up M Attack` ranks add `[0, 5, 10, 15]` to s1 for low flag bits `0`/`1`. Lilka's profile also has **Crest S** (`×1.5` magic damage on Crest Sorcery) and **Crest E** (`÷2` required FP on Crest Sorcery) flags saved per profile. |
-| Stats & caps | For each stat: level base, item Δ, equipped value, editable bonus, and read-only final value capped to the game limit (STR..MGR `0..999`, EVA `0..100` with equipped clamp `0..99`, LCK `0..4`). Item modifiers apply to the level base stat using the retail signed 10-bit rules. |
+| Stats & caps | For each stat: level base, item Δ, equipped value, editable bonus, and read-only final value capped to the game limit (STR..MGR `0..999`, EVA `0..100` with equipped clamp `0..99`, LCK `0..4`). Item modifiers apply to the level base stat using the retail signed 10-bit rules. In Knight Blazer form an extra column shows `floor(base × 80 / 100)` for STR, VIT, SOR, RES, ATP, DFP, MGR and EVA after equipment; HP and LCK are unchanged. |
 | Target & affinity | Monster picker with a name/id text filter loads the Monster Album records and auto-fills target level, DFP, MGR, RES, EVA, LCK, VIT, monster id (Sleep exception) and per-element affinities (`weak ×3`, `halved`, `null`, `absorb`, averaging multi-element hits). All fields remain editable for manual overrides; `+2046`, party gella, defending toggle and a manual affinity override are also available. Saved in IndexedDB with the workspace. |
-| Base attack | Normal Attack (skill 232, action 0) with a Power Charge stack input (`0..255`): formula `0x1E`, power 2, hit `100 − target EVA`. A stack above 0 switches to Series Attack (skill 212, action 147, hit `100%`) and applies the retail charge bonus (`+150%` of the post-defense delta per stack, truncating toward zero) before variance, affinity and target Defend. |
-| Profile comparison | Summary of every saved profile's final stats plus a normal attack + skill × profile damage/heal/drain matrix using the shared target settings. Profile names are clickable. |
+| Base attack | Normal Attack (skill 232, action 0) with a Power Charge stack input (`0..255`): formula `0x1E`, power 2, hit `100 − target EVA`. A stack above 0 switches to Series Attack (skill 212, action 147, hit `100%`) and applies the retail charge bonus (`+150%` of the post-defense delta per stack, truncating toward zero) before variance, affinity and target Defend. Hidden in Knight Blazer form. |
+| Profile comparison | Summary of every saved profile's final stats plus a normal attack + skill × profile damage/heal/drain matrix using the shared target settings. Profile names are clickable. In Knight Blazer form the columns include the form stat bonus and use the form skill rows instead of normal skills/base attack. |
 
 ### Skills, formulas and non-damage spells
 
@@ -323,22 +322,23 @@ Kanon's STR-scaled `0x22`, Erg Phasor `0x2A`, Life Drain `0x4E`, Canceller
 Guillotine/Arcana 13/Demonangle instant KO, and the support buff/debuff rows.
 
 The model viewer supports `Space` play/pause, `,` / `.` frame stepping,
-`←` / `→` character switching, and `R` camera reset. Ashley's page links to the
-separate **Knight Blazer** form page.
+`←` / `→` character switching, and `R` camera reset.
 
-## Knight Blazer page (`characters/knight-blazer.html`)
+### Knight Blazer form (Ashley)
 
-Dedicated page for Ashley's transformed Knight Blazer form. It shares the same
-Ashley profiles (`wa2_characters`, character id `0`) and workspace target
-settings as the Character Guide, so editing level, equipment or stat bonuses
-on either page updates the same build.
+Ashley's profile includes the **Transform into Knight Blazer / Revert to
+Ashley** toggle. It changes only the displayed view for that profile (identity,
+stats bonus column, skill list, comparison and form notes); equipment, level,
+bonuses and saved profiles are shared and the toggle state is saved in the
+workspace. The former `characters/knight-blazer.html` URL redirects to
+`characters/index.html#character=0`.
 
 | Area | Behaviour |
 | :--- | :--- |
-| Profile & equipment | Select any saved Ashley profile, edit level and the five equip slots, and edit per-stat bonuses; changes save into the shared profile. |
-| Stats & caps | Shows base, item Δ, equipped, the Knight Blazer form bonus (`floor(base × 80 / 100)` to STR, VIT, SOR, RES, ATP, DFP, MGR and EVA; HP and LCK unchanged), editable bonus, and capped final value. |
-| Target & affinity | Shared monster picker/filter with auto-filled DFP, MGR, monster id and per-element affinity, manual overrides and target Defend. Target EVA/level are not used because all form skills use flat 100% hit checks. |
-| Form skills | Compact damage table plus full formula cards for Hot Fencer (`126`/`128`, formula `0x1E`, power 4, 4 FP), Mad Lucied (`80`, `0x1E`, power 6, 4 FP), Gun Blaze (`129`, `0x1E`, Fire, power 8, 25 FP), Banisher (`127`/`130`, formula `0x65`, power 20, all targets, 50 FP, subtype 1) and Last Burst (`131`, formula `0x66`, power 30, 99 FP, sets user HP to 1 and FP to 0). Each card shows the required FP threshold, hit, range and formula lines against the current target. |
+| Access | Ashley's Gun Warrior Force ability `Access` (skill 135, Force Lv 4, 100 FP spent); Last Burst reverts to normal form. |
+| Model | Transforming loads `character_0334` (`(Ashley) 4`, TOC 334) in the 3D viewer; reverting reloads Ashley's `character_0314` (TOC 314). |
+| Form stats | Adds `floor(base × 80 / 100)` of the level base stat to STR, VIT, SOR, RES, ATP, DFP, MGR and EVA after equipment; HP and LCK are unchanged. |
+| Form skills | Hot Fencer (`126`/`128`, formula `0x1E`, power 4, 4 FP), Mad Lucied (`80`, `0x1E`, power 6, 4 FP), Gun Blaze (`129`, `0x1E`, Fire, power 8, 25 FP), Banisher (`127`/`130`, formula `0x65`, power 20, all targets, 50 FP, subtype 1) and Last Burst (`131`, formula `0x66`, power 30, 99 FP, sets user HP to 1 and FP to 0). Each card shows the required FP threshold, 100% flat hit check, range and formula lines against the current target. |
 
 ## Patches app (`patches/`)
 
