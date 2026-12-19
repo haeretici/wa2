@@ -7,9 +7,12 @@
   --bg-panel: #151922;
   --bg-card: #202533;
   --bg-hover: #2a3042;
+  --bg-field: #121620;
   --border: #2d3447;
   --text-main: #e6e9f2;
   --text-dim: #99a2b8;
+  --text-muted: #7b8499;
+  color-scheme: dark;
   --accent: #6aa6ff;
   --accent-dim: rgba(106, 166, 255, 0.16);
   --gold: #ffd166;
@@ -33,6 +36,11 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13px;
   overflow: hidden;
+}
+
+select option {
+  background: var(--bg-field);
+  color: var(--text-main);
 }
 
 .mono {

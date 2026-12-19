@@ -28,6 +28,18 @@ export const APP_PAGES = [
     href: "../album/",
   },
   {
+    id: "characters",
+    label: "Character Guide",
+    short: "Skills, formulas, equipment & profiles",
+    href: "../characters/",
+  },
+  {
+    id: "knight-blazer",
+    label: "Knight Blazer",
+    short: "Ashley transformed form skills & damage",
+    href: "../characters/knight-blazer.html",
+  },
+  {
     id: "patches",
     label: "Patches",
     short: "Apply translation & Up HP patches to discs",

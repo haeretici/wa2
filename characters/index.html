@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Arms 2 — Character Guide</title>
+  <link rel="stylesheet" href="../css/viewer.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar left-panel character-sidebar">
+      <header class="panel-header">
+        <nav class="app-nav" data-current="characters" aria-label="Wild Arms 2 viewers"></nav>
+        <h1>Wild Arms 2 Character Guide</h1>
+        <p class="subtitle">Skills, formulas, equipment &amp; saved profiles</p>
+      </header>
+
+      <div class="character-list" id="characterList"></div>
+
+      <footer class="sidebar-footer">
+        <p id="characterCount">Loading characters…</p>
+        <p class="mono" id="storageNote">Profiles are saved in IndexedDB.</p>
+      </footer>
+    </aside>
+
+    <main class="workspace">
+      <header class="toolbar">
+        <div class="toolbar-title">
+          <h2 id="characterTitle">Character Guide</h2>
+          <p id="characterSubtitle">Loading character records…</p>
+        </div>
+        <div class="toolbar-meta" id="toolbarMeta">Local profiles</div>
+      </header>
+
+      <div class="character-scroll" id="characterScroll">
+        <section class="viewer-shell" aria-label="Character model viewer">
+          <div class="viewport" id="viewport">
+            <canvas id="glCanvas"></canvas>
+
+            <div class="hud">
+              <div class="hud-title" id="hudTitle">Loading model source…</div>
+              <div class="hud-sub mono" id="hudStats"></div>
+            </div>
+
+            <div class="view-tools">
+              <button type="button" id="orbitModeBtn" class="active" title="Left-drag orbits. Shift+left-drag pans.">Orbit</button>
+              <button type="button" id="panModeBtn" title="Left-drag pans. Wheel still zooms.">Pan</button>
+              <span class="tool-sep"></span>
+              <button type="button" id="topBtn" title="Look straight down (T)">Top</button>
+              <button type="button" id="frontBtn" title="Look from the front (F)">Front</button>
+              <button type="button" id="fitBtn" title="Reset / fit the current model (R)">Reset</button>
+            </div>
+
+            <canvas id="orientGizmo" width="112" height="112" title="Click an axis. T snaps to top, F to front, R resets."></canvas>
+
+            <div class="loading hidden" id="loadingBanner">Loading model…</div>
+
+            <div class="timeline-bar" id="timelineBar">
+              <button id="playPauseBtn" title="Play / Pause (Space)">&#9654;</button>
+              <button id="stepBackBtn" title="Previous frame (,)">&#9664;|</button>
+              <button id="stepFwdBtn" title="Next frame (.)">|&#9654;</button>
+              <input type="range" id="scrubber" min="0" max="1" step="0.001" value="0" />
+              <span id="frameReadout" class="mono">0 / 0</span>
+              <label class="speed-wrap" title="Playback speed">
+                <span class="mono" id="speedReadout">1.0x</span>
+                <input type="range" id="speedSlider" min="0.1" max="2.0" step="0.1" value="1.0" />
+              </label>
+              <label class="loop-wrap" title="Loop playback">
+                <input type="checkbox" id="loopToggle" checked />
+                <span>Loop</span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="sidebar right-panel viewer-side">
+            <div class="inspector-section">
+              <h2>Animations</h2>
+              <div class="anim-list" id="animList"></div>
+            </div>
+
+            <div class="inspector-section">
+              <h2>Display</h2>
+              <div class="control-group">
+                <label class="toggle-row">
+                  <input type="checkbox" id="unlitToggle" checked />
+                  <span>PSX Unlit Mode</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="nearestToggle" checked />
+                  <span>Pixelated (Nearest)</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="wireframeToggle" />
+                  <span>Wireframe</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="doubleSidedToggle" checked />
+                  <span>Double-Sided</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="gridToggle" checked />
+                  <span>Grid Floor</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="autoRotateToggle" />
+                  <span>Auto-Rotate</span>
+                </label>
+                <label class="toggle-row" title="Left-drag turns the view from the camera's position instead of orbiting the model.">
+                  <input type="checkbox" id="lookToggle" />
+                  <span>Look Around (Camera Pivot)</span>
+                </label>
+                <label class="toggle-row" title="Keep the current view angle when switching characters, recentering and refitting each one instead of using the default framing angle.">
+                  <input type="checkbox" id="keepCameraToggle" />
+                  <span>Keep View on Character Change</span>
+                </label>
+              </div>
+
+              <div class="bg-row">
+                <span>Background</span>
+                <div class="swatches" id="bgSwatches">
+                  <button class="swatch active" data-bg="#12151e" style="background:#12151e" title="Dark Slate"></button>
+                  <button class="swatch" data-bg="#000000" style="background:#000000" title="Pure Black"></button>
+                  <button class="swatch" data-bg="#1d2b3a" style="background:#1d2b3a" title="Studio Blue"></button>
+                  <button class="swatch" data-bg="#cfd6e2" style="background:#cfd6e2" title="Light Gray"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="inspector-section actions-section">
+              <button id="resetCamBtn" class="action-btn">Reset Camera (R)</button>
+            </div>
+
+            <div class="shortcuts-hint">
+              <span><kbd>Space</kbd> Play/Pause</span>
+              <span><kbd>←</kbd>/<kbd>→</kbd> Character</span>
+              <span><kbd>,</kbd>/<kbd>.</kbd> Frame</span>
+              <span><kbd>WASD</kbd> Pan / <kbd>Q</kbd>/<kbd>E</kbd> Forward/Back</span>
+              <span><kbd>Shift</kbd> Boost</span>
+              <span><kbd>T</kbd> Top</span>
+              <span><kbd>F</kbd> Front</span>
+              <span><kbd>R</kbd> Reset</span>
+            </div>
+          </aside>
+        </section>
+
+        <section id="record" class="record-wrap">
+          <div class="record-grid">
+            <article class="card profile-card">
+              <h3>Profile</h3>
+              <div class="profile-row">
+                <label class="field grow">
+                  <span>Saved profile</span>
+                  <select id="profileSelect"></select>
+                </label>
+                <div class="profile-actions">
+                  <button type="button" id="newProfileBtn" class="mini-btn">New</button>
+                  <button type="button" id="duplicateProfileBtn" class="mini-btn">Copy</button>
+                  <button type="button" id="deleteProfileBtn" class="mini-btn danger">Delete</button>
+                </div>
+              </div>
+              <div class="field-grid profile-fields">
+                <label class="field">
+                  <span>Profile name</span>
+                  <input type="text" id="profileName" maxlength="60" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span>Level (1–99)</span>
+                  <div class="level-row">
+                    <input type="number" id="levelInput" min="1" max="99" step="1" />
+                    <input type="range" id="levelRange" min="1" max="99" step="1" />
+                  </div>
+                </label>
+              </div>
+              <p class="saved-status" id="profileSaved">Changes save automatically to IndexedDB.</p>
+            </article>
+
+            <article class="card identity-card">
+              <h3>Identity</h3>
+              <div class="field-grid">
+                <div class="field wide">
+                  <span>Name</span>
+                  <div class="value" id="identityName"></div>
+                </div>
+                <div class="field">
+                  <span>Character id</span>
+                  <div class="value mono" id="identityId"></div>
+                </div>
+                <div class="field">
+                  <span>Class</span>
+                  <div class="value" id="identityClass"></div>
+                </div>
+                <div class="field">
+                  <span>Weapon category</span>
+                  <div class="value" id="identityWeapon"></div>
+                </div>
+                <div class="field">
+                  <span>Skill pool</span>
+                  <div class="value mono" id="identityPool"></div>
+                </div>
+                <div class="field">
+                  <span>Model TOC</span>
+                  <div class="value mono" id="identityToc"></div>
+                </div>
+                <div class="field">
+                  <span>Base HP at level</span>
+                  <div class="value mono" id="identityHp"></div>
+                </div>
+              </div>
+              <p class="record-hint" id="identityHint"></p>
+              <p class="kb-link-row hidden" id="knightBlazerLinkRow">
+                <a class="kb-link" href="knight-blazer.html">Open Ashley — Knight Blazer form page →</a>
+              </p>
+            </article>
+
+            <article class="card wide-card equipment-card">
+              <h3>Equipment &amp; build</h3>
+              <div class="equip-grid" id="equipGrid"></div>
+              <div class="equip-traits" id="equipTraits"></div>
+              <div class="arm-section hidden" id="armSection"></div>
+              <div class="modifier-section" id="modifierSection">
+                <div class="modifier-head">
+                  <span class="section-label">Damage modifiers (this profile)</span>
+                </div>
+                <div class="modifier-grid">
+                  <label class="field">
+                    <span>Attacker PS: Up P Attack rank</span>
+                    <select id="psPAtk">
+                      <option value="0">0 — +0 to s1</option>
+                      <option value="1">1 — +5 to s1</option>
+                      <option value="2">2 — +10 to s1</option>
+                      <option value="3">3 — +15 to s1</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Attacker PS: Up M Attack rank</span>
+                    <select id="psMAtk">
+                      <option value="0">0 — +0 to s1</option>
+                      <option value="1">1 — +5 to s1</option>
+                      <option value="2">2 — +10 to s1</option>
+                      <option value="3">3 — +15 to s1</option>
+                    </select>
+                  </label>
+                </div>
+                <p class="record-hint">Up P Attack adds [0, 5, 10, 15] to s1 for skills whose low flag bits are 0 (physical/ARM); Up M Attack does the same for low bits 1 (Crest Sorcery / magic). Monster-special flags (low bits 2) get neither. Target Up P/M Defend is not applied here; the target Defend command halves s1 for subtype-0 actions. Ordinary skills require the shown FP threshold but do not spend it; Force abilities spend their Force cost when used.</p>
+                <div class="crest-section hidden" id="crestModifiers">
+                  <div class="modifier-head">
+                    <span class="section-label">Crest modifiers (Lilka, this profile)</span>
+                  </div>
+                  <div class="crest-grid">
+                    <label class="crest-toggle">
+                      <input type="checkbox" id="crestS" />
+                      <span><strong>Crest S</strong> (item 22) — multiplies magic power by ×1.5</span>
+                    </label>
+                    <label class="crest-toggle">
+                      <input type="checkbox" id="crestE" />
+                      <span><strong>Crest E</strong> (item 21) — casts a spell using half the FP</span>
+                    </label>
+                  </div>
+                  <p class="record-hint">Crest S applies ×1.5 to Crest Sorcery magic damage raw power before defense; Crest E halves the required FP on Crest Sorcery skills. The battle code placement of Crest S is not lifted; this models the item descriptions.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card wide-card stats-card">
+              <h3>Stats &amp; caps</h3>
+              <div class="stat-table-wrap" id="statTable"></div>
+              <p class="record-hint">Equipped stats follow the retail stat-clamp rules: item modifiers apply to the level base stat (negative raw values are percentages, e.g. −120 = +20%), then equipped STR/VIT/SOR/RES/ATP/DFP/MGR clamp to 0..999, EVA to 0..99, and LCK to 0..4. The editable <strong>Bonus</strong> is added after that and the read-only <strong>Final</strong> column clamps to the battle-effective limits (STR..MGR 0..999, EVA 0..100, LCK 0..4). Base EVA is <code>RES / 10</code>, ATP = STR, DFP = VIT / 2, MGR = SOR / 2.</p>
+            </article>
+
+            <article class="card wide-card target-card">
+              <h3>Target &amp; affinity (shared across profiles)</h3>
+              <div class="target-monster-picker">
+                <label class="field">
+                  <span>Filter monsters</span>
+                  <input type="search" id="targetMonsterSearch" placeholder="Type a monster name or id…" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span>Target monster</span>
+                  <select id="targetMonsterSelect"></select>
+                </label>
+              </div>
+              <div class="target-monster-summary" id="targetMonsterSummary"></div>
+              <div class="target-grid">
+                <label class="field">
+                  <span>Target level (1–99)</span>
+                  <input type="number" id="targetLevel" min="1" max="99" step="1" />
+                </label>
+                <label class="field">
+                  <span>Target DFP (0–999)</span>
+                  <input type="number" id="targetDfp" min="0" max="999" step="1" />
+                </label>
+                <label class="field">
+                  <span>Target MGR (0–999)</span>
+                  <input type="number" id="targetMgr" min="0" max="999" step="1" />
+                </label>
+                <label class="field">
+                  <span>Target RES (debuffs)</span>
+                  <input type="number" id="targetRes" min="0" max="999" step="1" />
+                </label>
+                <label class="field">
+                  <span>Target EVA (0–100)</span>
+                  <input type="number" id="targetEva" min="0" max="100" step="1" />
+                </label>
+                <label class="field">
+                  <span>Target LCK (0–4)</span>
+                  <input type="number" id="targetLck" min="0" max="4" step="1" />
+                </label>
+                <label class="field">
+                  <span>Target VIT (revive)</span>
+                  <input type="number" id="targetVit" min="0" max="999" step="1" />
+                </label>
+                <label class="field">
+                  <span>Target monster id (Sleep exception)</span>
+                  <input type="number" id="targetMonsterId" min="0" max="999" step="1" />
+                </label>
+                <label class="field">
+                  <span>AM Cluster target +2046 byte</span>
+                  <input type="number" id="targetByte2046" min="0" max="255" step="1" />
+                </label>
+                <label class="field">
+                  <span>Party gella (GellaCrazy)</span>
+                  <input type="number" id="targetGella" min="0" step="1" />
+                </label>
+                <label class="field">
+                  <span>Elemental affinity</span>
+                  <select id="targetAffinity">
+                    <option value="monster">Auto from selected monster</option>
+                    <option value="neutral">Neutral (×1)</option>
+                    <option value="weak">Weak (×3)</option>
+                    <option value="half">Halved (÷2)</option>
+                    <option value="null">Null (×0)</option>
+                    <option value="absorb">Absorb (×−1, heals)</option>
+                  </select>
+                </label>
+                <label class="toggle-row target-defend">
+                  <input type="checkbox" id="targetDefend" />
+                  <span>Target is defending (halves s1 for subtype-0 actions)</span>
+                </label>
+              </div>
+              <p class="record-hint">Pick a monster to auto-fill level, DFP, MGR, RES, EVA, LCK, VIT, monster id and per-element affinities; all fields remain editable for manual overrides. Auto affinity classifies each attack's element against the selected monster's weakness (×3), null (×0), absorbed (heals) and halved (÷2) masks, averaging multi-element hits like the engine. Affinity is applied after defense and random variance.</p>
+            </article>
+
+            <article class="card wide-card base-attack-card">
+              <h3>Base attack (normal attack)</h3>
+              <div class="base-attack-controls">
+                <label class="field">
+                  <span>Power Charge stack (0–255)</span>
+                  <input type="number" id="baseAttackCharges" min="0" max="255" step="1" value="0" />
+                </label>
+              </div>
+              <div id="baseAttackResult" class="base-attack-result"></div>
+              <p class="record-hint">Normal Attack uses skill 232, action 0: formula 0x1E, power 2 (s1 20), hit chance 100 − target EVA. With at least one Power Charge, the Attack command is rewritten to Series Attack (skill 212, action 147), keeping formula 0x1E and power 2 but using a flat 100% hit check. The physical formula adds 150% of the post-defense delta per Power Charge stack (truncating toward zero) before variance; target Defend, the selected target's affinity and Power Boost gear apply normally.</p>
+            </article>
+
+            <article class="card wide-card comparison-card">
+              <h3>Profile comparison</h3>
+              <div id="profileComparison" class="comparison-wrap"></div>
+              <p class="record-hint">Each column uses the same target settings above. Click a profile name to load it. Ranges include defense subtraction, variance (subtype 0 only), target Defend, and the selected elemental affinity.</p>
+            </article>
+
+            <article class="card wide-card skills-card">
+              <h3>Character skills</h3>
+              <div id="skillList" class="skill-list"></div>
+              <p class="record-hint">Ranges use the current profile and target settings. Formula IDs refer to the 137-entry formula dispatch table; unlifted slots are shown explicitly and never inferred. Physical/magic variance is <code>1.00×–1.10×+1</code> only for action subtype 0. Heals skip variance. A skill's Defend rule follows subtype 0 regardless of class. FP shown on each card is the amount required to use the skill (ordinary skills do not spend it); Force abilities spend 25/50/75/100 FP by Force level.</p>
+            </article>
+
+            <article class="card wide-card force-card">
+              <h3>Force abilities</h3>
+              <div id="forceList" class="skill-list compact-list"></div>
+              <p class="record-hint">Class Force abilities come from the class → force map. They are listed for reference; Force-level resources and unlock timings are not modeled here.</p>
+            </article>
+
+            <article class="card wide-card personal-card">
+              <h3>Personal Skills reference</h3>
+              <div id="personalSkillsList" class="personal-skills"></div>
+              <p class="record-hint">Each Personal Skill rank is stored in two bits (0..3). Stage-2 resistance rolls <code>(rand() % 100) + 1</code> and blocks with <code>roll &lt; rank × 25</code>: rank 0 blocks 0%, rank 1 blocks 24/100, rank 2 blocks 49/100, rank 3 blocks 74/100 (never 100%). The PS table bugs: PS 17 Poison masks bit 2 only (misses Vile Poison bit 1); PS 23 Sleep masks bit 8 only (misses Nightmare bit 9).</p>
+            </article>
+
+            <article class="card wide-card reference-card">
+              <h3>Status &amp; action-flag reference</h3>
+              <div id="statusReference" class="status-reference"></div>
+              <p class="record-hint">Enemy and party statuses run the three-stage pipeline: (1) Stage 1 rolls each set bit with <code>(rand() % 100) &lt; action[19]</code> (bits 0..30 only); (2) party targets run PS 17..25 rolls; (3) Stage 3 runs handlers 0..25 in bit order and drops incoming bits 26..31. Full Libra (74) and SheriffStar (111) block all negative statuses; Status Lock / KO / Petrify flags also block incoming negative statuses. Gear wards compare the raw gear item id, not the ward mask.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="import-overlay hidden" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="import-card">
+      <h2 id="importTitle">Load Wild Arms 2 disc</h2>
+      <p class="import-copy">
+        No pre-extracted model assets or cached models were found in this
+        browser. Drop a Wild Arms 2 disc image below, or click to choose one.
+        The disc image is saved in IndexedDB for other Wild Arms 2 viewers,
+        parsed locally in your browser, and the world maps, stages, and models
+        are cached too; nothing is uploaded.
+      </p>
+      <div class="drop-zone" id="discDropZone" tabindex="0" role="button" aria-label="Drop or choose a Wild Arms 2 disc .bin file">
+        <div class="drop-icon" aria-hidden="true">⇩</div>
+        <div class="drop-title">Drop Wild Arms 2 .bin here</div>
+        <div class="drop-sub">or click to choose a file · raw MODE2/2352 or ISO 2048 · Disc 1 or Disc 2</div>
+      </div>
+      <input type="file" id="discFileInput" class="hidden" accept=".bin,.iso,application/octet-stream" />
+      <div class="import-status hidden" id="importStatus">
+        <div class="import-status-row">
+          <span id="importStatusText">Reading disc…</span>
+          <span class="mono" id="importProgressText">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="importProgressBar"></div></div>
+      </div>
+      <p class="import-error hidden" id="importError"></p>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app-nav.js"></script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
