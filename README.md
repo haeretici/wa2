@@ -33,6 +33,8 @@ Then open `http://127.0.0.1:8080/`. The landing page links all apps:
 - **Stages** — `http://127.0.0.1:8080/stages/`
 - **Models** — `http://127.0.0.1:8080/models/`
 - **Monster Album** — `http://127.0.0.1:8080/album/`
+- **Character Guide** — `http://127.0.0.1:8080/characters/`
+- **Knight Blazer** — `http://127.0.0.1:8080/characters/knight-blazer.html`
 - **Patches** — `http://127.0.0.1:8080/patches/`
 
 The viewers load Three.js from a CDN, so the browser needs internet access for
@@ -260,6 +262,81 @@ models app, with animation playback and the shared camera and display controls.
 The model viewer supports `Space` play/pause, `,` / `.` frame stepping,
 `←` / `→` previous or next filtered monster, and `R` camera reset. The raw
 record and animation-slot card from the editor is not shown.
+
+## Character Guide app (`characters/`)
+
+Build sheet and skill formula viewer for the eight playable character records
+(`Ashley`, `Brad`, `Lilka`, `Tim`, `Kanon`, `Marivel`, `Anastasia`, `Lucied`).
+`characters/data/characters.json` drives the page: character levels, skill
+pool ranges, analyzed skill/action rows, items, ARM upgrades and Personal
+Skills. The page follows the same model source and IndexedDB cache flow as the
+Monster Album.
+
+### Left panel and build cards
+
+| Area | Behaviour |
+| :--- | :--- |
+| Character list | Selects a character; `←` / `→` step through the roster. |
+| Profile | Saves multiple named builds per character in IndexedDB (`wa2_characters`): `New`, `Copy`, `Delete`, level 1–99, equipment, ARM upgrades, Personal Skill ranks and stat bonuses. |
+| Identity | Class, weapon category, skill pool range/stride, model TOC, base HP and default base LCK. |
+| Equipment & build | Five equip slots filtered by the item table's equip-character mask and category bit. Gear traits show status wards, elemental halving and special effects. ARM characters choose Power/Hit/Bullet levels 1–10 per ARM (with All Lv 1 / All Lv 10). `Up P Attack` / `Up M Attack` ranks add `[0, 5, 10, 15]` to s1 for low flag bits `0`/`1`. Lilka's profile also has **Crest S** (`×1.5` magic damage on Crest Sorcery) and **Crest E** (`÷2` required FP on Crest Sorcery) flags saved per profile. |
+| Stats & caps | For each stat: level base, item Δ, equipped value, editable bonus, and read-only final value capped to the game limit (STR..MGR `0..999`, EVA `0..100` with equipped clamp `0..99`, LCK `0..4`). Item modifiers apply to the level base stat using the retail signed 10-bit rules. |
+| Target & affinity | Monster picker with a name/id text filter loads the Monster Album records and auto-fills target level, DFP, MGR, RES, EVA, LCK, VIT, monster id (Sleep exception) and per-element affinities (`weak ×3`, `halved`, `null`, `absorb`, averaging multi-element hits). All fields remain editable for manual overrides; `+2046`, party gella, defending toggle and a manual affinity override are also available. Saved in IndexedDB with the workspace. |
+| Base attack | Normal Attack (skill 232, action 0) with a Power Charge stack input (`0..255`): formula `0x1E`, power 2, hit `100 − target EVA`. A stack above 0 switches to Series Attack (skill 212, action 147, hit `100%`) and applies the retail charge bonus (`+150%` of the post-defense delta per stack, truncating toward zero) before variance, affinity and target Defend. |
+| Profile comparison | Summary of every saved profile's final stats plus a normal attack + skill × profile damage/heal/drain matrix using the shared target settings. Profile names are clickable. |
+
+### Skills, formulas and non-damage spells
+
+Every skill card shows the engine class, elements, scope, current hit chance,
+formula slot, computed damage/heal range, substituted formula lines and any
+retail quirk. Physical/magic variance (`1.00×–1.10×+1`) applies only to action
+subtype 0; heals skip variance; Defend halves s1 before defense for subtype 0.
+Formula slots that are not lifted are marked and never inferred. Every skill
+card also shows the **FP required** from the skill record (`+4`, tenths of FP):
+ordinary skills require that threshold but do not spend it; Force abilities
+show their Force-level cost (25/50/75/100 FP, spent). Lilka's Crest E flag
+halves the required FP shown on her Crest Sorcery cards, while Crest S adds
+`×1.5` to magic damage raw power before defense.
+
+Hit-rate blocks show the full table with the current profile/target row
+highlighted:
+
+- Level-difference tables `8`, `9` and `18` (`attacker level − target level`);
+  formula `9` (Slowdown, Speed Down, Armor Down, Irresist, Esc Down, Def Down,
+  Power Seal, Dispel) ignores LCK and Lucky Word.
+- LCK difference table `12`/`21` (`target LCK − attacker LCK + 4`), including
+  Sleep's `0%` exception for target monster ids `348`/`466`.
+- Attacker LCK self tables `15`/`17` (Guillotine, Arcana 13, Skil Drain).
+- ARM hit curve `7` (`base hit + 2 × (hit Lv − 1)`).
+
+Status cards list each action status bit with category, Stage-1 chance
+(`action[19]`), exact Stage-2 PS block rates (`24% / 49% / 74%` by rank),
+PS-table bugs (Vile Poison has no PS row; Nightmare has no PS row), Stage-3
+gear wards and active-flag guards. The reference card lists status/action-flag
+bits 0–27 with readable names and effects (no raw bit masks or flag addresses),
+and the Personal Skills table lists all 26 active Personal Skills.
+Special formulas handled explicitly include ARM `0x2C`, AM Cluster `0x2F`,
+Kanon's STR-scaled `0x22`, Erg Phasor `0x2A`, Life Drain `0x4E`, Canceller
+`0x7F`, GellaCrazy `0x37`, TurnUndead `0x49`, Drain/Revive/Full Heal,
+Guillotine/Arcana 13/Demonangle instant KO, and the support buff/debuff rows.
+
+The model viewer supports `Space` play/pause, `,` / `.` frame stepping,
+`←` / `→` character switching, and `R` camera reset. Ashley's page links to the
+separate **Knight Blazer** form page.
+
+## Knight Blazer page (`characters/knight-blazer.html`)
+
+Dedicated page for Ashley's transformed Knight Blazer form. It shares the same
+Ashley profiles (`wa2_characters`, character id `0`) and workspace target
+settings as the Character Guide, so editing level, equipment or stat bonuses
+on either page updates the same build.
+
+| Area | Behaviour |
+| :--- | :--- |
+| Profile & equipment | Select any saved Ashley profile, edit level and the five equip slots, and edit per-stat bonuses; changes save into the shared profile. |
+| Stats & caps | Shows base, item Δ, equipped, the Knight Blazer form bonus (`floor(base × 80 / 100)` to STR, VIT, SOR, RES, ATP, DFP, MGR and EVA; HP and LCK unchanged), editable bonus, and capped final value. |
+| Target & affinity | Shared monster picker/filter with auto-filled DFP, MGR, monster id and per-element affinity, manual overrides and target Defend. Target EVA/level are not used because all form skills use flat 100% hit checks. |
+| Form skills | Compact damage table plus full formula cards for Hot Fencer (`126`/`128`, formula `0x1E`, power 4, 4.0 FP), Mad Lucied (`80`, `0x1E`, power 6, 4.0 FP), Gun Blaze (`129`, `0x1E`, Fire, power 8, 25.0 FP), Banisher (`127`/`130`, formula `0x65`, power 20, all targets, 50.0 FP, subtype 1) and Last Burst (`131`, formula `0x66`, power 30, 99.0 FP, sets user HP to 1 and FP to 0). Each card shows the required FP threshold, hit, range and formula lines against the current target. |
 
 ## Patches app (`patches/`)
 
