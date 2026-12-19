@@ -322,7 +322,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -332,7 +332,7 @@
               "formula_id": "0x2c",
               "note": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05."
             },
-            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all party members (AoE)"
+            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 100,
           "fp_cost_mode": "required"
@@ -466,7 +466,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -476,7 +476,7 @@
               "formula_id": "0x2c",
               "note": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05."
             },
-            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all party members (AoE)"
+            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 240,
           "fp_cost_mode": "required"
@@ -562,7 +562,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -572,7 +572,7 @@
               "formula_id": "0x2c",
               "note": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05."
             },
-            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all party members (AoE)"
+            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all enemies (every group)"
           },
           "fp_cost_tenths": 400,
           "fp_cost_mode": "required"
@@ -2017,7 +2017,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -2027,7 +2027,7 @@
               "formula_id": "0x2c",
               "note": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05."
             },
-            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all party members (AoE)"
+            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 110,
           "fp_cost_mode": "required"
@@ -2064,7 +2064,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -2074,7 +2074,7 @@
               "formula_id": "0x2f",
               "note": "AM Cluster: target DFP effective - (user level byte * 30 + ARM power * s1 * target byte_2046 / 10); flags 0x05."
             },
-            "summary": "AM Cluster: target DFP effective - (user level byte * 30 + ARM power * s1 * target byte_2046 / 10); flags 0x05; 100%; all party members (AoE)"
+            "summary": "AM Cluster: target DFP effective - (user level byte * 30 + ARM power * s1 * target byte_2046 / 10); flags 0x05; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 170,
           "fp_cost_mode": "required"
@@ -2112,7 +2112,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -2122,7 +2122,7 @@
               "formula_id": "0x2c",
               "note": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05."
             },
-            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all party members (AoE)"
+            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all enemies (every group)"
           },
           "fp_cost_tenths": 210,
           "fp_cost_mode": "required"
@@ -2208,7 +2208,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -2218,7 +2218,7 @@
               "formula_id": "0x2c",
               "note": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05."
             },
-            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all party members (AoE)"
+            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 310,
           "fp_cost_mode": "required"
@@ -2304,7 +2304,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -2314,7 +2314,7 @@
               "formula_id": "0x2c",
               "note": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05."
             },
-            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all party members (AoE)"
+            "summary": "ARM/DeadOrAlive: rolls hit function 8 + rand()%100; for skill 3 with success and target id_112 & 0x1800 == 0x0800 kills (-cur_hp, flags 0x84); otherwise damage = target DFP effective - (user level byte * 30 + ARM power * s1 / 10), flags 0x05; ARM hit curve; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -5064,7 +5064,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -5074,7 +5074,7 @@
               "formula_id": "0x08",
               "note": "Armor Down: DFP delta -= quarter(DFP base)."
             },
-            "summary": "Armor Down: DFP delta -= quarter(DFP base); level table (attacker level - target level, handler 9); all party members (AoE)"
+            "summary": "Armor Down: DFP delta -= quarter(DFP base); level table (attacker level - target level, handler 9); all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 700,
           "fp_cost_mode": "required"
@@ -5138,7 +5138,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -5148,7 +5148,7 @@
               "formula_id": "0x0e",
               "note": "Irresist: MGR delta -= quarter(MGR base)."
             },
-            "summary": "Irresist: MGR delta -= quarter(MGR base); level table (attacker level - target level, handler 9); all party members (AoE)"
+            "summary": "Irresist: MGR delta -= quarter(MGR base); level table (attacker level - target level, handler 9); all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 700,
           "fp_cost_mode": "required"
@@ -5212,7 +5212,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -5222,7 +5222,7 @@
               "formula_id": "0x13",
               "note": "Slowdown: RES delta -= half_plus(RES base); EVA delta -= half_plus(EVA base)."
             },
-            "summary": "Slowdown: RES delta -= half_plus(RES base); EVA delta -= half_plus(EVA base); level table (attacker level - target level, handler 9); all party members (AoE)"
+            "summary": "Slowdown: RES delta -= half_plus(RES base); EVA delta -= half_plus(EVA base); level table (attacker level - target level, handler 9); all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 700,
           "fp_cost_mode": "required"
@@ -6630,7 +6630,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -6640,7 +6640,7 @@
               "formula_id": "0x35",
               "note": "formula slot 0x35 is not lifted"
             },
-            "summary": "formula slot 0x35 is not lifted; 100%; all party members (AoE)"
+            "summary": "formula slot 0x35 is not lifted; 100%; all enemies (every group)"
           },
           "force_level": 3,
           "fp_cost_tenths": 750,
@@ -6783,7 +6783,7 @@
               "Earth"
             ],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -6797,7 +6797,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; element Earth; 100%; all party members (AoE)"
+            "summary": "magic damage; element Earth; 100%; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -6889,7 +6889,7 @@
               "Water"
             ],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -6903,7 +6903,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; element Water; 100%; all party members (AoE)"
+            "summary": "magic damage; element Water; 100%; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -6995,7 +6995,7 @@
               "Fire"
             ],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7009,7 +7009,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; element Fire; 100%; all party members (AoE)"
+            "summary": "magic damage; element Fire; 100%; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -7101,7 +7101,7 @@
               "Wind"
             ],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7115,7 +7115,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; element Wind; 100%; all party members (AoE)"
+            "summary": "magic damage; element Wind; 100%; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -7207,7 +7207,7 @@
               "Ice"
             ],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7221,7 +7221,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; element Ice; 100%; all party members (AoE)"
+            "summary": "magic damage; element Ice; 100%; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -7313,7 +7313,7 @@
               "Lightning"
             ],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7327,7 +7327,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; element Lightning; 100%; all party members (AoE)"
+            "summary": "magic damage; element Lightning; 100%; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -7419,7 +7419,7 @@
               "Light"
             ],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7433,7 +7433,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; element Light; 100%; all party members (AoE)"
+            "summary": "magic damage; element Light; 100%; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -7525,7 +7525,7 @@
               "Darkness"
             ],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7539,7 +7539,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; element Darkness; 100%; all party members (AoE)"
+            "summary": "magic damage; element Darkness; 100%; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -7576,7 +7576,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7590,7 +7590,7 @@
               "raw_power": 200,
               "defense_0_max": 221
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 500,
           "fp_cost_mode": "required"
@@ -7627,7 +7627,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7641,7 +7641,7 @@
               "raw_power": 300,
               "defense_0_max": 331
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 750,
           "fp_cost_mode": "required"
@@ -7914,7 +7914,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -7924,7 +7924,7 @@
               "formula_id": "0x1a",
               "note": "Speed Down: RES delta -= half_plus(RES base); EVA delta -= half_plus(EVA base)."
             },
-            "summary": "Speed Down: RES delta -= half_plus(RES base); EVA delta -= half_plus(EVA base); level table (attacker level - target level, handler 9); all party members (AoE)"
+            "summary": "Speed Down: RES delta -= half_plus(RES base); EVA delta -= half_plus(EVA base); level table (attacker level - target level, handler 9); all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 700,
           "fp_cost_mode": "required"
@@ -8059,7 +8059,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -8073,7 +8073,7 @@
               "raw_power": 400,
               "defense_0_max": 441
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 990,
           "fp_cost_mode": "required"
@@ -10990,7 +10990,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11004,7 +11004,7 @@
               "raw_power": 600,
               "defense_0_max": 661
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "force_level": 1,
           "fp_cost_tenths": 250,
@@ -11042,7 +11042,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11056,7 +11056,7 @@
               "raw_power": 800,
               "defense_0_max": 881
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "force_level": 2,
           "fp_cost_tenths": 500,
@@ -11094,7 +11094,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11108,7 +11108,7 @@
               "raw_power": 1000,
               "defense_0_max": 1101
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "force_level": 3,
           "fp_cost_tenths": 750,
@@ -11146,7 +11146,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11160,7 +11160,7 @@
               "raw_power": 1200,
               "defense_0_max": 1321
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "force_level": 4,
           "fp_cost_tenths": 1000,
@@ -11358,7 +11358,7 @@
               "Earth"
             ],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11372,7 +11372,7 @@
               "raw_power": 500,
               "defense_0_max": 551
             },
-            "summary": "magic damage; element Earth; 100%; all party members (AoE)"
+            "summary": "magic damage; element Earth; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -11464,7 +11464,7 @@
               "Water"
             ],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11478,7 +11478,7 @@
               "raw_power": 500,
               "defense_0_max": 551
             },
-            "summary": "magic damage; element Water; 100%; all party members (AoE)"
+            "summary": "magic damage; element Water; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -11570,7 +11570,7 @@
               "Fire"
             ],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11584,7 +11584,7 @@
               "raw_power": 500,
               "defense_0_max": 551
             },
-            "summary": "magic damage; element Fire; 100%; all party members (AoE)"
+            "summary": "magic damage; element Fire; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -11676,7 +11676,7 @@
               "Wind"
             ],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11690,7 +11690,7 @@
               "raw_power": 500,
               "defense_0_max": 551
             },
-            "summary": "magic damage; element Wind; 100%; all party members (AoE)"
+            "summary": "magic damage; element Wind; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -11782,7 +11782,7 @@
               "Lightning"
             ],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11796,7 +11796,7 @@
               "raw_power": 500,
               "defense_0_max": 551
             },
-            "summary": "magic damage; element Lightning; 100%; all party members (AoE)"
+            "summary": "magic damage; element Lightning; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -11888,7 +11888,7 @@
               "Ice"
             ],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -11902,7 +11902,7 @@
               "raw_power": 500,
               "defense_0_max": 551
             },
-            "summary": "magic damage; element Ice; 100%; all party members (AoE)"
+            "summary": "magic damage; element Ice; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -11994,7 +11994,7 @@
               "Darkness"
             ],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -12008,7 +12008,7 @@
               "raw_power": 500,
               "defense_0_max": 551
             },
-            "summary": "magic damage; element Darkness; 100%; all party members (AoE)"
+            "summary": "magic damage; element Darkness; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -12096,7 +12096,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -12110,7 +12110,7 @@
               "raw_power": 500,
               "defense_0_max": 551
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 550,
           "fp_cost_mode": "required"
@@ -12166,7 +12166,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000200",
             "status_chance_pct": 100,
@@ -12185,7 +12185,7 @@
               "formula_id": "0x00",
               "note": "No formula effect (slot 0 is a no-op); action status masks still apply."
             },
-            "summary": "No formula effect (slot 0 is a no-op); action status masks still apply; status Nightmare at 100% per bit; table 12 except 0% for target monster ids 348/466; all party members (AoE)"
+            "summary": "No formula effect (slot 0 is a no-op); action status masks still apply; status Nightmare at 100% per bit; table 12 except 0% for target monster ids 348/466; all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 80,
           "fp_cost_mode": "required"
@@ -12361,7 +12361,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 14,
-            "scope": "all actors in every group (side -3, slot -1)",
+            "scope": "all actors in every group",
             "target_mode_ignored": false,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -12371,7 +12371,7 @@
               "formula_id": "0x44",
               "note": "Anti-Magic: sets the anti-magic battle flag and zeroes all nine stat deltas on every enemy actor."
             },
-            "summary": "Anti-Magic: sets the anti-magic battle flag and zeroes all nine stat deltas on every enemy actor; 100%; all actors in every group (side -3, slot -1)"
+            "summary": "Anti-Magic: sets the anti-magic battle flag and zeroes all nine stat deltas on every enemy actor; 100%; all actors in every group"
           },
           "fp_cost_tenths": 250,
           "fp_cost_mode": "required"
@@ -12546,7 +12546,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -12556,7 +12556,7 @@
               "formula_id": "0x3c",
               "note": "Demonangle: target HP delta = -cur_hp; flags 0x84; sets the Demonangle battle flag."
             },
-            "summary": "Demonangle: target HP delta = -cur_hp; flags 0x84; sets the Demonangle battle flag; level table (attacker level - target level, handler 8); all party members (AoE)"
+            "summary": "Demonangle: target HP delta = -cur_hp; flags 0x84; sets the Demonangle battle flag; level table (attacker level - target level, handler 8); all enemies (every group)"
           },
           "fp_cost_tenths": 600,
           "fp_cost_mode": "required"
@@ -12778,7 +12778,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -12788,7 +12788,7 @@
               "formula_id": "0x16",
               "note": "Esc Down: EVA delta -= target EVA effective."
             },
-            "summary": "Esc Down: EVA delta -= target EVA effective; level table (attacker level - target level, handler 9); all party members (AoE)"
+            "summary": "Esc Down: EVA delta -= target EVA effective; level table (attacker level - target level, handler 9); all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 800,
           "fp_cost_mode": "required"
@@ -12825,7 +12825,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -12835,7 +12835,7 @@
               "formula_id": "0x37",
               "note": "GellaCrazy: party use spends party gella; enemy use sums live enemy-group gella; target HP delta = -(value % 10000)."
             },
-            "summary": "GellaCrazy: party use spends party gella; enemy use sums live enemy-group gella; target HP delta = -(value % 10000); 100%; all party members (AoE)"
+            "summary": "GellaCrazy: party use spends party gella; enemy use sums live enemy-group gella; target HP delta = -(value % 10000); 100%; all enemies (every group)"
           },
           "fp_cost_tenths": 990,
           "fp_cost_mode": "required"
@@ -12899,7 +12899,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -12909,7 +12909,7 @@
               "formula_id": "0x18",
               "note": "Weakness/Def Down: DFP delta -= quarter(DFP base); MGR delta -= quarter(MGR base)."
             },
-            "summary": "Weakness/Def Down: DFP delta -= quarter(DFP base); MGR delta -= quarter(MGR base); level table (attacker level - target level, handler 9); all party members (AoE)"
+            "summary": "Weakness/Def Down: DFP delta -= quarter(DFP base); MGR delta -= quarter(MGR base); level table (attacker level - target level, handler 9); all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 850,
           "fp_cost_mode": "required"
@@ -12973,7 +12973,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 3,
-            "scope": "all party members (AoE)",
+            "scope": "all monsters of the same type in the target group",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -12983,7 +12983,7 @@
               "formula_id": "0x7f",
               "note": "Canceller: magic damage target MGR effective - user SOR effective * s1 / 10; on hit, also cancels the target's action for the rest of the round."
             },
-            "summary": "Canceller: magic damage target MGR effective - user SOR effective * s1 / 10; on hit, also cancels the target's action for the rest of the round; level table (attacker level - target level, handler 8); all party members (AoE)"
+            "summary": "Canceller: magic damage target MGR effective - user SOR effective * s1 / 10; on hit, also cancels the target's action for the rest of the round; level table (attacker level - target level, handler 8); all monsters of the same type in the target group"
           },
           "fp_cost_tenths": 250,
           "fp_cost_mode": "required"
@@ -15595,7 +15595,7 @@
             "element_mask": "0x00",
             "elements": [],
             "scope_id": 5,
-            "scope": "all party members (AoE)",
+            "scope": "all enemies (every group)",
             "target_mode_ignored": true,
             "status_mask": "0x00000000",
             "status_chance_pct": null,
@@ -15609,7 +15609,7 @@
               "raw_power": 1000,
               "defense_0_max": 1101
             },
-            "summary": "magic damage; 100%; all party members (AoE)"
+            "summary": "magic damage; 100%; all enemies (every group)"
           },
           "force_level": 2,
           "fp_cost_tenths": 500,
@@ -27033,7 +27033,7 @@
           "element_mask": "0x00",
           "elements": [],
           "scope_id": 5,
-          "scope": "all party members (AoE)",
+          "scope": "all enemies (every group)",
           "target_mode_ignored": true,
           "status_mask": "0x00000000",
           "status_chance_pct": null,
@@ -27047,7 +27047,7 @@
             "raw_power": 2000,
             "defense_0_max": 2201
           },
-          "summary": "magic damage; 100%; all party members (AoE)"
+          "summary": "magic damage; 100%; all enemies (every group)"
         },
         "fp_cost_tenths": 500,
         "fp_cost_mode": "required",
@@ -27089,7 +27089,7 @@
           "element_mask": "0x00",
           "elements": [],
           "scope_id": 5,
-          "scope": "all party members (AoE)",
+          "scope": "all enemies (every group)",
           "target_mode_ignored": true,
           "status_mask": "0x00000000",
           "status_chance_pct": null,
@@ -27099,7 +27099,7 @@
             "formula_id": "0x66",
             "note": "Last Burst: zeroes user FP and sets user HP to 1 before magic damage."
           },
-          "summary": "magic damage; 100%; all party members (AoE); sets user HP to 1 and FP to 0"
+          "summary": "magic damage; 100%; all enemies (every group); sets user HP to 1 and FP to 0"
         },
         "fp_cost_tenths": 990,
         "fp_cost_mode": "required",
