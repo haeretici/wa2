@@ -869,6 +869,28 @@ function renderStatusBadges(action) {
     </div>`;
 }
 
+function renderDefendBadge(skill, action) {
+  const rawFlags = String(skill.skill_flags ?? "");
+  const flags = Number.parseInt(rawFlags, 16);
+  if (!Number.isFinite(flags)) return "";
+  const klass = flags & 3;
+  const category = Number(action?.subtype ?? 0) & 0x0f;
+  if (klass === 0) {
+    const title =
+      "Up P Defend (PS 15) applies: Physical/ARM class (flags & 3 == 0), " +
+      "party target, battle flag 14 clear. Rank 1..3 subtracts 5/10/15 from s1.";
+    return `<span class="skill-tag skill-defend skill-defend-p" title="${escapeHtml(title)}">Up P Defend</span>`;
+  }
+  if (klass === 1 && (category === 0 || category === 1 || category === 8)) {
+    const title =
+      "Up M Defend (PS 16) applies: Crest Sorcery (flags & 3 == 1), " +
+      `action category ${category} (allowed 0/1/8), party target, battle flag 14 clear. ` +
+      "Rank 1..3 subtracts 5/10/15 from s1.";
+    return `<span class="skill-tag skill-defend skill-defend-m" title="${escapeHtml(title)}">Up M Defend</span>`;
+  }
+  return "";
+}
+
 function renderSkills(monster) {
   const bySlot = skillById(monster);
   let html = "";
@@ -890,6 +912,8 @@ function renderSkills(monster) {
     const range = formulaUnlifted ? null : describeDamageRange(skill);
     const tags = [];
     if (skill.skill_class) tags.push(`<span class="skill-tag">${escapeHtml(skill.skill_class)}</span>`);
+    const defendBadge = renderDefendBadge(skill, action);
+    if (defendBadge) tags.push(defendBadge);
     const elements = action.elements || [];
     if (elements.length) {
       tags.push(`<span class="skill-tag">${escapeHtml(elements.join(", "))}</span>`);

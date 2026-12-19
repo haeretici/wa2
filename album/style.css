@@ -625,6 +625,16 @@
   color: var(--text-main);
 }
 
+.skill-defend-m {
+  color: var(--gold);
+  border-color: rgba(255, 209, 102, 0.55);
+}
+
+.skill-defend-p {
+  color: var(--accent);
+  border-color: rgba(106, 166, 255, 0.45);
+}
+
 .skill-effect {
   color: var(--text-main);
   font-size: 11px;

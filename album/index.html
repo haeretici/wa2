@@ -249,7 +249,7 @@
             <article class="card wide-card">
               <h3>Skills</h3>
               <div class="skill-slots" id="skillSlots"></div>
-              <p class="record-hint">Skill ids index the EXE skill table. <code>65535</code> is an empty slot. Damage is shown for a neutral target at DEF/MGR 0 before elemental affinity and Defend; physical/magic variance is <code>1.00x-1.10x+1</code> (heals skip variance). Defend halves <code>s1</code> before defense; <code>Up M Defend</code> does not reduce monster special magic (<code>skill_flags &amp; 3 == 2</code>). The AI table below uses the same eight slots.</p>
+              <p class="record-hint">Skill ids index the EXE skill table. <code>65535</code> is an empty slot. Damage is shown for a neutral target at DEF/MGR 0 before elemental affinity and Defend; physical/magic variance is <code>1.00x-1.10x+1</code> (heals skip variance). Skill badges appear only when a Defend personal skill applies: <code>Up P Defend</code> for <code>physical/ARM</code> (<code>flags &amp; 3 == 0</code>), and <code>Up M Defend</code> for <code>Crest Sorcery</code> (<code>1</code>) with action category <code>0</code>/<code>1</code>/<code>8</code>; monster special (<code>2</code>) gets neither (party target, battle flag 14 clear). The Defend command halves <code>s1</code> for category <code>0</code> regardless of class. The AI table below uses the same eight slots.</p>
             </article>
 
             <article class="card wide-card">
