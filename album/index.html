@@ -213,7 +213,12 @@
             <article class="card">
               <h3>Stats</h3>
               <div class="stat-grid" id="statGrid"></div>
+              <div class="field stats-flag-field">
+                <span>Insta-death immunity</span>
+                <div class="value" id="statsInstaDeath"></div>
+              </div>
               <p class="record-hint">The engine clamps the nine core stats to 0..999. EVA is clamped to 0..100 in battle.</p>
+              <p class="record-hint"><code>Insta-death immunity</code> is monster record byte <code>+8</code> bit <code>0x01</code>. Actor build ORs <code>0x10</code> into record byte <code>+9</code> (<code>actor+115</code>), forcing hit rate <code>0</code> against actions whose <code>action[8]</code> has bit <code>0x10</code>, such as Guillotine, Arcana 13, and Demonangle. <code>TurnUndead</code> uses the same trait bit to deal magic damage instead of instant KO.</p>
             </article>
 
             <article class="card">

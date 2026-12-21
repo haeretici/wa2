@@ -92,6 +92,7 @@ const els = {
   identityHint: document.getElementById("identityHint"),
   identityPack: document.getElementById("identityPack"),
   statGrid: document.getElementById("statGrid"),
+  statsInstaDeath: document.getElementById("statsInstaDeath"),
   rewardDropItem: document.getElementById("rewardDropItem"),
   rewardDropRate: document.getElementById("rewardDropRate"),
   rewardStealItem: document.getElementById("rewardStealItem"),
@@ -602,16 +603,21 @@ function renderMonsterList() {
     els.monsterList.innerHTML =
       `<div class="monster-empty">${state.monsters.length ? "No monster matches that name filter." : "No monster records were found."}</div>`;
   } else {
-    els.monsterList.innerHTML = state.filtered.map((monster) => `
+    els.monsterList.innerHTML = state.filtered.map((monster) => {
+      const immuneFlag = monster.instant_death_immune === true
+        ? ` · <span class="insta-death-flag">Immune to insta-death</span>`
+        : "";
+      return `
       <button type="button" class="monster-item${monster.monster_id === state.selectedId ? " active" : ""}"
         data-monster="${monster.monster_id}">
         <div class="row">
           <span class="name">${escapeHtml(monster.name)}</span>
           <span class="mono">#${monster.monster_id}</span>
         </div>
-        <div class="meta">Lv ${monster.level} · ${formatNumber(monster.hp)} HP · Album row ${monster.album_id}</div>
+        <div class="meta">Lv ${monster.level} · ${formatNumber(monster.hp)} HP · Album row ${monster.album_id}${immuneFlag}</div>
       </button>
-    `).join("");
+    `;
+    }).join("");
     const active = els.monsterList.querySelector(".monster-item.active");
     if (active) active.scrollIntoView({ block: "nearest" });
   }
@@ -656,6 +662,13 @@ function renderRecord(monster) {
       <div class="value mono">${formatNumber(monster.stats?.[name] ?? 0)}</div>
     </div>
   `).join("");
+  if (typeof monster.instant_death_immune === "boolean") {
+    els.statsInstaDeath.innerHTML = monster.instant_death_immune
+      ? `<span class="insta-death-badge immune">Immune</span>`
+      : `<span class="insta-death-badge vulnerable">Vulnerable</span>`;
+  } else {
+    els.statsInstaDeath.textContent = "—";
+  }
 
   els.rewardDropItem.textContent = formatItem(monster.drop_item_id, monster.drop_item);
   els.rewardDropRate.textContent = String(monster.drop_rate_pct ?? 0);
