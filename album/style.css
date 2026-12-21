@@ -395,10 +395,41 @@
   color: var(--text-main);
 }
 
+.insta-death-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.insta-death-badge.immune {
+  border-color: rgba(255, 209, 102, 0.55);
+  background: var(--gold-dim);
+  color: var(--gold);
+}
+
+.insta-death-badge.vulnerable {
+  background: var(--bg-panel);
+  color: var(--text-dim);
+}
+
+.monster-item .insta-death-flag {
+  color: var(--gold);
+}
+
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+
+.stats-flag-field {
+  margin-top: 10px;
 }
 
 .element-table {
