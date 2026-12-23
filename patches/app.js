@@ -11,8 +11,8 @@ import {
 const PATCHES = {
   "translation-pt-v1": {
     id: "translation-pt-v1",
-    label: "Portuguese translation pt/1.4",
-    tag: "pt-1.4",
+    label: "Portuguese translation pt/1.5",
+    tag: "pt-1.5",
     volume: "WILDARMS2",
     file: "translation-pt-v1/patches.txt",
   },
