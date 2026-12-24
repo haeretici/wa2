@@ -17,9 +17,19 @@ import {
   createFieldItemMarkers,
   fieldItemSpotFromObject,
 } from "./field-items.js";
+import {
+  WALKS,
+  defaultPinFocus,
+  formationsFor,
+  intersecting,
+  scanWalk,
+  sortPinSpots,
+  walkWinners,
+} from "./encounters.js";
 
 const FOCUS_DISTANCE = { city: 10, item: 10, encounter: 10 };
 const ENCOUNTER_COLOR = 0x7dff57;
+const SEA_COLOR = 0x66e0ff;
 const KIND_LABELS = { city: "Cities", item: "Items", encounter: "Encounters" };
 
 // The exported GLB sits in a node scaled by 0.005 and the raw zone coordinates
@@ -57,6 +67,10 @@ const state = {
   rayDirty: false,
   lastRaycast: 0,
   snapGrid: true,
+  pinTable: "land",
+  pinWalk: "all",
+  pinSub: 0,
+  pinFocusKey: null,
 };
 
 const els = {
@@ -100,6 +114,8 @@ const els = {
   lookToggle: document.getElementById("lookToggle"),
   keepCameraToggle: document.getElementById("keepCameraToggle"),
   bgSwatches: document.getElementById("bgSwatches"),
+  pinEncounters: document.getElementById("pinEncounters"),
+  pinEncounterBody: document.getElementById("pinEncounterBody"),
   importModal: document.getElementById("importModal"),
   discDropZone: document.getElementById("discDropZone"),
   discFileInput: document.getElementById("discFileInput"),
@@ -278,6 +294,41 @@ regionEdges.renderOrder = 13;
 regionOverlay.add(regionFill, regionEdges);
 regionOverlay.visible = false;
 
+const outlineGroup = new THREE.Group();
+const outlinePool = [];
+
+function tableColor(table) {
+  return table === "sea" ? SEA_COLOR : ENCOUNTER_COLOR;
+}
+
+function outlineSlot(index) {
+  const existing = outlinePool[index];
+  if (existing) return existing;
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(regionGeometry),
+    new THREE.LineBasicMaterial({
+      color: ENCOUNTER_COLOR,
+      transparent: true,
+      opacity: 0.7,
+      depthTest: false,
+      depthWrite: false,
+    })
+  );
+  edges.renderOrder = 11;
+  const group = new THREE.Group();
+  group.add(edges);
+  group.visible = false;
+  outlineGroup.add(group);
+  const slot = { group, edges };
+  outlinePool[index] = slot;
+  return slot;
+}
+
+function hideOutlines() {
+  outlineGroup.visible = false;
+  for (const slot of outlinePool) slot.group.visible = false;
+}
+
 function detachRegionOverlay() {
   if (regionOverlay.parent) {
     regionOverlay.parent.remove(regionOverlay);
@@ -285,8 +336,10 @@ function detachRegionOverlay() {
   regionOverlay.visible = false;
 }
 
-function updateRegionOverlay(spot) {
-  if (!spot || spot.kind !== "encounter" || !state.anchorNode) {
+function updateRegionOverlay(spot, allowFull = false) {
+  // A pin skips the full-map fallback: filling 0..20480 hides every other box.
+  // Choosing that row from the list still draws it.
+  if (!spot || spot.kind !== "encounter" || !state.anchorNode || (spot.full_map && !allowFull)) {
     detachRegionOverlay();
     return;
   }
@@ -294,6 +347,9 @@ function updateRegionOverlay(spot) {
     detachRegionOverlay();
     state.anchorNode.add(regionOverlay);
   }
+  const color = tableColor(spot.table);
+  regionFillMaterial.color.setHex(color);
+  regionEdgeMaterial.color.setHex(color);
   // The GLB root carries the map rotation and the 0.005 scale, so the raw
   // world box is applied in the same local space as the spot coordinates.
   regionOverlay.position.set(spot.glb_x, 0, spot.glb_z);
@@ -303,6 +359,35 @@ function updateRegionOverlay(spot) {
     spot.glb_z1 - spot.glb_z0
   );
   regionOverlay.visible = true;
+}
+
+function sameGround(a, b) {
+  return a.x0 === b.x0 && a.z0 === b.z0 && a.x1 === b.x1 && a.z1 === b.z1;
+}
+
+function showOutlines(spots) {
+  if (!state.anchorNode) return;
+  if (outlineGroup.parent !== state.anchorNode) {
+    if (outlineGroup.parent) outlineGroup.parent.remove(outlineGroup);
+    state.anchorNode.add(outlineGroup);
+  }
+  const seen = new Set();
+  let count = 0;
+  for (const spot of spots) {
+    const key = `${spot.x0}:${spot.z0}:${spot.x1}:${spot.z1}`;
+    if (seen.has(key) || spot.full_map) continue;
+    seen.add(key);
+    const slot = outlineSlot(count);
+    count += 1;
+    slot.edges.material.color.setHex(tableColor(spot.table));
+    slot.group.position.set(spot.glb_x, 0, spot.glb_z);
+    slot.group.scale.set(spot.glb_x1 - spot.glb_x0, 1, spot.glb_z1 - spot.glb_z0);
+    slot.group.visible = true;
+  }
+  for (let i = count; i < outlinePool.length; i++) {
+    outlinePool[i].group.visible = false;
+  }
+  outlineGroup.visible = count > 0;
 }
 
 function resizeRenderer() {
@@ -483,16 +568,20 @@ function refreshHover() {
 
 function pinProbe(probe) {
   state.pinned = probe;
+  state.pinFocusKey = null;
   pinMarker.group.position.copy(probe.world);
   pinMarker.group.position.y += 0.02;
   pinMarker.group.visible = true;
   cursorMarker.group.visible = false;
   updateProbePanel();
+  renderPinPanel();
+  applyPinOverlay();
 }
 
 function unpinProbe() {
   state.pinned = null;
   pinMarker.group.visible = false;
+  hideOutlines();
   if (state.pointer) {
     state.rayDirty = true;
     refreshHover();
@@ -501,6 +590,9 @@ function unpinProbe() {
     showCursor(null);
     updateProbePanel();
   }
+  const spot = spotByKey(state.selectedKey);
+  updateRegionOverlay(spot && spot.kind === "encounter" ? spot : null, true);
+  renderPinPanel();
 }
 
 function flashButton(button, text) {
@@ -604,6 +696,297 @@ function updateCounts() {
 function formatChance(value) {
   const digits = value < 1 ? 2 : 1;
   return `${Number(value.toFixed(digits))}%`;
+}
+
+function formatLevel(level) {
+  const n = Number(level);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+
+function pinView() {
+  if (!state.pinned || !state.data) return null;
+  const table = state.pinTable === "sea" ? "sea" : "land";
+  state.pinTable = table;
+  const known = new Set(["all", ...WALKS[table].map((walk) => walk.id)]);
+  if (!known.has(state.pinWalk)) state.pinWalk = "all";
+  const x = state.pinned.x;
+  const z = state.pinned.z;
+  const spots = state.data.spots;
+  const hits = intersecting(spots, table, x, z);
+  const wins = walkWinners(spots, table, x, z);
+  let list = sortPinSpots(hits, wins, table);
+  if (state.pinWalk !== "all") {
+    const walk = WALKS[table].find((item) => item.id === state.pinWalk);
+    const winner = walk ? scanWalk(spots, table, walk, x, z) : null;
+    list = winner ? [winner] : [];
+  }
+  if (!list.some((spot) => spot.key === state.pinFocusKey)) {
+    state.pinFocusKey = defaultPinFocus(list, wins, table);
+  }
+  return {
+    x,
+    z,
+    table,
+    list,
+    wins,
+    showBlock: table === "land" && hits.some((spot) => Array.isArray(spot.alt)),
+  };
+}
+
+function showPinOutlines(exclude) {
+  const view = pinView();
+  if (!view) {
+    hideOutlines();
+    return;
+  }
+  showOutlines(view.list.filter((spot) => !exclude || !sameGround(spot, exclude)));
+}
+
+function applyPinOverlay() {
+  const view = pinView();
+  if (!view) {
+    hideOutlines();
+    return;
+  }
+  const focus = view.list.find((spot) => spot.key === state.pinFocusKey) || null;
+  updateRegionOverlay(focus);
+  showOutlines(view.list.filter((spot) => !focus || !sameGround(spot, focus)));
+}
+
+function setPinFilter(patch, keepFocus = false) {
+  Object.assign(state, patch);
+  if (!keepFocus) state.pinFocusKey = null;
+  renderPinPanel();
+  applyPinOverlay();
+}
+
+function monsterLink(monster) {
+  const linked = monster.album_id != null;
+  const node = document.createElement(linked ? "a" : "span");
+  node.className = linked ? "monster-name album-link" : "monster-name";
+  node.textContent = monster.name;
+  if (!linked) return node;
+  node.href = `../album/#monster=${monster.album_id}`;
+  node.target = "_blank";
+  node.rel = "noopener";
+  node.title = `Open ${monster.name} in the Monster Album`;
+  node.addEventListener("click", (event) => event.stopPropagation());
+  return node;
+}
+
+function formationNode(entry) {
+  const monsters = entry.monsters || [];
+  if (!monsters.length) {
+    const span = document.createElement("span");
+    span.className = entry.group === 0 ? "dim-text" : "formation";
+    span.textContent = entry.formation;
+    return span;
+  }
+  const span = document.createElement("span");
+  span.className = "formation";
+  monsters.forEach((monster, index) => {
+    if (index) {
+      const plus = document.createElement("span");
+      plus.className = "plus";
+      plus.textContent = " + ";
+      span.appendChild(plus);
+    }
+    span.appendChild(monsterLink(monster));
+    const count = document.createElement("span");
+    count.className = "count";
+    count.textContent = ` ×${monster.count}`;
+    span.appendChild(count);
+  });
+  return span;
+}
+
+function blockChips() {
+  const blocks = document.createElement("div");
+  blocks.className = "enc-chip-row";
+  blocks.append(
+    chipButton("Block 0", state.pinSub !== 2, "Default land block. Halfword 0x800F614E is 0.", () => {
+      setPinFilter({ pinSub: 0 }, true);
+    }),
+    chipButton("Block 2", state.pinSub === 2, "The other land block. Halfword 0x800F614E is 1.", () => {
+      setPinFilter({ pinSub: 2 }, true);
+    })
+  );
+  return blocks;
+}
+
+function chipButton(label, active, title, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "enc-chip" + (active ? " active" : "");
+  button.textContent = label;
+  button.title = title;
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function renderSpotCard(spot, wins) {
+  const active = state.pinned
+    ? spot.key === state.pinFocusKey
+    : spot.key === state.selectedKey;
+  const card = document.createElement("article");
+  card.className = "enc-card" + (active ? " active" : "");
+
+  const head = document.createElement("button");
+  head.type = "button";
+  head.className = "enc-card-head";
+  head.title = spot.full_map
+    ? "Full-map fallback. A tighter box wins when one contains the point."
+    : "Show this region on the map";
+  const name = document.createElement("span");
+  name.textContent = spot.name;
+  const rate = document.createElement("span");
+  rate.className = "enc-base";
+  rate.textContent = `${formatChance(spot.chance)} base`;
+  rate.title = "Base chance per encounter check";
+  head.append(name, rate);
+  head.addEventListener("click", () => {
+    if (state.pinned) {
+      state.pinFocusKey = spot.key;
+      if (spot.full_map) {
+        state.selectedKey = spot.key;
+        renderList({ scrollSelected: true });
+        updateHudSpot(spot);
+        renderPinPanel();
+        updateRegionOverlay(spot, true);
+        showPinOutlines(spot);
+        return;
+      }
+    }
+    selectSpot(spot);
+  });
+
+  const badges = document.createElement("div");
+  badges.className = "enc-badges";
+  const parts = [];
+  const walks = wins ? wins.get(spot.key) : null;
+  if (walks && walks.length) {
+    parts.push(walks.map((walk) => walk.label).join(" · "));
+  } else if (spot.full_map) {
+    parts.push("Fallback");
+  } else if (wins) {
+    parts.push("Earlier region wins");
+  }
+  if (spot.nearest) parts.push(`near ${spot.nearest}`);
+  if (spot.same_box && spot.same_box.length) {
+    parts.push(`same ground as region ${spot.same_box.join(", ")}`);
+  }
+  badges.textContent = parts.join(" · ");
+
+  const rows = document.createElement("div");
+  const formations = formationsFor(spot, state.pinSub);
+  for (const entry of formations) {
+    const row = document.createElement("div");
+    row.className = "formation-row" + (entry.group === 0 ? " none" : "");
+    const share = document.createElement("span");
+    share.className = "mono share";
+    share.textContent = formatChance(entry.share);
+    const level = formatLevel(entry.level);
+    share.title = [
+      `${Number(entry.share).toFixed(2)}% of rolls`,
+      `group ${entry.group}`,
+      level ? `level ${level}` : "",
+    ].filter(Boolean).join(" · ");
+    row.append(formationNode(entry), share);
+    rows.appendChild(row);
+  }
+
+  card.append(head, badges, rows);
+  if (state.pinned && state.pinSub === 2 && spot.table === "land" && !Array.isArray(spot.alt)) {
+    const same = document.createElement("p");
+    same.className = "pin-hint";
+    same.textContent = "Block 2 matches block 0.";
+    card.appendChild(same);
+  }
+  return card;
+}
+
+function renderPinPanel() {
+  const root = els.pinEncounterBody;
+  if (!root || !els.pinEncounters) return;
+  root.replaceChildren();
+  const view = pinView();
+  if (view) {
+    els.pinEncounters.classList.toggle("sea", view.table === "sea");
+    const coords = document.createElement("p");
+    coords.className = "pin-coords mono";
+    coords.textContent = `x ${view.x} · z ${view.z}`;
+
+    const filters = document.createElement("div");
+    filters.className = "enc-filters";
+    const tables = document.createElement("div");
+    tables.className = "enc-chip-row";
+    const landCount = intersecting(state.data.spots, "land", view.x, view.z)
+      .filter((spot) => !spot.full_map).length;
+    const seaCount = intersecting(state.data.spots, "sea", view.x, view.z)
+      .filter((spot) => !spot.full_map).length;
+    tables.append(
+      chipButton(`Land ${landCount}`, view.table === "land", "Slot 16. Used unless the map kind is 2.", () => {
+        setPinFilter({ pinTable: "land" });
+      }),
+      chipButton(`Sea ${seaCount}`, view.table === "sea", "Slot 15. The field tick uses this only when map kind is 2.", () => {
+        setPinFilter({ pinTable: "sea" });
+      })
+    );
+    const walks = document.createElement("div");
+    walks.className = "enc-chip-row";
+    walks.append(chipButton(
+      "Every box",
+      state.pinWalk === "all",
+      "Every exported region whose box contains the pin.",
+      () => setPinFilter({ pinWalk: "all" })
+    ));
+    for (const walk of WALKS[view.table]) {
+      walks.append(chipButton(
+        walk.label,
+        state.pinWalk === walk.id,
+        walk.title,
+        () => setPinFilter({ pinWalk: walk.id })
+      ));
+    }
+    filters.append(tables, walks);
+    if (view.showBlock) filters.appendChild(blockChips());
+    const note = document.createElement("p");
+    note.className = "pin-hint";
+    note.textContent = view.table === "sea"
+      ? "Sea is its own scan. Boxes are half-open: the far edge belongs to the next region."
+      : "Land is its own scan. Boxes are half-open: the far edge belongs to the next region.";
+
+    const list = document.createElement("div");
+    if (!view.list.length) {
+      const empty = document.createElement("p");
+      empty.className = "pin-hint";
+      empty.textContent = "No exported region contains this point.";
+      list.appendChild(empty);
+    } else {
+      for (const spot of view.list) list.appendChild(renderSpotCard(spot, view.wins));
+    }
+    root.append(coords, filters, note, list);
+    return;
+  }
+
+  const selected = spotByKey(state.selectedKey);
+  if (selected && selected.kind === "encounter") {
+    els.pinEncounters.classList.toggle("sea", selected.table === "sea");
+    const note = document.createElement("p");
+    note.className = "pin-hint";
+    note.textContent = "Click the map to list every box that contains the pin.";
+    const parts = [note];
+    if (selected.table === "land" && Array.isArray(selected.alt)) parts.push(blockChips());
+    parts.push(renderSpotCard(selected, null));
+    root.append(...parts);
+    return;
+  }
+  els.pinEncounters.classList.remove("sea");
+  const hint = document.createElement("p");
+  hint.className = "pin-hint";
+  hint.textContent = "Click the map to list the encounter boxes that contain that point.";
+  root.appendChild(hint);
 }
 
 function formationList(spot) {
@@ -870,7 +1253,7 @@ function placeMarker(spot) {
   const color = spot.kind === "item"
     ? 0xffd166
     : spot.kind === "encounter"
-      ? ENCOUNTER_COLOR
+      ? tableColor(spot.table)
       : 0x6aa6ff;
   markerRing.material.color.setHex(color);
   markerBeam.material.color.setHex(color);
@@ -961,6 +1344,18 @@ function selectSpot(spot) {
   if (state.root) {
     focusSpot(spot);
   }
+  if (state.pinned && spot.kind === "encounter") {
+    const inside = spot.x0 <= state.pinned.x && state.pinned.x < spot.x1
+      && spot.z0 <= state.pinned.z && state.pinned.z < spot.z1;
+    if (inside) {
+      state.pinTable = spot.table === "sea" ? "sea" : "land";
+      state.pinWalk = "all";
+      state.pinFocusKey = spot.key;
+    }
+  }
+  renderPinPanel();
+  if (spot.kind === "encounter") updateRegionOverlay(spot, true);
+  if (state.pinned) showPinOutlines(spot.kind === "encounter" ? spot : null);
 }
 
 function clearSelection() {
@@ -971,6 +1366,8 @@ function clearSelection() {
   if (!state.data) return;
   renderList();
   updateHudMap();
+  renderPinPanel();
+  if (state.pinned) applyPinOverlay();
 }
 
 function countTriangles(root) {
@@ -1074,6 +1471,7 @@ async function loadModel(index, { initial = false } = {}) {
       updateHudMap();
     }
     state.pendingFocus = false;
+    if (state.pinned) applyPinOverlay();
   } catch (err) {
     if (token === state.loadToken) {
       console.error(err);
@@ -1313,6 +1711,7 @@ async function init() {
     renderModelButtons();
     updateCounts();
     renderList();
+    renderPinPanel();
     await updateNotice.refresh();
 
     const staticUrls = await detectStaticAssets(state.data.models);

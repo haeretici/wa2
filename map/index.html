@@ -61,7 +61,8 @@
         <p>Click a name to focus the camera.</p>
         <p class="mono">Hover the map to read x/y/z for patches.</p>
         <p class="mono">Gold crystals mark field-search items.</p>
-        <p class="mono">Green areas mark encounter regions.</p>
+        <p class="mono">Green boxes are land encounters. Blue boxes are sea.</p>
+        <p class="mono">A pin lists every encounter box that contains that point.</p>
       </footer>
     </aside>
 
@@ -109,6 +110,11 @@
     </main>
 
     <aside class="sidebar right-panel">
+      <div class="inspector-section pin-enc" id="pinEncounters">
+        <h2>Encounters here</h2>
+        <div id="pinEncounterBody"></div>
+      </div>
+
       <div class="inspector-section">
         <h2>Display</h2>
         <div class="control-group">
