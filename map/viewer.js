@@ -13,6 +13,10 @@ import {
   readSharedDisc,
   readStoredModels,
 } from "../js/storage.js";
+import {
+  createFieldItemMarkers,
+  fieldItemSpotFromObject,
+} from "./field-items.js";
 
 const FOCUS_DISTANCE = { city: 10, item: 10, encounter: 10 };
 const ENCOUNTER_COLOR = 0x7dff57;
@@ -375,8 +379,8 @@ function makeProbe(raw) {
   };
 }
 
-function raycastProbe(clientX, clientY) {
-  if (!state.root || !state.anchorNode) return null;
+function pointerHits(clientX, clientY) {
+  if (!state.root || !state.anchorNode) return [];
   const rect = els.canvas.getBoundingClientRect();
   pointerNdc.set(
     ((clientX - rect.left) / rect.width) * 2 - 1,
@@ -384,9 +388,11 @@ function raycastProbe(clientX, clientY) {
   );
   raycaster.setFromCamera(pointerNdc, camera);
   state.root.updateMatrixWorld(true);
-  const hits = raycaster.intersectObject(state.root, true);
-  if (!hits.length) return null;
-  const world = hits[0].point.clone();
+  return raycaster.intersectObject(state.root, true);
+}
+
+function probeFromHit(hit) {
+  const world = hit.point.clone();
   const local = state.anchorNode.worldToLocal(world.clone());
   return makeProbe({
     world,
@@ -394,6 +400,13 @@ function raycastProbe(clientX, clientY) {
     y: local.y,
     z: local.z + WORLD_HALF,
   });
+}
+
+function raycastProbe(clientX, clientY) {
+  const hit = pointerHits(clientX, clientY).find(
+    (entry) => !fieldItemSpotFromObject(entry.object)
+  );
+  return hit ? probeFromHit(hit) : null;
 }
 
 function showCursor(probe) {
@@ -1036,6 +1049,8 @@ async function loadModel(index, { initial = false } = {}) {
     state.anchorNode = state.root.getObjectByName(model.id) ||
       state.root.children[0] ||
       state.root;
+    const itemSpots = state.data.spots.filter((spot) => spot.kind === "item");
+    state.anchorNode.add(createFieldItemMarkers(itemSpots).group);
     displayManager.attachRoot(state.root);
     state.triangles = countTriangles(state.root);
     if (state.pointer && !state.pinned) state.rayDirty = true;
@@ -1173,8 +1188,14 @@ els.canvas.addEventListener("pointerup", (event) => {
   pressOrigin = null;
   // A left-drag orbits (or pans); only a click with almost no travel pins.
   if (moved > 5) return;
-  const probe = raycastProbe(event.clientX, event.clientY);
-  if (probe) pinProbe(probe);
+  const hits = pointerHits(event.clientX, event.clientY);
+  if (!hits.length) return;
+  const itemSpot = fieldItemSpotFromObject(hits[0].object);
+  if (itemSpot) {
+    selectSpot(itemSpot);
+    return;
+  }
+  pinProbe(probeFromHit(hits[0]));
 });
 
 els.canvas.addEventListener("pointermove", (event) => {
