@@ -9,7 +9,6 @@ import {
   saveStoredModels,
 } from "./storage.js";
 
-let fieldItemSpotsPromise = null;
 let roomItemTablesPromise = null;
 
 function loadRoomItemTables() {
@@ -22,23 +21,6 @@ function loadRoomItemTables() {
       .catch(() => null);
   }
   return roomItemTablesPromise;
-}
-
-function loadFieldItemSpots() {
-  if (!fieldItemSpotsPromise) {
-    fieldItemSpotsPromise = fetch(
-      new URL("../map/data/worldmap.json", import.meta.url),
-      { cache: "no-store" }
-    )
-      .then((resp) => (resp.ok ? resp.json() : null))
-      .then((data) =>
-        (data?.spots || [])
-          .filter((spot) => spot.kind === "item")
-          .map((spot) => ({ x: spot.x, y: spot.y, z: spot.z }))
-      )
-      .catch(() => []);
-  }
-  return fieldItemSpotsPromise;
 }
 
 export async function parseDiscToCache(
@@ -60,7 +42,6 @@ export async function parseDiscToCache(
     }
   }
 
-  const fieldItemSpots = await loadFieldItemSpots();
   const itemTables = await loadRoomItemTables();
   const pending = [];
   const sessionModels = new Map();
@@ -78,7 +59,6 @@ export async function parseDiscToCache(
   };
 
   const manifest = await extractWa2Models(file, {
-    fieldItemSpots,
     itemTables,
     onProgress: (message, ratio) =>
       onProgress(message, 0.04 + Math.min(1, Math.max(0, ratio || 0)) * 0.90),

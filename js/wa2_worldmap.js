@@ -16,18 +16,11 @@ import {
   u32,
   getStagePointers,
   loadStageVram,
-  getBucket,
-  addTriangle,
-  untexturedKey,
   parseTilegridChunk,
   buildGlb,
 } from "./wa2_core.js";
 
 const PROP_YAW_CSV = "projects/wa2/docs/data/worldmap_prop_yaw.csv";
-const FIELD_ITEM_MARKER_RADIUS = 7.0;
-const FIELD_ITEM_MARKER_HEIGHT = 28.0;
-const FIELD_ITEM_MARKER_LIFT = 8.0;
-const FIELD_ITEM_MARKER_COLOR = [255, 198, 54];
 
 // Manual Slot 17 prop yaw overrides from worldmap_prop_yaw.csv. They are
 // viewer corrections, not values stored in the retail stage bytes.
@@ -191,51 +184,11 @@ function addWorldmapProps(stg, ptrs, nptrs, evt, buckets, disc) {
   return placed;
 }
 
-function addFieldItemMarkers(buckets, spots) {
-  if (!spots.length) return 0;
-  const key = untexturedKey(false);
-  const bucket = getBucket(buckets, key, "untextured");
-  const addTri = (p0, p1, p2) => {
-    addTriangle(bucket, [p0, p1, p2], null, [
-      FIELD_ITEM_MARKER_COLOR,
-      FIELD_ITEM_MARKER_COLOR,
-      FIELD_ITEM_MARKER_COLOR,
-    ]);
-  };
-  let placed = 0;
-  for (const spot of spots) {
-    const cx = spot.x - OUTMAP_WORLD_SPAN / 2;
-    const cz = spot.z - OUTMAP_WORLD_SPAN / 2;
-    const base = spot.y - FIELD_ITEM_MARKER_LIFT;
-    const ringY = base - FIELD_ITEM_MARKER_HEIGHT * 0.35;
-    const top = base - FIELD_ITEM_MARKER_HEIGHT;
-    const ring = [];
-    for (let k = 0; k < 6; k++) {
-      ring.push([
-        cx + FIELD_ITEM_MARKER_RADIUS * Math.cos((k * Math.PI) / 3),
-        ringY,
-        cz + FIELD_ITEM_MARKER_RADIUS * Math.sin((k * Math.PI) / 3),
-      ]);
-    }
-    const bottom = [cx, base, cz];
-    const tip = [cx, top, cz];
-    for (let k = 0; k < 6; k++) {
-      const a = ring[k];
-      const c = ring[(k + 1) % 6];
-      addTri(tip, a, c);
-      addTri(bottom, c, a);
-    }
-    placed++;
-  }
-  return placed;
-}
-
 export async function extractWorldmapModelsFromArchives({
   stage0,
   stage5,
   outmap,
   evt,
-  fieldItemSpots = [],
   onProgress = () => {},
   progressRange = [0.12, 0.9],
 }) {
@@ -295,7 +248,6 @@ export async function extractWorldmapModelsFromArchives({
     }
 
     const spotProps = addWorldmapProps(stage, ptrs, nptrs, evt, buckets, spec.disc);
-    const itemMarkers = addFieldItemMarkers(buckets, fieldItemSpots);
     onProgress(
       `Encoding ${spec.id.replace("worldmap_", "")} textures…`,
       base + local * 0.66
@@ -328,7 +280,6 @@ export async function extractWorldmapModelsFromArchives({
           source: PROP_YAW_CSV,
         })
       ),
-      field_item_markers: itemMarkers,
       source_discs: ["wa2-1", "wa2-2"],
       duplicate_tocs: [],
     };

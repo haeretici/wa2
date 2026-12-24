@@ -34,7 +34,7 @@ import {
 
 // Bump when browser extraction output changes so cached IndexedDB data can be
 // flagged as outdated and rebuilt from the saved disc image.
-export const PARSER_VERSION = 4;
+export const PARSER_VERSION = 5;
 
 const SECTOR_BYTES = 2048;
 const BATL_TOC_OFFSET_IN_EXE = 0x164e0;
@@ -705,7 +705,6 @@ function yieldToMain() {
 export async function extractWa2Models(file, options = {}) {
   const onProgress = options.onProgress || (() => {});
   const onModel = options.onModel || (async () => {});
-  const fieldItemSpots = options.fieldItemSpots || [];
   const itemTables = options.itemTables || null;
 
   onProgress("Opening disc image…", 0.01);
@@ -789,7 +788,6 @@ export async function extractWa2Models(file, options = {}) {
     stage5,
     outmap,
     evt,
-    fieldItemSpots,
     onProgress,
     progressRange: [0.05, 0.13],
   });
