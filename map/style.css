@@ -341,6 +341,150 @@ button.list-section:hover {
   background: rgba(255, 122, 217, 0.14);
 }
 
+.pin-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.pin-coords {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #ff7ad9;
+}
+
+.enc-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.enc-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.enc-chip {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.enc-chip:hover {
+  color: var(--text-main);
+  background: var(--bg-hover);
+}
+
+.enc-chip.active {
+  color: var(--encounter);
+  border-color: var(--encounter);
+  background: var(--encounter-dim);
+}
+
+.pin-enc.sea .enc-chip.active {
+  color: #66e0ff;
+  border-color: #66e0ff;
+  background: rgba(102, 224, 255, 0.14);
+}
+
+.enc-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px 4px;
+  margin-bottom: 6px;
+}
+
+.enc-card.active {
+  border-color: var(--encounter);
+  background: var(--encounter-dim);
+}
+
+.pin-enc.sea .enc-card.active {
+  border-color: #66e0ff;
+  background: rgba(102, 224, 255, 0.1);
+}
+
+.enc-card-head {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.enc-card-head:hover {
+  color: var(--accent);
+}
+
+.enc-base {
+  color: var(--encounter);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pin-enc.sea .enc-base {
+  color: #66e0ff;
+}
+
+.enc-badges {
+  margin: 2px 0 4px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.formation-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  padding: 2px 0;
+}
+
+.formation-row .share {
+  color: var(--text-dim);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.formation-row.none {
+  opacity: 0.6;
+}
+
+.monster-name.album-link {
+  color: var(--text-main);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--text-dim);
+}
+
+.monster-name.album-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.formation .count,
+.formation .plus {
+  color: var(--text-dim);
+}
+
 @media (max-width: 760px) {
   .probe {
     left: 12px;
