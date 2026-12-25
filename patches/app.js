@@ -30,20 +30,24 @@ const PATCHES = {
     volume: "WILDARMS2",
     file: "up-hp-retro/patches.txt",
   },
+  // PS Skill Reset is disabled while under review. Uncomment these entries and
+  // the matching label in index.html to re-enable it.
+  /*
   "ps-skill-reset": {
     id: "ps-skill-reset",
     label: "PS Skill Reset",
-    tag: "ps-skill-reset/1.1",
+    tag: "ps-skill-reset/1.2",
     volume: "WILDARMS2",
     file: "ps-skill-reset/patches.txt",
   },
   "ps-skill-reset-pt": {
     id: "ps-skill-reset-pt",
     label: "PS Skill Reset (PT-BR)",
-    tag: "ps-skill-reset-pt/1.1",
+    tag: "ps-skill-reset-pt/1.2",
     volume: "WILDARMS2",
     file: "ps-skill-reset-pt/patches.txt",
   },
+  */
 };
 
 const els = {
