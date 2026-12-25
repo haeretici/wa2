@@ -344,15 +344,18 @@ workspace. The former `characters/knight-blazer.html` URL redirects to
 
 ## Patches app (`patches/`)
 
-Applies translation patches to user-supplied Wild Arms 2 (USA) disc images in
-the browser and downloads the patched images. Only the patch manifests are
-included under `patches/*/patches.txt` (copies of
-`projects/wa2/patches/translation-*/patches.txt`); no game data or disc images
-are distributed.
+Applies translation and optional gameplay patches to user-supplied Wild Arms 2
+(USA) disc images in the browser and downloads the patched images. Only the
+patch manifests are included under `patches/*/patches.txt` (copies of
+`projects/wa2/patches/translation-*/patches.txt`,
+`projects/wa2/patches/up-hp-retro/patches.txt`, and
+`projects/wa2/patches/ps-skill-reset*/patches.txt`); no game data or disc
+images are distributed.
 
 | Area | Behaviour |
 | :--- | :--- |
 | Patch choice | Radio options for **Portuguese translation (`pt/1.8`)** and **English text corrections (`en/2.1.1`)**. Both patch `STG/STGEVT.BIN`, so only one can be selected. |
+| Optional patches | **Up HP retrospective (`up-hp/2.0`)** applies `up-hp-retro`. **PS Skill Reset (`ps-skill-reset/1.0`, or `ps-skill-reset-pt/1.0` with Portuguese translation selected)** requires Up HP retrospective and applies `ps-skill-reset` / `ps-skill-reset-pt` alongside `up-hp-retro`. |
 | Drop zone | Drop one or both discs at once, or drop them one after another. Click to use a file picker. Accepts raw `MODE2/2352` `.bin`/`.img` images and cooked 2048 `.iso` images from Disc 1 or Disc 2. |
 | Apply and download | Every original byte in the patch is verified against the dropped image before patching. On success the patched image downloads automatically and stays available in **Patched images**. Raw `.bin` downloads also include a matching `.cue` button. |
 | EDC/ECC | Raw `MODE2/2352` sectors touched by the patch get regenerated EDC/ECC (`patches/psx_edc.js`). Cooked 2048 `.iso` edits are plain byte edits and need no checksum rewrite. |
