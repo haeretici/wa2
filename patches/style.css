@@ -106,6 +106,16 @@ html, body {
   background: var(--accent-dim);
 }
 
+.patch-option.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.patch-option.is-disabled:hover {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
 .patch-option input {
   margin: 2px 0 0;
   accent-color: var(--accent);

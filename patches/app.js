@@ -26,9 +26,23 @@ const PATCHES = {
   "up-hp-retro": {
     id: "up-hp-retro",
     label: "Up HP retrospective",
-    tag: "up-hp",
+    tag: "up-hp/2.0",
     volume: "WILDARMS2",
     file: "up-hp-retro/patches.txt",
+  },
+  "ps-skill-reset": {
+    id: "ps-skill-reset",
+    label: "PS Skill Reset",
+    tag: "ps-skill-reset/1.0",
+    volume: "WILDARMS2",
+    file: "ps-skill-reset/patches.txt",
+  },
+  "ps-skill-reset-pt": {
+    id: "ps-skill-reset-pt",
+    label: "PS Skill Reset (PT-BR)",
+    tag: "ps-skill-reset-pt/1.0",
+    volume: "WILDARMS2",
+    file: "ps-skill-reset-pt/patches.txt",
   },
 };
 
@@ -48,6 +62,11 @@ const manifestCache = new Map();
 const activeUrls = new Set();
 let busy = false;
 
+function isPortugueseSelected() {
+  const language = document.querySelector('input[name="patch"]:checked');
+  return Boolean(language && language.value === "translation-pt-v1");
+}
+
 function selectedPatches() {
   const patches = [];
   const language = document.querySelector('input[name="patch"]:checked');
@@ -55,11 +74,46 @@ function selectedPatches() {
     const patch = PATCHES[language.value];
     if (patch) patches.push(patch);
   }
+  const addons = new Set();
   document.querySelectorAll('input[name="addon"]:checked').forEach((input) => {
-    const patch = PATCHES[input.value];
-    if (patch) patches.push(patch);
+    addons.add(input.value);
   });
+  // PS Skill Reset is always paired with Up HP retrospective so ranks bought
+  // after a reset immediately recalculate max HP, even at level 99.
+  if (addons.has("up-hp-retro") || addons.has("ps-skill-reset")) {
+    patches.push(PATCHES["up-hp-retro"]);
+  }
+  if (addons.has("ps-skill-reset")) {
+    patches.push(
+      isPortugueseSelected()
+        ? PATCHES["ps-skill-reset-pt"]
+        : PATCHES["ps-skill-reset"]
+    );
+  }
   return patches;
+}
+
+function syncPsSkillResetLabel() {
+  const tag = document.getElementById("psSkillResetTag");
+  if (!tag) return;
+  const patch = isPortugueseSelected()
+    ? PATCHES["ps-skill-reset-pt"]
+    : PATCHES["ps-skill-reset"];
+  tag.textContent = patch.tag;
+}
+
+function syncPsSkillResetAvailability() {
+  const upHp = document.querySelector(
+    'input[name="addon"][value="up-hp-retro"]'
+  );
+  const psReset = document.querySelector(
+    'input[name="addon"][value="ps-skill-reset"]'
+  );
+  if (!upHp || !psReset) return;
+  if (!upHp.checked) psReset.checked = false;
+  psReset.disabled = busy || !upHp.checked;
+  const option = psReset.closest(".patch-option");
+  if (option) option.classList.toggle("is-disabled", !upHp.checked);
 }
 
 function patchSummary(patches) {
@@ -93,6 +147,7 @@ function setBusy(on) {
     .forEach((input) => {
       input.disabled = on;
     });
+  syncPsSkillResetAvailability();
 }
 
 function loadManifest(patch) {
@@ -234,7 +289,7 @@ async function processFiles(fileList) {
   const patches = selectedPatches();
   if (!patches.length) {
     clearError();
-    setError("Select at least one patch: a language patch or the Up HP patch.");
+    setError("Select at least one patch: a language patch or an optional patch.");
     return;
   }
 
@@ -325,6 +380,14 @@ els.fileInput.addEventListener("change", () => {
   );
   if (files.length) void processFiles(files);
 });
+document.querySelectorAll('input[name="patch"]').forEach((input) => {
+  input.addEventListener("change", syncPsSkillResetLabel);
+});
+document
+  .querySelector('input[name="addon"][value="up-hp-retro"]')
+  ?.addEventListener("change", syncPsSkillResetAvailability);
+syncPsSkillResetLabel();
+syncPsSkillResetAvailability();
 document.addEventListener("dragover", (event) => {
   if (isFileDrag(event)) event.preventDefault();
 });
