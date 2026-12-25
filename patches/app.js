@@ -33,14 +33,14 @@ const PATCHES = {
   "ps-skill-reset": {
     id: "ps-skill-reset",
     label: "PS Skill Reset",
-    tag: "ps-skill-reset/1.0",
+    tag: "ps-skill-reset/1.1",
     volume: "WILDARMS2",
     file: "ps-skill-reset/patches.txt",
   },
   "ps-skill-reset-pt": {
     id: "ps-skill-reset-pt",
     label: "PS Skill Reset (PT-BR)",
-    tag: "ps-skill-reset-pt/1.0",
+    tag: "ps-skill-reset-pt/1.1",
     volume: "WILDARMS2",
     file: "ps-skill-reset-pt/patches.txt",
   },
