@@ -30,9 +30,6 @@ const PATCHES = {
     volume: "WILDARMS2",
     file: "up-hp-retro/patches.txt",
   },
-  // PS Skill Reset is disabled while under review. Uncomment these entries and
-  // the matching label in index.html to re-enable it.
-  /*
   "ps-skill-reset": {
     id: "ps-skill-reset",
     label: "PS Skill Reset",
@@ -47,7 +44,6 @@ const PATCHES = {
     volume: "WILDARMS2",
     file: "ps-skill-reset-pt/patches.txt",
   },
-  */
 };
 
 const els = {

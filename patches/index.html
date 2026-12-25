@@ -18,7 +18,7 @@
     <div class="patches-grid">
       <section class="panel" aria-labelledby="patchChoiceTitle">
         <h2 id="patchChoiceTitle">1. Choose patches</h2>
-        <p class="panel-note">Language patches are alternatives. Pick one or None, then optionally enable Up HP retrospective. PS Skill Reset is disabled while under review. The selected patches are applied together to each disc image you drop.</p>
+        <p class="panel-note">Language patches are alternatives. Pick one or None, then optionally enable Up HP retrospective. PS Skill Reset requires Up HP retrospective. The selected patches are applied together to each disc image you drop.</p>
 
         <div class="patch-group">
           <h3 class="patch-group-title" id="patchLanguageTitle">Language</h3>
@@ -72,11 +72,8 @@
               </span>
             </label>
 
-            <!-- PS Skill Reset is disabled while under review.
-                 To re-enable: uncomment the label below, remove the review notice,
-                 and uncomment the matching PATCHES entries in app.js.
-            <label class="patch-option is-disabled">
-              <input type="checkbox" name="addon" value="ps-skill-reset" disabled />
+            <label class="patch-option">
+              <input type="checkbox" name="addon" value="ps-skill-reset" />
               <span class="patch-copy">
                 <span class="patch-title">
                   PS Skill Reset
@@ -84,17 +81,6 @@
                 </span>
                 <span class="patch-desc">Requires Up HP retrospective. Adds a Personal Skill NPC menu to improve or reset skills. Uses the Portuguese variant when Portuguese translation is selected.</span>
                 <span class="patch-meta mono">Requires Up HP retrospective · 10 edits · EXE/WILDARM2.EXE + STG/STGEVT.BIN · Disc 1 &amp; 2</span>
-              </span>
-            </label>
-            -->
-            <label class="patch-option is-disabled" aria-disabled="true">
-              <input type="checkbox" disabled />
-              <span class="patch-copy">
-                <span class="patch-title">
-                  PS Skill Reset
-                  <span class="patch-tag mono">under review</span>
-                </span>
-                <span class="patch-desc">Temporarily disabled while under review.</span>
               </span>
             </label>
           </div>
