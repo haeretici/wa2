@@ -257,6 +257,7 @@ export async function patchDiscImage({
   manifest,
   expectedVolume = "",
   onProgress = null,
+  fileTransforms = [],
 }) {
   const report = (message, ratio) => {
     if (onProgress) onProgress(message, ratio);
@@ -279,7 +280,56 @@ export async function patchDiscImage({
   const rawTouches = new Map();
   const cookedPatches = new Map();
   const isRaw = disc.sectorSize === RAW_SECTOR;
-  const groups = manifest.files;
+  const groups = manifest.files.slice();
+  let extraEditCount = 0;
+
+  for (const transform of fileTransforms) {
+    const key = normalizePath(transform.path);
+    if (groups.some((group) => group.key === key)) {
+      throw new Error(
+        `Custom patch transform for ${transform.path} overlaps a manifest edit.`
+      );
+    }
+    const entry = isoFiles.get(key);
+    if (!entry) {
+      throw new Error(
+        `File not found in the disc image: ${transform.path}. Make sure this is a Wild Arms 2 (USA) disc image.`
+      );
+    }
+    report(`Preparing ${transform.label || transform.path}…`, 0.07);
+    const original = await readIsoFile(disc, entry);
+    const result = await transform.apply(original);
+    if (!result || !result.bytes || !result.bytes.length) {
+      throw new Error(
+        `Custom patch transform for ${transform.path} produced no bytes.`
+      );
+    }
+    const offset = result.offset ?? 0;
+    if (
+      !Number.isSafeInteger(offset) ||
+      offset < 0 ||
+      offset + result.bytes.length > original.length
+    ) {
+      throw new Error(
+        `Custom patch transform for ${transform.path} returned an invalid range.`
+      );
+    }
+    const old = original.slice(offset, offset + result.bytes.length);
+    groups.push({
+      key,
+      path: transform.path,
+      edits: [
+        {
+          line: 0,
+          source: transform.label || "custom patch",
+          offset,
+          old,
+          new: result.bytes,
+        },
+      ],
+    });
+    extraEditCount += 1;
+  }
 
   for (let index = 0; index < groups.length; index++) {
     const group = groups[index];
@@ -299,8 +349,13 @@ export async function patchDiscImage({
 
     for (const edit of group.edits) {
       if (!bytesEqualAt(fileBytes, edit.offset, edit.old)) {
+        const where = edit.line
+          ? ` (patches.txt:${edit.line})`
+          : edit.source
+          ? ` (${edit.source})`
+          : "";
         throw new Error(
-          `Verification failed in ${group.path} at 0x${edit.offset.toString(16)} (patches.txt:${edit.line}). This image does not match the pristine US disc or is already patched.`
+          `Verification failed in ${group.path} at 0x${edit.offset.toString(16)}${where}. This image does not match the pristine US disc or is already patched.`
         );
       }
     }
@@ -366,7 +421,7 @@ export async function patchDiscImage({
     volume,
     raw: isRaw,
     layout: isRaw ? "MODE2/2352" : "ISO 2048",
-    edits: manifest.edits,
+    edits: (manifest.edits || 0) + extraEditCount,
     files: groups.length,
     touched: patches.size,
   };

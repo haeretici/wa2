@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wild Arms 2 — Patches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../css/viewer.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -18,7 +20,7 @@
     <div class="patches-grid">
       <section class="panel" aria-labelledby="patchChoiceTitle">
         <h2 id="patchChoiceTitle">1. Choose patches</h2>
-        <p class="panel-note">Language patches are alternatives. Pick one or None, then optionally enable Up HP retrospective. PS Skill Reset requires Up HP retrospective. The selected patches are applied together to each disc image you drop.</p>
+        <p class="panel-note">Language patches are alternatives. Pick one or None, then optionally add Up HP retrospective, PS Skill Reset, or a Custom Font. PS Skill Reset requires Up HP retrospective. The selected patches are applied together to each disc image you drop.</p>
 
         <div class="patch-group">
           <h3 class="patch-group-title" id="patchLanguageTitle">Language</h3>
@@ -58,7 +60,7 @@
         </div>
 
         <div class="patch-group">
-          <h3 class="patch-group-title" id="patchOptionalTitle">Optional patch</h3>
+          <h3 class="patch-group-title" id="patchOptionalTitle">Optional Patches</h3>
           <div class="patch-options" role="group" aria-labelledby="patchOptionalTitle">
             <label class="patch-option">
               <input type="checkbox" name="addon" value="up-hp-retro" />
@@ -83,6 +85,40 @@
                 <span class="patch-meta mono">Requires Up HP retrospective · 10 edits · EXE/WILDARM2.EXE + STG/STGEVT.BIN · Disc 1 &amp; 2</span>
               </span>
             </label>
+
+            <div class="patch-option patch-font-option" id="customFontOption">
+              <div class="patch-copy">
+                <label class="patch-title" for="customFontSelect">
+                  Custom Font
+                  <span class="patch-tag mono" id="customFontTag">font/none</span>
+                </label>
+                <span class="patch-desc">Replaces the 8×12 in-game glyph atlas in SYS/SY0.BIN. Uses the English glyph set for None or English text corrections, and the Portuguese glyph set (including accented characters) when Portuguese translation is selected.</span>
+                <select id="customFontSelect" class="patch-select" aria-label="Custom Font">
+                  <option value="">None</option>
+                </select>
+                <span class="patch-meta mono">Optional · Open-source Google Fonts · SYS/SY0.BIN · Disc 1 &amp; 2 · Internet needed to load fonts</span>
+                <div class="font-preview hidden" id="customFontPreview" aria-live="polite">
+                  <div class="font-preview-head">
+                    <span class="font-preview-label">Preview</span>
+                    <span class="font-preview-name" id="customFontPreviewName"></span>
+                  </div>
+                  <div class="font-controls">
+                    <label class="font-control">
+                      <span class="font-control-label">Font weight</span>
+                      <select class="patch-select" id="customFontWeight"></select>
+                    </label>
+                    <label class="font-control">
+                      <span class="font-control-label">Font size</span>
+                      <select class="patch-select" id="customFontSize">
+                        <option value="">Auto</option>
+                      </select>
+                    </label>
+                  </div>
+                  <canvas class="font-preview-canvas hidden" id="customFontPreviewCanvas" aria-label="Four-line in-game pixel font preview"></canvas>
+                  <div class="font-preview-status" id="customFontPreviewStatus"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -122,6 +158,7 @@
       <ul class="patch-notes">
         <li>Use pristine Wild Arms 2 (USA) Disc 1 and/or Disc 2 images. Every original byte is verified before the patched copy is built, so a wrong region or already-patched image is rejected.</li>
         <li>Patches are same-size edits. Raw MODE2/2352 images also get regenerated EDC/ECC for the modified sectors; cooked 2048 .iso images need no sector checksums.</li>
+        <li>Custom Font loads an open-source font from Google Fonts and recompresses the fixed SYS/SY0.BIN glyph page in place; the selected font data is generated locally in this browser.</li>
         <li>Nothing is uploaded or stored. Patching runs locally in this browser and the patched file is created as a download.</li>
         <li>The .cue sheet is not part of the image; keep your original cue or use the generated .cue download with the patched .bin.</li>
       </ul>

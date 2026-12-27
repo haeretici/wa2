@@ -38,9 +38,10 @@ Then open `http://127.0.0.1:8080/`. The landing page links all apps:
 - **Character Guide** — `http://127.0.0.1:8080/characters/`
 - **Patches** — `http://127.0.0.1:8080/patches/`
 
-The viewers load Three.js from a CDN, so the browser needs internet access for
-the viewer modules. Use the tool dropdown in the left header (`js/app-nav.js`)
-to jump between the apps; add future pages to `APP_PAGES` there.
+The viewers load Three.js from a CDN, and the patches page loads optional custom
+fonts from Google Fonts, so the browser needs internet access for those modules.
+Use the tool dropdown in the left header (`js/app-nav.js`) to jump between the
+apps; add future pages to `APP_PAGES` there.
 
 ## Loading data
 
@@ -345,18 +346,20 @@ workspace. The former `characters/knight-blazer.html` URL redirects to
 ## Patches app (`patches/`)
 
 Applies translation and optional gameplay patches to user-supplied Wild Arms 2
-(USA) disc images in the browser and downloads the patched images. Only the
+(USA) disc images in the browser and downloads the patched images. The static
 patch manifests are included under `patches/*/patches.txt` (copies of
 `projects/wa2/patches/translation-*/patches.txt`,
 `projects/wa2/patches/up-hp-retro/patches.txt`, and
-`projects/wa2/patches/ps-skill-reset*/patches.txt`); no game data or disc
-images are distributed.
+`projects/wa2/patches/ps-skill-reset*/patches.txt`). The optional Custom Font
+renderer (`patches/custom-font.js`) is included in the browser; no game data or
+disc images are distributed.
 
 | Area | Behaviour |
 | :--- | :--- |
 | Patch choice | Radio options for **Portuguese translation (`pt/1.8`)** and **English text corrections (`en/2.1.1`)**. Both patch `STG/STGEVT.BIN`, so only one can be selected. |
-| Optional patches | **Up HP retrospective (`up-hp/2.0`)** applies `up-hp-retro`. **PS Skill Reset (`ps-skill-reset/1.2`, or `ps-skill-reset-pt/1.2` with Portuguese translation selected)** requires Up HP retrospective and applies `ps-skill-reset` / `ps-skill-reset-pt` alongside `up-hp-retro`. |
-| Drop zone | Drop one or both discs at once, or drop them one after another. Click to use a file picker. Accepts raw `MODE2/2352` `.bin`/`.img` images and cooked 2048 `.iso` images from Disc 1 or Disc 2. |
+| Optional patches | **Up HP retrospective (`up-hp/2.0`)** applies `up-hp-retro`. **PS Skill Reset (`ps-skill-reset/1.2`, or `ps-skill-reset-pt/1.2` with Portuguese translation selected)** requires Up HP retrospective and applies `ps-skill-reset` / `ps-skill-reset-pt` alongside `up-hp-retro`. **Custom Font** has a `None` default and a curated list of open-source Google Fonts grouped by style; selecting a font shows weight and size controls plus a four-line canvas preview rendered with the 8×12 in-game glyphs. |
+| Custom Font patch | With a font selected, the browser renders the font into the `SYS/SY0.BIN` section 1 glyph atlas (offset `0x01B00`, size `0x04180`, decoded page `0x8000`) and recompresses it in place with LZSS. The weight selector offers the weights available from Google Fonts for the selected font (defaulting to the catalog weight), and the size selector offers `Auto` or explicit `8..16` px values. For **None** or **English text corrections** it replaces the English printable ASCII bands except code `0x40`, which keeps the retail symbol (not `@`); with **Portuguese translation** it replaces ASCII (again preserving `0x40`) and the 26 accented Portuguese glyphs (`0xA0..0xB9`, clearing `0xA0..0xBF`) from the selected font instead of the translation's built-in accented bitmap. The pristine US `SYS/SY0.BIN` checksum is verified before patching. The selected font's CSS/font files are fetched from Google Fonts, so internet access is required when a custom font is selected. |
+| Drop zone | Drop one or both discs at once, or drop one after another. Click to use a file picker. Accepts raw `MODE2/2352` `.bin`/`.img` images and cooked 2048 `.iso` images from Disc 1 or Disc 2. |
 | Apply and download | Every original byte in the patch is verified against the dropped image before patching. On success the patched image downloads automatically and stays available in **Patched images**. Raw `.bin` downloads also include a matching `.cue` button. |
 | EDC/ECC | Raw `MODE2/2352` sectors touched by the patch get regenerated EDC/ECC (`patches/psx_edc.js`). Cooked 2048 `.iso` edits are plain byte edits and need no checksum rewrite. |
 

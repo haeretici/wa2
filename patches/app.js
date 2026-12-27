@@ -1,5 +1,6 @@
-// Patches page UI: language radio + optional patch checkboxes, drag/drop or
-// file picker input, combined manifest patching, and automatic downloads.
+// Patches page UI: language radio, optional patch checkboxes, custom font
+// select/preview, drag/drop or file picker input, combined manifest patching,
+// and automatic downloads.
 
 import {
   parsePatchManifest,
@@ -7,6 +8,19 @@ import {
   patchDiscImage,
   makeCueText,
 } from "./patch-core.js";
+import {
+  CUSTOM_FONTS,
+  FONT_PIXEL_LINES,
+  FONT_SIZE_MAX,
+  FONT_SIZE_MIN,
+  SY0_SECTION1_OFFSET,
+  applyFontToSy0,
+  drawFontPreview,
+  getFontWeights,
+  loadGlyphMap,
+} from "./custom-font.js";
+
+const SYSY0_KEY = "SYS/SY0.BIN";
 
 const PATCHES = {
   "translation-pt-v1": {
@@ -56,15 +70,101 @@ const els = {
   error: document.getElementById("patchError"),
   results: document.getElementById("patchResults"),
   resultsEmpty: document.getElementById("patchResultsEmpty"),
+  fontSelect: document.getElementById("customFontSelect"),
+  fontOption: document.getElementById("customFontOption"),
+  fontTag: document.getElementById("customFontTag"),
+  fontPreview: document.getElementById("customFontPreview"),
+  fontPreviewName: document.getElementById("customFontPreviewName"),
+  fontPreviewCanvas: document.getElementById("customFontPreviewCanvas"),
+  fontPreviewStatus: document.getElementById("customFontPreviewStatus"),
+  fontWeightSelect: document.getElementById("customFontWeight"),
+  fontSizeSelect: document.getElementById("customFontSize"),
 };
 
 const manifestCache = new Map();
 const activeUrls = new Set();
+const fontById = new Map(CUSTOM_FONTS.map((font) => [font.id, font]));
 let busy = false;
+let previewRequest = 0;
 
 function isPortugueseSelected() {
   const language = document.querySelector('input[name="patch"]:checked');
   return Boolean(language && language.value === "translation-pt-v1");
+}
+
+function fontLanguage() {
+  return isPortugueseSelected() ? "pt" : "en";
+}
+
+function selectedFont() {
+  const id = els.fontSelect ? els.fontSelect.value : "";
+  return id ? fontById.get(id) || null : null;
+}
+
+function selectedFontWeight(font = selectedFont()) {
+  if (!font) return 400;
+  const weights = getFontWeights(font);
+  const raw =
+    els.fontWeightSelect && els.fontWeightSelect.value !== ""
+      ? Number(els.fontWeightSelect.value)
+      : NaN;
+  return weights.includes(raw) ? raw : font.weight || 400;
+}
+
+function selectedFontSize() {
+  if (!els.fontSizeSelect || els.fontSizeSelect.value === "") return null;
+  const value = Number(els.fontSizeSelect.value);
+  return Number.isFinite(value) ? value : null;
+}
+
+function populateFontOptions() {
+  if (!els.fontSelect) return;
+  const groups = new Map();
+  for (const font of CUSTOM_FONTS) {
+    let group = groups.get(font.category);
+    if (!group) {
+      group = document.createElement("optgroup");
+      group.label = font.category;
+      groups.set(font.category, group);
+      els.fontSelect.appendChild(group);
+    }
+    const option = document.createElement("option");
+    option.value = font.id;
+    option.textContent = font.name;
+    group.appendChild(option);
+  }
+}
+
+function populateFontSizeOptions() {
+  if (!els.fontSizeSelect) return;
+  for (let size = FONT_SIZE_MIN; size <= FONT_SIZE_MAX; size++) {
+    const option = document.createElement("option");
+    option.value = String(size);
+    option.textContent = `${size} px`;
+    els.fontSizeSelect.appendChild(option);
+  }
+}
+
+function syncFontWeightOptions(font) {
+  const select = els.fontWeightSelect;
+  if (!select) return;
+  const weights = getFontWeights(font);
+  const fontChanged = select.dataset.fontId !== font.id;
+  const previous = select.value === "" ? NaN : Number(select.value);
+  select.replaceChildren();
+  for (const weight of weights) {
+    const option = document.createElement("option");
+    option.value = String(weight);
+    option.textContent =
+      weight === (font.weight || 400) ? `${weight} (default)` : String(weight);
+    select.appendChild(option);
+  }
+  const preferred =
+    !fontChanged && weights.includes(previous)
+      ? previous
+      : font.weight || weights[0] || 400;
+  select.value = String(preferred);
+  select.dataset.fontId = font.id;
 }
 
 function selectedPatches() {
@@ -90,7 +190,84 @@ function selectedPatches() {
         : PATCHES["ps-skill-reset"]
     );
   }
+  const font = selectedFont();
+  if (font) {
+    const fontWeight = selectedFontWeight(font);
+    const fontSize = selectedFontSize();
+    patches.push({
+      id: "custom-font",
+      dynamic: "font",
+      label:
+        `Custom Font: ${font.name} (weight ${fontWeight}, ` +
+        `${fontSize === null ? "auto size" : `${fontSize}px`})`,
+      tag: `font-${font.id}`,
+      volume: "WILDARMS2",
+      font,
+      fontWeight,
+      fontSize,
+    });
+  }
   return patches;
+}
+
+function syncCustomFontLabel() {
+  const font = selectedFont();
+  if (els.fontOption) els.fontOption.classList.toggle("is-active", Boolean(font));
+  if (els.fontTag) els.fontTag.textContent = font ? `font/${font.id}` : "font/none";
+}
+
+function clearFontPreviewCanvas() {
+  if (!els.fontPreviewCanvas) return;
+  els.fontPreviewCanvas.classList.add("hidden");
+  els.fontPreviewCanvas.width = 1;
+  els.fontPreviewCanvas.height = 1;
+}
+
+function updateFontPreview() {
+  syncCustomFontLabel();
+  const font = selectedFont();
+  const language = fontLanguage();
+  if (!font) {
+    previewRequest += 1;
+    if (els.fontPreview) els.fontPreview.classList.add("hidden");
+    if (els.fontPreviewStatus) {
+      els.fontPreviewStatus.textContent = "";
+      els.fontPreviewStatus.classList.remove("is-error");
+    }
+    clearFontPreviewCanvas();
+    return;
+  }
+  if (!els.fontPreview) return;
+  els.fontPreview.classList.remove("hidden");
+  syncFontWeightOptions(font);
+  const weight = selectedFontWeight(font);
+  const size = selectedFontSize();
+  if (els.fontPreviewName) els.fontPreviewName.textContent = font.name;
+  if (els.fontPreviewStatus) {
+    els.fontPreviewStatus.textContent = "Loading font from Google Fonts…";
+    els.fontPreviewStatus.classList.remove("is-error");
+  }
+  clearFontPreviewCanvas();
+  const request = ++previewRequest;
+  loadGlyphMap(font, language, { weight, size })
+    .then((glyphs) => {
+      if (request !== previewRequest) return;
+      drawFontPreview(els.fontPreviewCanvas, glyphs, FONT_PIXEL_LINES[language]);
+      els.fontPreviewCanvas.classList.remove("hidden");
+      if (els.fontPreviewStatus) {
+        els.fontPreviewStatus.textContent =
+          "Open-source font from Google Fonts · 4-line preview uses the 8×12 glyph grid; @ keeps the retail glyph.";
+        els.fontPreviewStatus.classList.remove("is-error");
+      }
+    })
+    .catch((err) => {
+      if (request !== previewRequest) return;
+      if (els.fontPreviewStatus) {
+        els.fontPreviewStatus.textContent =
+          err && err.message ? err.message : String(err);
+        els.fontPreviewStatus.classList.add("is-error");
+      }
+    });
 }
 
 function syncPsSkillResetLabel() {
@@ -142,6 +319,9 @@ function setBusy(on) {
   busy = on;
   els.dropZone.classList.toggle("busy", on);
   els.fileInput.disabled = on;
+  if (els.fontSelect) els.fontSelect.disabled = on;
+  if (els.fontWeightSelect) els.fontWeightSelect.disabled = on;
+  if (els.fontSizeSelect) els.fontSizeSelect.disabled = on;
   document
     .querySelectorAll('input[name="patch"], input[name="addon"]')
     .forEach((input) => {
@@ -163,6 +343,12 @@ function loadManifest(patch) {
   manifestCache.set(patch.id, promise);
   promise.catch(() => manifestCache.delete(patch.id));
   return promise;
+}
+
+function stripManifestFile(manifest, key) {
+  const files = manifest.files.filter((group) => group.key !== key);
+  const edits = files.reduce((total, group) => total + group.edits.length, 0);
+  return { edits, files };
 }
 
 function outputName(originalName, patches) {
@@ -217,9 +403,10 @@ function addResult({ file, patches, output, result }) {
   const ecc = result.raw
     ? `EDC/ECC rebuilt for ${result.touched} sectors`
     : "no sector EDC/ECC needed";
+  const editsLabel = result.edits === 1 ? "edit" : "edits";
   meta.textContent =
     `${file.name} → ${output} · ${patchSummary(patches)} · ` +
-    `${result.edits.toLocaleString("en-US")} edits verified · ` +
+    `${result.edits.toLocaleString("en-US")} ${editsLabel} verified · ` +
     `${result.layout} · ${ecc} · ${formatBytes(result.blob.size)}`;
   const status = document.createElement("div");
   status.className = "result-meta result-ok";
@@ -254,12 +441,13 @@ function addResult({ file, patches, output, result }) {
   triggerDownload(blobUrl, output);
 }
 
-async function patchOneFile(file, patches, manifest) {
+async function patchOneFile(file, patches, manifest, fileTransforms) {
   setProgress(`Patching ${file.name}…`, 0.01);
   const result = await patchDiscImage({
     file,
     manifest,
     expectedVolume: patches[0].volume,
+    fileTransforms,
     onProgress: (message, ratio) => {
       setProgress(`${file.name}: ${message}`, ratio);
     },
@@ -299,16 +487,45 @@ async function processFiles(fileList) {
   let lastError = "";
 
   try {
+    const fontPatch = patches.find((patch) => patch.dynamic === "font");
+    const staticPatches = patches.filter((patch) => !patch.dynamic);
     setProgress(`Loading ${patchSummary(patches)}…`, 0.01);
-    const manifests = await Promise.all(patches.map(loadManifest));
-    const manifest =
-      manifests.length === 1
-        ? manifests[0]
-        : combinePatchManifests(manifests);
+    const manifests = await Promise.all(staticPatches.map(loadManifest));
+    let manifest;
+    if (!manifests.length) {
+      manifest = { edits: 0, files: [] };
+    } else if (manifests.length === 1) {
+      manifest = manifests[0];
+    } else {
+      manifest = combinePatchManifests(manifests);
+    }
+    let fileTransforms = [];
+    if (fontPatch) {
+      const language = fontLanguage();
+      setProgress(`Preparing ${fontPatch.font.name} font…`, 0.02);
+      const glyphs = await loadGlyphMap(fontPatch.font, language, {
+        weight: fontPatch.fontWeight,
+        size: fontPatch.fontSize,
+      });
+      // The custom font already includes the Portuguese accented band, so it
+      // replaces the translation manifest's own SYS/SY0.BIN font edit as a
+      // post-patch instead of overlapping it.
+      manifest = stripManifestFile(manifest, SYSY0_KEY);
+      fileTransforms = [
+        {
+          path: SYSY0_KEY,
+          label: `custom font ${fontPatch.font.name}`,
+          apply: (originalBytes) => ({
+            offset: SY0_SECTION1_OFFSET,
+            bytes: applyFontToSy0(originalBytes, { glyphs, language }),
+          }),
+        },
+      ];
+    }
     for (let i = 0; i < images.length; i++) {
       const file = images[i];
       try {
-        await patchOneFile(file, patches, manifest);
+        await patchOneFile(file, patches, manifest, fileTransforms);
         successes++;
       } catch (err) {
         console.error(err);
@@ -381,13 +598,31 @@ els.fileInput.addEventListener("change", () => {
   if (files.length) void processFiles(files);
 });
 document.querySelectorAll('input[name="patch"]').forEach((input) => {
-  input.addEventListener("change", syncPsSkillResetLabel);
+  input.addEventListener("change", () => {
+    syncPsSkillResetLabel();
+    updateFontPreview();
+  });
+});
+els.fontSelect?.addEventListener("change", () => {
+  clearError();
+  updateFontPreview();
+});
+els.fontWeightSelect?.addEventListener("change", () => {
+  clearError();
+  updateFontPreview();
+});
+els.fontSizeSelect?.addEventListener("change", () => {
+  clearError();
+  updateFontPreview();
 });
 document
   .querySelector('input[name="addon"][value="up-hp-retro"]')
   ?.addEventListener("change", syncPsSkillResetAvailability);
+populateFontOptions();
+populateFontSizeOptions();
 syncPsSkillResetLabel();
 syncPsSkillResetAvailability();
+updateFontPreview();
 document.addEventListener("dragover", (event) => {
   if (isFileDrag(event)) event.preventDefault();
 });
