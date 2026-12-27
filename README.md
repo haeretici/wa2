@@ -5,8 +5,6 @@ locally in the browser; nothing is uploaded to a server.
 
 [Live Demo](https://haeretici.github.io/wa2/)
 
-![Wild Arms 2 - Filgaia Toolkit](assets/wa2-toolkit.jpeg)
-
 ## Disclaimer
 
 Wild Arms and Wild Arms 2, including all related names, characters, models,
