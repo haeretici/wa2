@@ -25,8 +25,8 @@ const SYSY0_KEY = "SYS/SY0.BIN";
 const PATCHES = {
   "translation-pt-v1": {
     id: "translation-pt-v1",
-    label: "Portuguese translation pt/1.8.1",
-    tag: "pt-1.8.1",
+    label: "Portuguese translation pt/1.8.2",
+    tag: "pt-1.8.2",
     volume: "WILDARMS2",
     file: "translation-pt-v1/patches.txt",
   },
