@@ -46,14 +46,14 @@
             </label>
 
             <label class="patch-option">
-              <input type="radio" name="patch" value="translation-en-v2.1" />
+              <input type="radio" name="patch" value="translation-en-v3" />
               <span class="patch-copy">
                 <span class="patch-title">
-                  English text corrections
-                  <span class="patch-tag mono">en/2.1.1</span>
+                  English translation
+                  <span class="patch-tag mono">en/v3</span>
                 </span>
-                <span class="patch-desc">Event-dialogue English corrections fixing mistranslations, contradictions, and proofreading errors.</span>
-                <span class="patch-meta mono">644 edits · STG/STGEVT.BIN · Disc 1 &amp; 2</span>
+                <span class="patch-desc">Finalized JP-verified English release: Stage 2 layout and semantic corrections plus Caina male gender and Liz/Ard voice restoration.</span>
+                <span class="patch-meta mono">1,550 edits · 5 files · Disc 1 &amp; 2</span>
               </span>
             </label>
           </div>
@@ -92,7 +92,7 @@
                   Custom Font
                   <span class="patch-tag mono" id="customFontTag">font/none</span>
                 </label>
-                <span class="patch-desc">Replaces the 8×12 in-game glyph atlas in SYS/SY0.BIN. Uses the English glyph set for None or English text corrections, and the Portuguese glyph set (including accented characters) when Portuguese translation is selected.</span>
+                <span class="patch-desc">Replaces the 8×12 in-game glyph atlas in SYS/SY0.BIN. Uses the English glyph set for None or the English translation, and the Portuguese glyph set (including accented characters) when Portuguese translation is selected.</span>
                 <select id="customFontSelect" class="patch-select" aria-label="Custom Font">
                   <option value="">None</option>
                 </select>
@@ -150,6 +150,15 @@
       <p class="panel-note">Use the downloaded image in your emulator or burning tool. Raw .bin images also get a matching .cue download.</p>
       <div class="patch-results" id="patchResults">
         <p class="results-empty" id="patchResultsEmpty">Patched downloads will appear here.</p>
+      </div>
+    </section>
+
+    <section class="panel notes-panel" aria-labelledby="patchNotesTitle">
+      <h2 id="patchNotesTitle">Notes</h2>
+      <p class="panel-note">Consult the finalized English en/v3 correction reference: original Japanese references, initial US English (en/v1), and final English (en/v3), grouped by correction category.</p>
+      <div class="notes-links">
+        <a class="notes-action" href="notes_en.html">Open English en/v3 corrections notes</a>
+        <a class="notes-download" href="translation-en-v3/corrections.csv" download>Download corrections.csv</a>
       </div>
     </section>
 

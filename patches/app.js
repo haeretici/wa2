@@ -30,12 +30,12 @@ const PATCHES = {
     volume: "WILDARMS2",
     file: "translation-pt-v1/patches.txt",
   },
-  "translation-en-v2.1": {
-    id: "translation-en-v2.1",
-    label: "English text corrections en/2.1.1",
-    tag: "en-2.1.1",
+  "translation-en-v3": {
+    id: "translation-en-v3",
+    label: "English translation en/v3",
+    tag: "en-v3",
     volume: "WILDARMS2",
-    file: "translation-en-v2.1/patches.txt",
+    file: "translation-en-v3/patches.txt",
   },
   "up-hp-retro": {
     id: "up-hp-retro",

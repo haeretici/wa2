@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Arms 2 — English en/v3 Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/viewer.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="patches-body">
+  <main class="patches-shell notes-shell">
+    <header class="patches-header">
+      <nav class="app-nav" data-current="patches" aria-label="Wild Arms 2 viewers"></nav>
+      <p class="notes-breadcrumb"><a href="index.html">← Back to Patches</a></p>
+      <h1>English en/v3 — Corrections Notes</h1>
+      <p>
+        Reference of English translation corrections from the pristine US text
+        (<code>en/v1</code>) to the finalized JP-verified release
+        (<code>en/v3</code>). Each entry shows the stored Japanese reference,
+        the initial English text, the final English text, and the recorded
+        disposition note. Data is loaded from
+        <a href="translation-en-v3/corrections.csv" download>translation-en-v3/corrections.csv</a>.
+      </p>
+    </header>
+
+    <section class="panel notes-controls" aria-labelledby="notesFilterTitle">
+      <div class="notes-controls-top">
+        <h2 id="notesFilterTitle">Browse corrections</h2>
+        <span class="notes-status" id="notesStatus" role="status">Loading corrections…</span>
+      </div>
+      <div class="notes-filter-row">
+        <label class="notes-field" for="notesSearch">
+          Search
+          <input
+            class="notes-input"
+            id="notesSearch"
+            type="search"
+            placeholder="ID, Japanese text, English text, or notes…"
+            autocomplete="off"
+          />
+        </label>
+        <label class="notes-field" for="notesSection">
+          Section / category
+          <select class="notes-input" id="notesSection">
+            <option value="">All sections</option>
+          </select>
+        </label>
+      </div>
+      <p class="notes-status is-error hidden" id="notesError" role="alert"></p>
+    </section>
+
+    <div class="notes-sections" id="notesSections"></div>
+
+    <noscript>
+      <section class="panel notes-panel">
+        <h2>Notes</h2>
+        <p class="panel-note">
+          JavaScript is disabled. Download the reference CSV directly:
+          <a href="translation-en-v3/corrections.csv">translation-en-v3/corrections.csv</a>.
+        </p>
+      </section>
+    </noscript>
+  </main>
+
+  <script type="module" src="../js/app-nav.js"></script>
+  <script type="module" src="notes_en.js"></script>
+</body>
+</html>

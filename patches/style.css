@@ -373,3 +373,233 @@ html, body {
     padding: 20px 14px 40px;
   }
 }
+
+.notes-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.notes-action {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-dim);
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notes-action:hover {
+  background: var(--bg-hover);
+}
+
+.notes-download {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.notes-shell {
+  max-width: 1280px;
+}
+
+.notes-breadcrumb {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
+.notes-breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.notes-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.notes-controls {
+  margin-top: 18px;
+}
+
+.notes-controls-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.notes-filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.notes-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.notes-input {
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--text-main);
+  background: var(--bg-field);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.notes-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.notes-status {
+  margin: 14px 0 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.notes-status.is-error {
+  color: var(--danger);
+}
+
+.notes-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.notes-section h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notes-section-count {
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.notes-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.notes-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+
+.notes-table th,
+.notes-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  text-align: left;
+}
+
+.notes-table th {
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.notes-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.notes-table th:nth-child(1) { width: 23%; }
+.notes-table th:nth-child(2) { width: 24%; }
+.notes-table th:nth-child(3) { width: 26%; }
+.notes-table th:nth-child(4) { width: 27%; }
+
+.notes-entry-id {
+  display: block;
+  color: var(--text-main);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.notes-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.notes-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.notes-badge.is-refined {
+  color: var(--accent);
+  border-color: rgba(106, 166, 255, 0.35);
+  background: var(--accent-dim);
+}
+
+.notes-badge.is-reverted {
+  color: var(--gold);
+  border-color: rgba(255, 209, 102, 0.35);
+  background: var(--gold-dim);
+}
+
+.notes-entry-note {
+  margin: 7px 0 0;
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.notes-text {
+  margin: 0;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notes-text.is-jp {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+@media (max-width: 780px) {
+  .notes-filter-row {
+    grid-template-columns: 1fr;
+  }
+}
